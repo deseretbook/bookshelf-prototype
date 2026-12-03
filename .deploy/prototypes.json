@@ -42,5 +42,15 @@
       "#books",
       "#sale"
     ]
+  },
+  "store-images": {
+    "artifact": "https://claude.ai/artifact/TqmXvLFrzFbeXQrcDEAFQC",
+    "title": "Deseret Bookshelf Store Listings",
+    "entry": "index.html",
+    "plain": true,
+    "qa_routes": [
+      "#app-store",
+      "#google-play"
+    ]
   }
 }
