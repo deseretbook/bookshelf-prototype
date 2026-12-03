@@ -1,0 +1,957 @@
+<title>iOS Brand Refresh Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --teal: #1d8574;
+    --teal-light: #e6f5f2;
+    --teal-dark: #104949;
+    --orange: #ef6f2e;
+    --orange-light: #fff3e8;
+    --pearl: #f7f4f0;
+    --charcoal: #3a3633;
+    --fg: #1a1a1a;
+    --fg-secondary: #555;
+    --fg-muted: #888;
+    --border: #e2e2e2;
+    --bg: #ffffff;
+    --bg-surface: #f8f8f7;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --teal: #5ec4b2;
+      --teal-light: rgba(30, 133, 116, 0.15);
+      --teal-dark: #a6f4e5;
+      --orange: #f8a060;
+      --orange-light: rgba(239, 111, 46, 0.12);
+      --pearl: #2a2725;
+      --charcoal: #e8e4e0;
+      --fg: #e4e4e4;
+      --fg-secondary: #aaa;
+      --fg-muted: #777;
+      --border: #333;
+      --bg: #111;
+      --bg-surface: #1a1a1a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --teal: #5ec4b2;
+    --teal-light: rgba(30, 133, 116, 0.15);
+    --teal-dark: #a6f4e5;
+    --orange: #f8a060;
+    --orange-light: rgba(239, 111, 46, 0.12);
+    --pearl: #2a2725;
+    --charcoal: #e8e4e0;
+    --fg: #e4e4e4;
+    --fg-secondary: #aaa;
+    --fg-muted: #777;
+    --border: #333;
+    --bg: #111;
+    --bg-surface: #1a1a1a;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 0 4rem;
+  }
+
+  /* ── Header ── */
+  header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--teal);
+  }
+  .ticket-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--fg-secondary);
+    margin-bottom: 1rem;
+    max-width: 600px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 13px;
+    color: var(--fg-muted);
+  }
+  .meta strong { color: var(--fg-secondary); font-weight: 600; }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    background: var(--orange-light);
+    border-left: 3px solid var(--orange);
+    padding: 0.75rem 1rem;
+    margin-top: 1.25rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    color: var(--fg-secondary);
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--orange); }
+
+  /* ── Sections ── */
+  section {
+    margin-bottom: 2.5rem;
+  }
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--fg);
+  }
+  .impact-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .impact-label.large { color: var(--orange); background: var(--orange-light); }
+  .impact-label.medium { color: var(--teal); background: var(--teal-light); }
+  .impact-label.none { color: var(--fg-muted); background: var(--bg-surface); }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 0.5rem 0 1rem;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fg-muted);
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-secondary);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  td:first-child { color: var(--fg); font-weight: 500; }
+  tr:last-child td { border-bottom: none; }
+
+  /* total row */
+  .total-row td {
+    font-weight: 700;
+    color: var(--fg);
+    border-top: 2px solid var(--border);
+    border-bottom: none;
+    padding-top: 10px;
+  }
+
+  /* ── Callouts ── */
+  .note {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin: 0.75rem 0;
+  }
+  .note.warn {
+    background: var(--orange-light);
+    border-left: 3px solid var(--orange);
+  }
+  .note.info {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+  }
+  .note strong { font-weight: 600; }
+
+  /* ── Color swatches ── */
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 3px 0;
+  }
+  .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* ── Lists ── */
+  ul, ol {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0;
+  }
+  li {
+    margin-bottom: 0.25rem;
+    color: var(--fg-secondary);
+  }
+  li strong { color: var(--fg); }
+
+  /* ── Checklist ── */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .checklist li.blocked .check-box {
+    border-color: var(--orange);
+    background: var(--orange-light);
+  }
+  .blocked-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  /* ── Risk dots ── */
+  .dot-high, .dot-med, .dot-low {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot-high { background: var(--orange); }
+  .dot-med { background: var(--teal); }
+  .dot-low { background: var(--fg-muted); }
+
+  code {
+    font-size: 12px;
+    background: var(--bg-surface);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'SF Mono', 'Menlo', monospace;
+  }
+
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--fg-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    table { font-size: 12.5px; }
+    th, td { padding: 6px 6px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <div class="ticket-badge">DBA-558 Spike</div>
+    <h1>iOS Brand Refresh Plan</h1>
+    <p class="subtitle">Updating the Bookshelf+ iOS design system for the new brand identity &mdash; color tokens, logo, app icon, and dark/sepia palette creation. Typography (SF Pro) stays unchanged.</p>
+    <div class="meta">
+      <span><strong>Owner:</strong> Fiorella Menendez (RAVN)</span>
+      <span><strong>Team:</strong> DB APP Design</span>
+      <span><strong>Target:</strong> TBD</span>
+      <span><strong>Priority:</strong> High</span>
+    </div>
+    <div class="disclaimer">
+      <strong>Note:</strong> This plan is based on the <strong>PROPOSED</strong> Bookshelf Branding guide (November 2026) &mdash; the latest version provided by marketing. It is not yet the final approved version. Scope, color values, and specific decisions in this document may change once the final branding guide is approved and delivered.
+    </div>
+  </header>
+
+  <!-- Executive Summary -->
+  <section>
+    <div class="section-num">Summary</div>
+    <h2>Executive Summary</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">We've completed the iOS design system spike (DBA-558) and reviewed it against the PROPOSED branding guide. The iOS impact is <strong>minimal compared to Android</strong> &mdash; SF Pro stays, teal stays as the primary interactive color, and the design system already has light and dark modes. Here are our answers to each of your questions:</p>
+
+    <table>
+      <thead><tr><th>#</th><th>Question</th><th>Our answer</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Dark &amp; sepia modes</strong></td>
+          <td>Dark mode already exists in the iOS design system &mdash; we'll update it to match new brand values and send for review. Sepia mode variables <strong>already exist</strong> in the design system but lack color primitives &mdash; we'll restructure them as a proper primitive-based mode and update to the new brand colors, then send for review. Sepia is <strong>eBook reader only</strong>.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Contrast / colors</strong></td>
+          <td>Noted &mdash; app primary is Teal 5 <code>#1d8574</code>. Dark text on orange buttons, testing all usages for WCAG AA (4.5:1). iOS currently uses Apple HIG semantic colors &mdash; we'll map brand ramps to those.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Font weights</strong></td>
+          <td>Not applicable to iOS. <strong>SF Pro stays</strong> as confirmed in the email thread &mdash; native iOS system font, full Dynamic Type and accessibility support built in. No weight mapping needed.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Dynamic text sizing</strong></td>
+          <td>Already fully implemented in the iOS design system &mdash; 11 text styles across 7 Dynamic Type sizes (xSmall&ndash;xxxLarge) plus 5 Accessibility sizes (AX1&ndash;AX5). No changes needed.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>DM Sans licensing</strong></td>
+          <td>Not applicable to iOS &mdash; keeping SF Pro.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Icon &amp; logo files</strong></td>
+          <td>We produce all iOS-specific assets (app icon with dark/tinted modes, splash screen, notification icons) from the SVG source files and send for review.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Timing</strong></td>
+          <td>Working from PROPOSED guide. Logo work can proceed (Scott confirmed no more changes). Color tokens blocked until final guide confirmed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:1.25rem;font-weight:600;">Estimate: 37&ndash;55 hours (~5&ndash;7 working days)</p>
+
+    <div class="note info" style="margin-top:1rem">
+      <strong>Why iOS is lighter than Android:</strong> SF Pro stays (no font change), teal stays as primary interactive color (minimal color disruption), dark mode already exists (update vs. build from scratch), and Dynamic Type is fully implemented. Sepia mode variables already exist (just need restructuring with primitives and brand color updates), and the main net-new work is logo/icon asset updates.
+    </div>
+
+    <div class="note warn" style="margin-top:0.75rem">
+      <strong>Items that need your decision:</strong>
+      <ul style="margin:0.5rem 0 0;padding-left:1.25rem">
+        <li>All primary color hex codes &mdash; guide PDF hex values don't match rendered colors for Teal 5, Orange 4, Pearl, and Charcoal. Only pure black is correct. <strong>Blocks all color token work</strong> until brand team confirms correct values.</li>
+        <li>Sepia mode review &mdash; existing variables need restructuring with primitives and updating to new brand colors</li>
+        <li>Final brand guide delivery</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1. Scope -->
+  <section>
+    <div class="section-num">Section 1</div>
+    <h2>Scope: Design System Elements Affected</h2>
+
+    <h3>Colors <span class="impact-label medium">Medium update</span></h3>
+    <p>The iOS design system uses a two-layer color architecture: <strong>Color Primitives</strong> (brand ramps with WCAG contrast ratios) and <strong>Apple HIG Semantic Colors</strong> (Backgrounds, Labels, Fills, Grouped Backgrounds) across Light and Dark modes. Both layers need updating to the new brand values.</p>
+
+    <p style="margin-top:1rem;font-weight:600;">Brand guide color values:</p>
+    <table>
+      <thead><tr><th>Color</th><th>Guide hex</th><th>Eyedropper hex</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#ef6f2e"></span> Orange 4</span></td>
+          <td><code>#EF6F2E</code></td>
+          <td><code>#EFCF2D</code> <span style="color:var(--orange);font-size:12px">&#9888;</span></td>
+          <td>Logo, brand moments (guide calls this "the primary brand color")</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#1d8574"></span> Teal 5</span></td>
+          <td><code>#1D8574</code></td>
+          <td><code>#188671</code> <span style="color:var(--orange);font-size:12px">&#9888;</span></td>
+          <td>App primary &mdash; buttons, links, nav (confirmed by Scott)</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#f7f4f0"></span> Pearl</span></td>
+          <td><code>#F7F4F0</code></td>
+          <td><code>#F4F3EE</code> <span style="color:var(--orange);font-size:12px">&#9888;</span></td>
+          <td>Cards &amp; small secondary backgrounds in light mode only (main background stays white)</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#3a3633"></span> Charcoal</span></td>
+          <td><code>#3A3633</code></td>
+          <td><code>#3A3532</code> <span style="color:var(--orange);font-size:12px">&#9888;</span></td>
+          <td>Cards &amp; small secondary backgrounds in dark mode only (main background stays black)</td>
+        </tr>
+        <tr>
+          <td>Pure Black</td>
+          <td><code>#000000</code></td>
+          <td><code>#000000</code> <span style="color:var(--teal);font-size:12px">&#10003;</span></td>
+          <td>When needed (only color where guide matches rendered PDF)</td>
+        </tr>
+        <tr>
+          <td>Teal 1&ndash;7</td>
+          <td colspan="2"><code>#d7fff7</code> &rarr; <code>#104949</code></td>
+          <td>Full ramp available for semantic tokens</td>
+        </tr>
+        <tr>
+          <td>Orange 1&ndash;7</td>
+          <td colspan="2"><code>#ffe2cc</code> &rarr; <code>#653024</code></td>
+          <td>Full ramp available for semantic tokens</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note info">
+      <strong>Teal 5 confirmed:</strong> The brand guide defaults to Teal 4 (<code>#3ca495</code>) throughout, but Teal 5 (<code>#1d8574</code>) is the correct app primary &mdash; <strong>confirmed with Scott</strong>. These are visibly different greens; this must be documented prominently in the handover so devs use Teal 5, not the guide's Teal 4.
+    </div>
+    <div class="note warn">
+      <strong>Color priority is flipped for the app:</strong> The guide says "Orange leads, teal supports" (page 22). The app inverts this &mdash; teal is primary (actions, navigation), orange is for logo and brand moments only. This is an intentional app-specific exception.
+    </div>
+    <div class="note warn">
+      <strong>&#9888; BLOCKER &mdash; Brand guide hex discrepancy (ALL primary colors):</strong> Every primary color in the brand guide PDF (except pure black) has a mismatch between the listed hex code and the actual color rendered in the PDF. Specific discrepancies: Teal 5 (guide <code>#1D8574</code> vs eyedropper <code>#188671</code>), Orange 4 (guide <code>#EF6F2E</code> vs eyedropper <code>#EFCF2D</code>), Charcoal (guide <code>#3A3633</code> vs eyedropper <code>#3A3532</code>), Pearl (guide <code>#F7F4F0</code> vs eyedropper <code>#F4F3EE</code>). <strong>The brand team (Scott) must confirm which values are correct before ANY color token work begins.</strong>
+    </div>
+    <div class="note info">
+      <strong>Pearl &amp; Charcoal usage decided (Dec 2, 2026):</strong> Pure white stays as the main light mode background; pure black stays as the main dark mode background. Pearl variations are for <strong>cards and small secondary surfaces</strong> in light mode. Charcoal variations are for <strong>cards and small secondary surfaces</strong> in dark mode. Reason: Pearl or Charcoal as a full-screen background vs white/black cards would create too harsh a contrast for the main app experience.
+    </div>
+
+    <p style="margin-top:1rem;font-weight:600;">Current iOS color system (from Figma):</p>
+    <table>
+      <thead><tr><th>Layer</th><th>What exists</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Color Primitives</td>
+          <td>Brand ramp (13 steps), Gray ramp, Error, Warning, Success + secondary colors (Blue, Purple, Ros&eacute;, Gray modern)</td>
+          <td>Update Brand ramp values to new Teal 5 scale. Add Orange ramp for brand moments. Verify Error/Warning/Success still work.</td>
+        </tr>
+        <tr>
+          <td>HIG Semantic &mdash; Light</td>
+          <td>Backgrounds (Primary/Secondary/Tertiary), Labels (4 levels), Fills (4 levels), Grouped Backgrounds</td>
+          <td>Remap to new primitives. Pure white stays as primary background. Pearl variations for Secondary/Tertiary backgrounds (cards, surfaces).</td>
+        </tr>
+        <tr>
+          <td>HIG Semantic &mdash; Dark</td>
+          <td>Dark Base + Dark Elevated variants for all categories</td>
+          <td>Update to match new brand. Pure black stays as base dark background. Charcoal variations for Elevated/Secondary surfaces (cards, surfaces).</td>
+        </tr>
+        <tr>
+          <td>HIG Semantic &mdash; Sepia</td>
+          <td>Variables exist but <strong>lack primitives</strong></td>
+          <td>Restructure existing sepia variables as a proper primitive-based mode. Update all values to new brand colors. eBook reader only. Then Scott reviews.</td>
+        </tr>
+        <tr>
+          <td>Increased Contrast</td>
+          <td>Full set of increased-contrast variants</td>
+          <td>Update to new values. Verify WCAG AA ratios.</td>
+        </tr>
+        <tr>
+          <td>Color Mappout (dev ref)</td>
+          <td>Dark 1, Dark 2, Light 1&ndash;4 columns with swatch names and hex values</td>
+          <td>Update all columns with new values.</td>
+        </tr>
+        <tr>
+          <td>Markups</td>
+          <td>10 markup colors with hex references</td>
+          <td>Verify alignment with new palette.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <strong>Sepia mode variables exist in the iOS design system but lack primitives.</strong> The brand guide has zero mentions of sepia across all 40 pages. The current sepia variables need to be restructured as a proper primitive-based mode (like light and dark) and updated to the new brand colors, then sent to Scott for review. These same sepia primitives will be carried over to Android. Sepia is <strong>eBook reader only</strong> on both platforms.
+    </div>
+
+    <p style="margin-top:1rem;font-weight:600;">What needs to happen:</p>
+    <ol>
+      <li>Update Color Primitives Brand ramp to Teal 5 scale</li>
+      <li>Add Orange primitive ramp for brand moments</li>
+      <li>Remap Light mode HIG semantic tokens &mdash; pure white stays as primary background; Pearl variations for Secondary/Tertiary (cards, surfaces)</li>
+      <li>Update Dark mode palette &mdash; pure black stays as base; Charcoal variations for Elevated/Secondary surfaces (cards, surfaces)</li>
+      <li>Restructure Sepia mode as primitive-based palette, update to new brand colors (then Scott reviews). Same tokens carry to Android.</li>
+      <li>Update Increased Contrast variants</li>
+      <li>Update the Color Mappout page (developer reference)</li>
+      <li>Verify all contrast ratios meet WCAG AA (4.5:1 text, 3:1 large text/icons)</li>
+    </ol>
+
+    <!-- Typography -->
+    <h3>Typography <span class="impact-label none">No change</span></h3>
+
+    <div class="note info">
+      <strong>SF Pro stays &mdash; confirmed.</strong> The email thread decision is clear: native iOS apps work better with the system font, especially with accessibility features like Dynamic Type. No platform exception needed (unlike Android, which needs Scott's sign-off on keeping Roboto).
+    </div>
+
+    <p style="margin-top:0.75rem">Current state: 11 text styles, all using SF Pro, across 4 label color variants.</p>
+
+    <table>
+      <thead><tr><th>Text style</th><th>Default size</th><th>Weights</th></tr></thead>
+      <tbody>
+        <tr><td>Large Title</td><td>34pt</td><td>Regular, Bold</td></tr>
+        <tr><td>Title 1</td><td>28pt</td><td>Regular, Bold</td></tr>
+        <tr><td>Title 2</td><td>22pt</td><td>Regular, Bold</td></tr>
+        <tr><td>Title 3</td><td>20pt</td><td>Regular, Semibold</td></tr>
+        <tr><td>Headline</td><td>17pt</td><td>Semibold, Bold</td></tr>
+        <tr><td>Body</td><td>17pt</td><td>Regular, Semibold, Bold, Italic</td></tr>
+        <tr><td>Callout</td><td>16pt</td><td>Regular, Semibold, Bold, Italic</td></tr>
+        <tr><td>Subheadline</td><td>15pt</td><td>Regular, Semibold, Bold, Italic</td></tr>
+        <tr><td>Footnote</td><td>13pt</td><td>Regular, Semibold, Bold, Italic</td></tr>
+        <tr><td>Caption 1</td><td>12pt</td><td>Regular, Medium, Bold, Italic</td></tr>
+        <tr><td>Caption 2</td><td>11pt</td><td>Regular, Semibold, Bold, Italic</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:0.5rem;font-size:13px;color:var(--fg-muted)">Dynamic Type: 7 size categories (xSmall&ndash;xxxLarge) + 5 Accessibility sizes (AX1&ndash;AX5) already implemented in Figma. No changes required.</p>
+
+    <!-- Logo -->
+    <h3>Logo &amp; App Icon <span class="impact-label medium">Medium update</span></h3>
+
+    <p>The iOS design system Logos page already has an "iOS Color Semantic" section with logo variants across light and dark modes. The App Icons page has iPhone and iPad icon components with Default, Dark, and Clear Light modes.</p>
+
+    <table>
+      <thead><tr><th>Asset</th><th>Current state</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Horizontal Logo</td>
+          <td>Exists with light/dark semantic variants</td>
+          <td>Update to new emblem + wordmark from guide</td>
+        </tr>
+        <tr>
+          <td>Stacked Logo</td>
+          <td>Exists with light/dark variants</td>
+          <td>Update to new brand identity marks</td>
+        </tr>
+        <tr>
+          <td>Emblem</td>
+          <td>Exists (books-and-headphones)</td>
+          <td>Confirm alignment with guide. Orange 4 as default color.</td>
+        </tr>
+        <tr>
+          <td>Small Bookshelf+ Logo</td>
+          <td>Exists (subscription tile tag)</td>
+          <td>Update to new mark from guide (p.14)</td>
+        </tr>
+        <tr>
+          <td>App Icon (iPhone)</td>
+          <td>System + Custom type, Default/Dark/Clear Light modes</td>
+          <td>Update to new emblem. Add iOS 18 tinted mode variant.</td>
+        </tr>
+        <tr>
+          <td>App Icon (iPad)</td>
+          <td>System + Custom type, same 3 modes</td>
+          <td>Same updates as iPhone</td>
+        </tr>
+        <tr>
+          <td>Splash Screen Logo</td>
+          <td>Needs verification</td>
+          <td>New emblem at appropriate size</td>
+        </tr>
+        <tr>
+          <td>Notification Icons</td>
+          <td>Needs verification</td>
+          <td>Monochrome emblem variant</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <strong>Retired marks (guide p.18):</strong> Check if any retired marks are still in the design system and remove them. The guide shows specific retired logos that must not appear in new materials.
+    </div>
+
+    <p style="margin-top:0.75rem;font-weight:600;">What needs to happen:</p>
+    <ol>
+      <li>Update all logo/brandmark components with new brand guide assets</li>
+      <li>Remove any retired marks from the design system (cross-reference guide p.18)</li>
+      <li>Confirm SVG source files from Scott&rsquo;s team are in hand (logo already approved)</li>
+      <li>Create iOS app icon variants: Default, Dark mode, Tinted mode (iOS 18+)</li>
+      <li>Create splash screen logo asset</li>
+      <li>Create/update notification icon assets</li>
+      <li>Apply clear space rules from guide (pp.15&ndash;16) to all in-app placements</li>
+      <li>All new assets sent to Scott for approval before handover</li>
+    </ol>
+
+    <!-- Components -->
+    <h3>Components <span class="impact-label medium">Cascading update</span></h3>
+    <p>If color tokens are set up correctly, most component updates should cascade automatically. The iOS design system has 25+ HIG components plus custom Bookshelf components to verify:</p>
+    <table>
+      <thead><tr><th>Touch level</th><th>Components</th></tr></thead>
+      <tbody>
+        <tr><td>High touch</td><td>Buttons, Navigation Bars, Tab Bars, Segmented Controls, Tags, Toast</td></tr>
+        <tr><td>Medium touch</td><td>Alerts, Action Sheets, Sheets, Lists, Text Fields, Tooltips, Avatars</td></tr>
+        <tr><td>Low touch</td><td>Status Bars, Toggles, Sliders, Steppers, Page Controls, Popovers, Menus, Contextual Menus, Pop-up Buttons, Sidebars, Widgets, Cards, Checkbox, Media Player</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Out of Scope -->
+    <h3>Out of Scope</h3>
+    <ul>
+      <li>Typography change &mdash; SF Pro confirmed, no changes needed</li>
+      <li>Dynamic Type &mdash; already fully implemented</li>
+      <li>DM Sans / Lora / DB Sans Round &mdash; marketing typefaces, not in-app</li>
+      <li>Icons &amp; SF Symbols &mdash; not changing</li>
+      <li>Sizing, spacing, elevation tokens &mdash; not affected</li>
+      <li>Feature-level screens &mdash; updated separately after system refresh</li>
+      <li>Photography guidelines &mdash; marketing concern, not design system</li>
+      <li>Certification pages (DES-626 through DES-1569) &mdash; inherit library changes</li>
+    </ul>
+  </section>
+
+  <!-- 2. Risk Register -->
+  <section>
+    <div class="section-num">Section 2</div>
+    <h2>Risk Register</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Owner</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="dot-high"></span><strong>Brand guide not finalized</strong> &mdash; expected mid-Nov 2026, no "final" confirmation received</td>
+          <td>High</td>
+          <td>Medium</td>
+          <td>Scott F.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="dot-med"></span><strong>Sepia mode needs restructuring</strong> &mdash; variables exist but lack primitives; must be restructured as a proper primitive-based mode and updated to new brand colors. Not in the brand guide.</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>Fiore + Scott</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><span class="dot-low"></span><strong>Teal 4 vs Teal 5 confusion</strong> &mdash; guide uses Teal 4 <code>#3ca495</code>; app uses Teal 5 <code>#1d8574</code>. <strong>Confirmed with Scott.</strong> Document in handover.</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Fiore &rarr; Devs</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><span class="dot-med"></span><strong>Contrast failures with orange</strong> &mdash; orange at 3:1 insufficient for WCAG AA text (4.5:1). Guide contrast matrix (p.25) helps</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>Fiore</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><span class="dot-high"></span><strong>All primary color hex codes incorrect in guide</strong> &mdash; Teal 5, Orange 4, Pearl, and Charcoal all show different values when eyedroppered from the PDF vs. what the guide text lists. Only pure black matches. <strong>Blocks all color token work.</strong></td>
+          <td>High</td>
+          <td>High</td>
+          <td>Fiore &rarr; Scott / brand team</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><span class="dot-med"></span><strong>iOS 18 tinted app icon</strong> &mdash; new iOS mode not in brand guide; design team must create a monochrome variant</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Fiore + Katherine</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><span class="dot-low"></span><strong>Component cascade failures</strong> &mdash; some components may not inherit color changes automatically; need manual verification</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>Fiore</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><span class="dot-low"></span><strong>Increased Contrast mode</strong> &mdash; exists in design system; new brand values must maintain or improve contrast ratios</td>
+          <td>Medium</td>
+          <td>Low</td>
+          <td>Fiore</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Effort Estimate -->
+  <section>
+    <div class="section-num">Section 3</div>
+    <h2>Effort Estimate</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">No typography changes needed. Dark mode is an update (not a build from scratch like Android). Sepia mode is net-new.</p>
+    <table>
+      <thead><tr><th>Task</th><th style="text-align:right">Hours</th><th>Dependencies</th></tr></thead>
+      <tbody>
+        <tr><td>Color Primitives update (Brand + Orange ramp)</td><td style="text-align:right">2&ndash;3h</td><td>Final brand guide</td></tr>
+        <tr><td>Light mode HIG semantic tokens</td><td style="text-align:right">3&ndash;4h</td><td>Color primitives</td></tr>
+        <tr><td>Dark mode palette update</td><td style="text-align:right">4&ndash;6h</td><td>Light mode done</td></tr>
+        <tr><td>Sepia mode restructure (primitives + brand update)</td><td style="text-align:right">4&ndash;6h</td><td>Light mode done</td></tr>
+        <tr><td>Increased Contrast update</td><td style="text-align:right">2&ndash;3h</td><td>All palettes done</td></tr>
+        <tr><td>Scott review cycles (dark + sepia)</td><td style="text-align:right">2&ndash;4h</td><td>Palettes ready</td></tr>
+        <tr><td>Logo &amp; brandmark updates</td><td style="text-align:right">4&ndash;6h</td><td>SVG source files from Scott</td></tr>
+        <tr><td>iOS-specific icon assets (app icon, splash, notifications)</td><td style="text-align:right">3&ndash;4h</td><td>Logo updates done</td></tr>
+        <tr><td>Component verification (25+ components)</td><td style="text-align:right">5&ndash;7h</td><td>All tokens updated</td></tr>
+        <tr><td>Color Mappout page update</td><td style="text-align:right">2&ndash;3h</td><td>All tokens finalized</td></tr>
+        <tr><td>Contrast audit (guide matrix helps)</td><td style="text-align:right">2&ndash;3h</td><td>All tokens finalized</td></tr>
+        <tr><td>Handover documentation</td><td style="text-align:right">3&ndash;4h</td><td>Everything above</td></tr>
+        <tr><td style="color:var(--fg-muted)">Buffer for revisions</td><td style="text-align:right;color:var(--fg-muted)">3&ndash;5h</td><td></td></tr>
+        <tr class="total-row"><td><strong>Total estimate</strong></td><td style="text-align:right"><strong>37&ndash;55h</strong></td><td><strong>~5&ndash;7 working days</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.5rem;font-size:13px;color:var(--fg-muted)"><strong>Critical path:</strong> Brand guide finalization &rarr; Color primitives &rarr; Light mode tokens &rarr; Dark/Sepia palettes &rarr; Scott review &rarr; Increased Contrast &rarr; Component verification &rarr; Handover</p>
+
+    <div class="note info" style="margin-top:0.75rem">
+      <strong>Comparison to Android (DBA-568):</strong> iOS estimate is 37&ndash;55h vs. Android's 42&ndash;60h. The difference comes from: no font change (saves 8&ndash;12h risk), dark mode already exists (update vs. build), and teal staying as primary (fewer semantic token changes).
+    </div>
+  </section>
+
+  <!-- 4. Handover -->
+  <section>
+    <div class="section-num">Section 4</div>
+    <h2>Handover Plan for iOS Dev Team</h2>
+
+    <p style="font-weight:600;margin-bottom:0.5rem">Deliverables:</p>
+    <table>
+      <thead><tr><th>Deliverable</th><th>Format</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Updated Figma library</td><td>Figma link</td><td>iOS Design Systems file with all brand changes applied</td></tr>
+        <tr><td>Color token mapping</td><td>Figma + spreadsheet</td><td>Old &rarr; New for every semantic token, all 3 modes (light, dark, sepia)</td></tr>
+        <tr><td>Typography reference</td><td>Figma page</td><td>Confirmation SF Pro stays &mdash; no changes (reference only)</td></tr>
+        <tr><td>Logo asset exports</td><td>PDF / SVG / PNG</td><td>All logo variants at @1x, @2x, @3x</td></tr>
+        <tr><td>App icon assets</td><td>PNG</td><td>Default, Dark, Tinted mode variants at all required sizes</td></tr>
+        <tr><td>Contrast audit report</td><td>Spreadsheet</td><td>WCAG AA pass/fail for every color combination across all 3 modes</td></tr>
+        <tr><td>Change summary</td><td>Doc / Linear</td><td>What changed, what's new, what's unchanged</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-weight:600;margin-top:1.25rem;margin-bottom:0.5rem">Process:</p>
+    <ol>
+      <li><strong>Design review meeting</strong> &mdash; walk iOS dev team through all changes in Figma</li>
+      <li><strong>Token export</strong> &mdash; export updated color tokens (can map to iOS Asset Catalogs / named colors)</li>
+      <li><strong>Asset export</strong> &mdash; deliver all logo/icon assets at @1x, @2x, @3x scales</li>
+      <li><strong>Q&amp;A session</strong> &mdash; dedicated time for dev questions on implementation</li>
+      <li><strong>Implementation support</strong> &mdash; design team available for questions as devs build</li>
+    </ol>
+
+    <p style="font-weight:600;margin-top:1.25rem;margin-bottom:0.5rem">Dev implementation notes:</p>
+    <ul>
+      <li>Color tokens map to iOS <code>UIColor</code> / SwiftUI <code>Color</code> from Asset Catalogs with light/dark/high-contrast appearances</li>
+      <li>SF Pro stays &mdash; zero typography changes needed in code</li>
+      <li>Dynamic Type already works via <code>UIFontTextStyle</code> / <code>.font(.body)</code> etc.</li>
+      <li>App icon modes (Dark, Tinted) use iOS 18+ Asset Catalog appearances</li>
+      <li>Sepia mode is app-specific (eBook reader), not an iOS system theme &mdash; implemented as a custom color set toggled by the reader</li>
+      <li>Dark mode maps to iOS <code>UIUserInterfaceStyle.dark</code></li>
+    </ul>
+  </section>
+
+  <!-- 5. Responses to Scott's Questions -->
+  <section>
+    <div class="section-num">Section 5</div>
+    <h2>Responses to Scott's Questions</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">Mapping each question from the email thread to our answer, iOS-specific:</p>
+    <table>
+      <thead><tr><th>#</th><th>Scott's question</th><th>Scott's answer</th><th>Our plan (iOS)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Dark &amp; sepia modes</strong> &mdash; who builds them?</td>
+          <td>"Have you guys build these out and send them back for review"</td>
+          <td>Dark mode: update existing palette to new brand values. Sepia mode: variables exist but lack primitives &mdash; restructure as proper primitive-based mode and update to new brand colors. Both sent to Scott for review. Sepia is eBook reader only. Same sepia tokens carry to Android.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Contrast for Orange/Teal</strong> &mdash; which treatment?</td>
+          <td>"Main colors are Orange 4 and Teal 5 &mdash; error on my part." Leans dark text on orange.</td>
+          <td>App primary = Teal 5 <code>#1d8574</code>. Dark text on orange buttons. Brand guide contrast matrix (p.25) accelerates audit. iOS Increased Contrast mode updated separately.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Font weights</strong> &mdash; map to 3 approved?</td>
+          <td>"Keep to three weights... call it out if not enough breadth."</td>
+          <td><strong>Not applicable to iOS.</strong> SF Pro stays per email decision &mdash; full weight range available via Dynamic Type. No mapping needed.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Dynamic text sizing</strong> &mdash; recommendation?</td>
+          <td>"I would love a recommendation... I'd defer to you."</td>
+          <td><strong>Already implemented.</strong> iOS design system has all 11 text styles across 7 Dynamic Type + 5 Accessibility sizes. iOS handles this natively via <code>UIFontTextStyle</code>.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>DM Sans licensing</strong> &mdash; can we bundle?</td>
+          <td>"Google fonts... open-licensed and free to embed."</td>
+          <td><strong>Not applicable to iOS.</strong> Keeping SF Pro.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Icon/logo files</strong> &mdash; who provides?</td>
+          <td>"Work from what you have and let me review."</td>
+          <td>Design team (Fiore + Katherine) produces all iOS-specific assets from SVG source files. iOS needs: app icon (Default + Dark + Tinted), splash screen, notification icons. Sends to Scott for review.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Timing of final guide</strong> &mdash; what's locked?</td>
+          <td>"No additional changes to logo/emblem/icon. Finalized this week."</td>
+          <td>As of Dec 2026, no "final" version received. Logo work can proceed. Color tokens blocked until confirmed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. Brand Guide Cross-Reference -->
+  <section>
+    <div class="section-num">Section 6</div>
+    <h2>Brand Guide Cross-Reference</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">Validated against the PROPOSED Bookshelf Branding guide (November 2026, 40 pages). Key discrepancies between the guide and iOS app decisions:</p>
+    <table>
+      <thead><tr><th>Brand guide says</th><th>iOS app decision</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Orange leads, teal supports (p.22)</td>
+          <td>Teal primary, orange for brand moments</td>
+          <td>Teal is functional (actions, nav); orange is identity</td>
+        </tr>
+        <tr>
+          <td>Teal 4 <code>#3ca495</code> as accent</td>
+          <td>Teal 5 <code>#1d8574</code> as primary (confirmed with Scott)</td>
+          <td>Scott confirmed Teal 5 is correct &mdash; visibly different greens, document in handover</td>
+        </tr>
+        <tr>
+          <td>DM Sans for app interface (p.32)</td>
+          <td>Keep SF Pro (no exception needed)</td>
+          <td>Email thread decision: native iOS font for Dynamic Type / accessibility</td>
+        </tr>
+        <tr>
+          <td>DM Sans weights: ExtraLight, Regular, Black</td>
+          <td>SF Pro: full weight range via system</td>
+          <td>SF Pro provides all weights natively; no mapping or restriction</td>
+        </tr>
+        <tr>
+          <td>Pearl or White backgrounds (p.22)</td>
+          <td>White stays as main background; Pearl for cards/surfaces only</td>
+          <td>Full-screen Pearl vs white cards is too harsh. Pearl on smaller surfaces preserves brand feel. Same logic for Charcoal in dark mode.</td>
+        </tr>
+        <tr>
+          <td>ALL primary color hex values in PDF</td>
+          <td><strong>Hex codes need confirmation for ALL primary colors</strong></td>
+          <td>PDF hex codes don&rsquo;t match rendered colors for Teal 5, Orange 4, Pearl, Charcoal &mdash; only pure black matches</td>
+        </tr>
+        <tr>
+          <td>Light theme only</td>
+          <td>Light + Dark + Sepia (eBook reader)</td>
+          <td>Dark exists; sepia variables exist but need primitives and brand color update. eBook reader only.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Next Steps -->
+  <section>
+    <div class="section-num">Section 7</div>
+    <h2>Next Steps</h2>
+    <ul class="checklist">
+      <li class="blocked">
+        <div class="check-box"></div>
+        <div><strong>Get Scott's confirmation</strong> on final brand guide <span class="blocked-tag">Blocked</span></div>
+      </li>
+      <li>
+        <div class="check-box" style="background:var(--teal-light);border-color:var(--teal)"></div>
+        <div><strong style="text-decoration:line-through">Clarify Teal 4 vs Teal 5</strong> &mdash; Teal 5 (<code>#1d8574</code>) confirmed with Scott</div>
+      </li>
+      <li class="blocked">
+        <div class="check-box"></div>
+        <div><strong>Confirm all primary color hex codes</strong> with Scott / brand team &mdash; Teal 5, Orange 4, Pearl, and Charcoal all mismatch between guide text and rendered PDF. Blocks all color token work. <span class="blocked-tag">Blocked</span></div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Restructure sepia mode with primitives</strong> &mdash; update existing variables to new brand colors, then send to Scott for review. Same tokens carry to Android.</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Begin logo asset work</strong> with Katherine &amp; check for retired marks (guide p.18)</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Create iOS app icon variants</strong> &mdash; Default, Dark, Tinted for iOS 18+</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Schedule handover review</strong> meeting with iOS dev team</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Attach this plan</strong> to DBA-558 in Linear</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Figma References -->
+  <section>
+    <div class="section-num">Reference</div>
+    <h2>Figma File References</h2>
+    <table>
+      <thead><tr><th>File / Page</th><th>Node ID</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>iOS Design Systems</td><td>&mdash;</td><td>Main design system library</td></tr>
+        <tr><td>Colors &mdash; Color Primitives</td><td>10409:3558</td><td>Brand ramps, gray, error/warning/success primitives</td></tr>
+        <tr><td>Colors &mdash; Default (HIG Semantic)</td><td>5707:28659</td><td>Backgrounds, Labels, Fills, Grouped Backgrounds (light + dark)</td></tr>
+        <tr><td>Colors &mdash; Increased Contrast</td><td>5707:28660</td><td>High-contrast variants</td></tr>
+        <tr><td>Colors &mdash; Markups</td><td>11852:2936</td><td>Markup color reference with hex values</td></tr>
+        <tr><td>Text Styles and Dynamic Type</td><td>0:2194</td><td>All 11 text styles, Dynamic Type + Accessibility sizes (SF Pro)</td></tr>
+        <tr><td>Logos &mdash; iOS Color Semantic</td><td>10403:23792</td><td>Logo variants across light/dark</td></tr>
+        <tr><td>App Icons</td><td>507:24671</td><td>iPhone + iPad icons (Default, Dark, Clear Light)</td></tr>
+        <tr><td>Color Mappout</td><td>10426:814</td><td>Developer token reference (Dark 1&ndash;2, Light 1&ndash;4)</td></tr>
+        <tr><td>Accessibility</td><td>10403:29815</td><td>Accessibility guidelines page</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    DBA-558 &middot; Bookshelf+ iOS Brand Refresh &middot; Spike Plan &middot; December 2026<br>
+    Based on PROPOSED Bookshelf Branding guide (November 2026)
+  </div>
+
+</div>

@@ -1,0 +1,909 @@
+<title>Android Brand Refresh Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --teal: #1d8574;
+    --teal-light: #e6f5f2;
+    --teal-dark: #104949;
+    --orange: #ef6f2e;
+    --orange-light: #fff3e8;
+    --pearl: #f7f4f0;
+    --charcoal: #3a3633;
+    --fg: #1a1a1a;
+    --fg-secondary: #555;
+    --fg-muted: #888;
+    --border: #e2e2e2;
+    --bg: #ffffff;
+    --bg-surface: #f8f8f7;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --teal: #5ec4b2;
+      --teal-light: rgba(30, 133, 116, 0.15);
+      --teal-dark: #a6f4e5;
+      --orange: #f8a060;
+      --orange-light: rgba(239, 111, 46, 0.12);
+      --pearl: #2a2725;
+      --charcoal: #e8e4e0;
+      --fg: #e4e4e4;
+      --fg-secondary: #aaa;
+      --fg-muted: #777;
+      --border: #333;
+      --bg: #111;
+      --bg-surface: #1a1a1a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --teal: #5ec4b2;
+    --teal-light: rgba(30, 133, 116, 0.15);
+    --teal-dark: #a6f4e5;
+    --orange: #f8a060;
+    --orange-light: rgba(239, 111, 46, 0.12);
+    --pearl: #2a2725;
+    --charcoal: #e8e4e0;
+    --fg: #e4e4e4;
+    --fg-secondary: #aaa;
+    --fg-muted: #777;
+    --border: #333;
+    --bg: #111;
+    --bg-surface: #1a1a1a;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 max(16px, env(safe-area-inset-left, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 0 4rem;
+  }
+
+  /* ── Header ── */
+  header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--teal);
+  }
+  .ticket-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--fg-secondary);
+    margin-bottom: 1rem;
+    max-width: 600px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 13px;
+    color: var(--fg-muted);
+  }
+  .meta strong { color: var(--fg-secondary); font-weight: 600; }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    background: var(--orange-light);
+    border-left: 3px solid var(--orange);
+    padding: 0.75rem 1rem;
+    margin-top: 1.25rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+    color: var(--fg-secondary);
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--orange); }
+
+  /* ── Sections ── */
+  section {
+    margin-bottom: 2.5rem;
+  }
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--fg);
+  }
+  .impact-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .impact-label.large { color: var(--orange); background: var(--orange-light); }
+  .impact-label.medium { color: var(--teal); background: var(--teal-light); }
+  .impact-label.none { color: var(--fg-muted); background: var(--bg-surface); }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 0.5rem 0 1rem;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fg-muted);
+    padding: 8px 10px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-secondary);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  td:first-child { color: var(--fg); font-weight: 500; }
+  tr:last-child td { border-bottom: none; }
+
+  /* total row */
+  .total-row td {
+    font-weight: 700;
+    color: var(--fg);
+    border-top: 2px solid var(--border);
+    border-bottom: none;
+    padding-top: 10px;
+  }
+
+  /* ── Callouts ── */
+  .note {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin: 0.75rem 0;
+  }
+  .note.warn {
+    background: var(--orange-light);
+    border-left: 3px solid var(--orange);
+  }
+  .note.info {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+  }
+  .note strong { font-weight: 600; }
+
+  /* ── Color swatches ── */
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 3px 0;
+  }
+  .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* ── Lists ── */
+  ul, ol {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0;
+  }
+  li {
+    margin-bottom: 0.25rem;
+    color: var(--fg-secondary);
+  }
+  li strong { color: var(--fg); }
+
+  /* ── Checklist ── */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .checklist li.blocked .check-box {
+    border-color: var(--orange);
+    background: var(--orange-light);
+  }
+  .blocked-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  /* ── Risk dots ── */
+  .dot-high, .dot-med, .dot-low {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot-high { background: var(--orange); }
+  .dot-med { background: var(--teal); }
+  .dot-low { background: var(--fg-muted); }
+
+  code {
+    font-size: 12px;
+    background: var(--bg-surface);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'SF Mono', 'Menlo', monospace;
+  }
+
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--fg-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    table { font-size: 12.5px; }
+    th, td { padding: 6px 6px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <div class="ticket-badge">DBA-568 Spike</div>
+    <h1>Android Brand Refresh Plan</h1>
+    <p class="subtitle">Updating the Bookshelf+ Material 3 design system for the new brand identity &mdash; colors, logo, and component verification across light, dark, and sepia modes.</p>
+    <div class="meta">
+      <span><strong>Owner:</strong> Fiorella Menendez (RAVN)</span>
+      <span><strong>Team:</strong> DB APP Design</span>
+      <span><strong>Target:</strong> To be decided</span>
+      <span><strong>Priority:</strong> High</span>
+    </div>
+    <div class="disclaimer">
+      <strong>Note:</strong> This plan is based on the <strong>PROPOSED</strong> Bookshelf Branding guide (November 2026) &mdash; the latest version provided by marketing. It is not yet the final approved version. Scope, color values, and specific decisions in this document may change once the final branding guide is approved and delivered.
+    </div>
+  </header>
+
+  <!-- Executive Summary -->
+  <section>
+    <div class="section-num">Summary</div>
+    <h2>Executive Summary</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">We've completed the Android design system spike (DBA-568) and reviewed it against the PROPOSED branding guide. Here are our answers to each of your questions:</p>
+
+    <table>
+      <thead><tr><th>#</th><th>Question</th><th>Our answer</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Dark &amp; sepia modes</strong></td>
+          <td>Dark mode exists but not every color has a dark variant. We complete the dark palette and build sepia mode (net-new on Android, using the same primitives defined on iOS). Pearl for light mode cards/surfaces, Charcoal for dark mode cards/surfaces &mdash; main backgrounds stay pure white/black. Sepia is <strong>eBook reader only</strong>. <strong>Pearl &amp; Charcoal hex codes need brand team confirmation</strong> (PDF values don&rsquo;t match rendered colors).</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Contrast / colors</strong></td>
+          <td>Noted &mdash; app primary is Teal 5 <code>#1d8574</code>. Dark text on orange buttons, testing all usages for 4.5:1.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Font weights</strong></td>
+          <td>Calling it out: collapsing Medium into Regular loses body emphasis distinction. <strong>Recommend keeping Roboto</strong> as platform exception (same as iOS keeping SF Pro). Needs your sign-off.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Dynamic text sizing</strong></td>
+          <td>Body text follows system scaling uncapped. Headlines/titles capped (48/32px). Labels capped (20px). Display fixed. Details in Section 1.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>DM Sans licensing</strong></td>
+          <td>Confirmed open-licensed. Moot if Roboto stays on Android.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Icon &amp; logo files</strong></td>
+          <td>We produce all Android-specific assets from the SVG source files (provided by Scott&rsquo;s team) and send for review.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Timing</strong></td>
+          <td>Working from PROPOSED guide. Logo work can proceed. Color tokens blocked until final guide confirmed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:1.25rem;font-weight:600;">Estimate: 42&ndash;60 hours (~6&ndash;8 working days), assuming Roboto stays.</p>
+
+    <div class="note warn" style="margin-top:1rem">
+      <strong>Items that need your decision:</strong>
+      <ul style="margin:0.5rem 0 0;padding-left:1.25rem">
+        <li>Sign-off on keeping Roboto (platform exception to the guide's DM Sans spec)</li>
+        <li><s>Confirmation that Teal 5 is correct</s> &mdash; <strong>Confirmed by Scott.</strong> Teal 5 (<code>#1d8574</code>) is the app primary.</li>
+        <li>Approval of the dynamic text sizing recommendation</li>
+        <li><strong>Confirm correct hex values for ALL primary colors</strong> (PDF hex codes don&rsquo;t match rendered colors for Teal 5, Orange 4, Pearl, Charcoal &mdash; only pure black matches)</li>
+        <li>Final brand guide delivery</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1. Scope -->
+  <section>
+    <div class="section-num">Section 1</div>
+    <h2>Scope: Design System Elements Affected</h2>
+
+    <h3>Colors <span class="impact-label large">Large update</span></h3>
+    <p>The color system is the biggest area of change. The design system has two layers of color tokens that both need updating &mdash; primitive ramps and semantic tokens across 3 theme modes.</p>
+
+    <p style="margin-top:1rem;font-weight:600;">Brand guide color values:</p>
+    <table>
+      <thead><tr><th>Color</th><th>Guide hex</th><th>Eyedropper hex</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#ef6f2e"></span> Orange 4</span></td>
+          <td><code>#EF6F2E</code></td>
+          <td><code>#EFCF2D</code> <span style="color:var(--orange);font-size:12px">⚠</span></td>
+          <td>Logo, brand moments (guide calls this "the primary brand color")</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#1d8574"></span> Teal 5</span></td>
+          <td><code>#1D8574</code></td>
+          <td><code>#188671</code> <span style="color:var(--orange);font-size:12px">⚠</span></td>
+          <td>App primary &mdash; buttons, links, nav (confirmed by Scott)</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#f7f4f0"></span> Pearl</span></td>
+          <td><code>#F7F4F0</code></td>
+          <td><code>#F4F3EE</code> <span style="color:var(--orange);font-size:12px">⚠</span></td>
+          <td>Cards &amp; small secondary backgrounds in light mode only (main background stays white)</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-row"><span class="swatch" style="background:#3a3633"></span> Charcoal</span></td>
+          <td><code>#3A3633</code></td>
+          <td><code>#3A3532</code> <span style="color:var(--orange);font-size:12px">⚠</span></td>
+          <td>Cards &amp; small secondary backgrounds in dark mode only (main background stays black)</td>
+        </tr>
+        <tr>
+          <td>Pure Black</td>
+          <td><code>#000000</code></td>
+          <td><code>#000000</code> <span style="color:var(--teal);font-size:12px">✓</span></td>
+          <td>Only color where PDF renders correctly</td>
+        </tr>
+        <tr>
+          <td>Teal 1&ndash;7</td>
+          <td><code>#d7fff7</code> &rarr; <code>#104949</code></td>
+          <td>&mdash;</td>
+          <td>Full ramp available for semantic tokens</td>
+        </tr>
+        <tr>
+          <td>Orange 1&ndash;7</td>
+          <td><code>#ffe2cc</code> &rarr; <code>#653024</code></td>
+          <td>&mdash;</td>
+          <td>Full ramp available for semantic tokens</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <strong>Teal 4 vs Teal 5 &mdash; confirmed by Scott:</strong> The brand guide defaults to Teal 4 (<code>#3ca495</code>) throughout. The app uses Teal 5 (<code>#1d8574</code>) &mdash; <strong>confirmed by Scott</strong>. These are visibly different greens &mdash; document this prominently in the handover.
+    </div>
+    <div class="note warn">
+      <strong>Color priority is flipped for the app:</strong> The guide says "Orange leads, teal supports" (page 22). The app inverts this &mdash; teal is primary (actions, navigation), orange is for logo and brand moments only. This is an intentional app-specific exception.
+    </div>
+    <div class="note info" style="border-left:4px solid var(--teal);background:color-mix(in srgb, var(--teal) 8%, transparent)">
+      <strong>Pearl &amp; Charcoal usage decided (Dec 2, 2026):</strong> Pearl (<code>#F7F4F0</code>) is for cards and small secondary backgrounds in light mode only &mdash; pure white stays as the main light mode background. Charcoal (<code>#3A3633</code>) is for cards and small secondary backgrounds in dark mode only &mdash; pure black stays as the main dark mode background. Using Pearl as a full-screen background against white cards would create too harsh a contrast; both colors work better on smaller surfaces. Confirmed by Fiore and Katherine.
+    </div>
+
+    <p style="margin-top:1rem;font-weight:600;">Semantic token counts (per mode):</p>
+    <table>
+      <thead><tr><th>Category</th><th>~Tokens</th><th>Modes</th></tr></thead>
+      <tbody>
+        <tr><td>Icon Colors</td><td>~8</td><td>Light, Dark, Sepia</td></tr>
+        <tr><td>Text Colors</td><td>~12</td><td>Light, Dark, Sepia</td></tr>
+        <tr><td>Background Colors</td><td>~20+</td><td>Light, Dark, Sepia</td></tr>
+        <tr><td>Separator Colors</td><td>~5</td><td>Light, Dark, Sepia</td></tr>
+        <tr><td>State Layers</td><td>~20+</td><td>Light, Dark, Sepia</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note warn">
+      <strong>Dark and sepia palettes don't exist in the brand guide</strong> (confirmed &mdash; zero mentions across all 40 pages). Dark mode exists in the app but not every color has a dark variant. We complete the palette. Sepia mode <strong>does not exist on Android</strong> &mdash; it will be built as a new mode using the same primitives defined and reviewed on iOS, then sent to Scott for review. Sepia is <strong>eBook reader only</strong> on both platforms. Pearl variations for light mode cards/surfaces, Charcoal variations for dark mode cards/surfaces &mdash; main backgrounds stay pure white/black.
+    </div>
+    <div class="note warn">
+      <strong>⚠ BLOCKER &mdash; Brand guide hex discrepancy (ALL primary colors):</strong> Every primary color in the brand guide PDF (except pure black) has a mismatch between the listed hex code and the actual color rendered in the PDF. Specific discrepancies: Teal 5 (guide <code>#1D8574</code> vs eyedropper <code>#188671</code>), Orange 4 (guide <code>#EF6F2E</code> vs eyedropper <code>#EFCF2D</code>), Pearl (guide <code>#F7F4F0</code> vs eyedropper <code>#F4F3EE</code>), Charcoal (guide <code>#3A3633</code> vs eyedropper <code>#3A3532</code>). <strong>The brand team (Scott) must confirm which values are correct before ANY color token work begins.</strong>
+    </div>
+
+    <p style="margin-top:1rem;font-weight:600;">What needs to happen:</p>
+    <ol>
+      <li>Update primitive color ramps from brand guide values</li>
+      <li>Remap semantic tokens to new primitives for Light mode</li>
+      <li>Complete Dark mode palette &mdash; add dark variants for all colors missing them (then Scott reviews)</li>
+      <li>Build Sepia mode from iOS primitives (net-new on Android, eBook reader only; then Scott reviews)</li>
+      <li>Update the Color Mappout page (developer reference)</li>
+      <li>Verify all contrast ratios meet WCAG AA (4.5:1 text, 3:1 large text/icons)</li>
+    </ol>
+
+    <!-- Typography -->
+    <h3>Typography <span class="impact-label none">No change recommended</span></h3>
+
+    <div class="note warn">
+      <strong>Brand guide conflict:</strong> Page 32 (section 5.5, "App Interface") explicitly specifies DM Sans for the app &mdash; Regular for body/nav, Black for headings/buttons. Keeping Roboto is a <strong>platform exception</strong> that requires Scott's sign-off.
+    </div>
+
+    <p style="margin-top:0.75rem">Current state: 30 text styles, all using Roboto.</p>
+
+    <table>
+      <thead><tr><th>Category</th><th>Baseline (Regular)</th><th>Emphasized</th></tr></thead>
+      <tbody>
+        <tr><td>Display L / M / S</td><td>57 / 45 / 36</td><td>Medium</td></tr>
+        <tr><td>Headline L / M / S</td><td>32 / 28 / 24</td><td>Medium</td></tr>
+        <tr><td>Title L / M / S</td><td>22 / 16 / 14</td><td>Medium / Bold</td></tr>
+        <tr><td>Label L / M / S</td><td>14 / 12 / 11</td><td>Bold</td></tr>
+        <tr><td>Body L / M / S</td><td>16 / 14 / 12</td><td>Medium</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note info">
+      <strong>Recommendation: Keep Roboto.</strong> Here&rsquo;s why:
+      <ol style="margin:0.5rem 0 0 1.25rem;padding:0">
+        <li><strong>The brand guide font doesn&rsquo;t have enough weights.</strong> The app uses 3 weights (Regular, Medium, Bold). DM Sans only offers 2 that work for us (Regular and Black) &mdash; we&rsquo;d lose the Medium weight, which is used throughout the app for subtle emphasis in body text, navigation, and labels.</li>
+        <li><strong>Roboto is Android&rsquo;s built-in font.</strong> It works automatically with the system&rsquo;s accessibility settings (text size, bold text). A custom font needs extra work to match that behavior and may not work as smoothly.</li>
+        <li><strong>Same approach as iOS.</strong> On iPhone, we&rsquo;re keeping Apple&rsquo;s native font (SF Pro) for the same reasons. Both platforms use their native font &mdash; consistent strategy.</li>
+        <li><strong>No visual difference for the user.</strong> Roboto and DM Sans are both clean, modern sans-serif fonts. The average user won&rsquo;t notice the difference &mdash; but they will notice if accessibility features break.</li>
+      </ol>
+      <p style="margin:0.75rem 0 0;font-weight:600">If Scott requires DM Sans, add 8&ndash;12 hours for weight mapping and testing across all 30 text styles.</p>
+    </div>
+
+    <!-- Dynamic Text Sizing -->
+    <h3>Dynamic Text Sizing <span class="impact-label medium">Recommendation needed</span></h3>
+    <p>Scott deferred to the design team for a recommendation on which fonts/weights should scale and maximum sizes to hold to.</p>
+    <table>
+      <thead><tr><th>Scale category</th><th>Scales?</th><th>Max size</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Display (L/M/S)</td><td>No</td><td>Fixed</td><td>Decorative/hero text; scaling breaks layout</td></tr>
+        <tr><td>Headline (L/M/S)</td><td>Yes, capped</td><td>48px</td><td>Should grow but not overflow containers</td></tr>
+        <tr><td>Title (L/M/S)</td><td>Yes, capped</td><td>32px</td><td>Important for navigation and section scanning</td></tr>
+        <tr><td>Label (L/M/S)</td><td>Yes, capped</td><td>20px</td><td>Buttons, tabs, chips &mdash; cap to prevent overflow</td></tr>
+        <tr><td>Body (L/M/S)</td><td>Yes, uncapped</td><td>System default</td><td>Primary reading content &mdash; follow system scaling fully</td></tr>
+      </tbody>
+    </table>
+    <div class="note info">
+      <strong>Key principle:</strong> Body text follows Android's system font size without restriction. All weights scale proportionally. If Roboto stays, Android's built-in <code>sp</code> unit handles most of this automatically. Needs Scott's review before including in handover.
+    </div>
+
+    <!-- Logo -->
+    <h3>Logo &amp; App Icon <span class="impact-label medium">Medium update</span></h3>
+    <table>
+      <thead><tr><th>Asset</th><th>Sizes</th><th>Modes</th></tr></thead>
+      <tbody>
+        <tr><td>Brandmark / Deseret (mountain)</td><td>XS, M, L, XL</td><td>Light, Dark</td></tr>
+        <tr><td>Logo (icon + wordmark)</td><td>S, M, L, XL</td><td>Light, Dark</td></tr>
+        <tr><td>Brandmark / Bookshelf+</td><td>SM, S, M, L, XL</td><td>Light, Dark</td></tr>
+        <tr><td>Full Logo (icon + bookshelf+)</td><td>S, M, L, XL</td><td>Light, Dark</td></tr>
+        <tr><td>Brandmark / Digital VIP</td><td>SM, S, M, L, XL</td><td>Light, Dark</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Android-specific assets needed:</strong> Monochrome adaptive icon, splash screen logo, notification icons, Play Store listing assets.</p>
+
+    <div class="note warn">
+      <strong>Retired marks (guide p.18):</strong> Check if any retired marks are still in the design system and remove them.
+    </div>
+
+    <p style="margin-top:0.75rem;font-weight:600;">What needs to happen:</p>
+    <ol>
+      <li>Update all logo/brandmark components with new brand guide assets</li>
+      <li>Remove any retired marks from the design system (cross-reference guide p.18)</li>
+      <li>Confirm SVG source files from Scott&rsquo;s team are in hand (logo already approved)</li>
+      <li>Create monochrome icon variant for Android adaptive icons</li>
+      <li>Create splash screen logo asset</li>
+      <li>Create/update notification icon assets</li>
+      <li>All new assets sent to Scott for approval before handover</li>
+    </ol>
+
+    <!-- Components -->
+    <h3>Components <span class="impact-label medium">Cascading update</span></h3>
+    <p>If color tokens are set up correctly, most component updates should cascade automatically. 27 components total to verify:</p>
+    <table>
+      <thead><tr><th>Touch level</th><th>Components</th></tr></thead>
+      <tbody>
+        <tr><td>High touch</td><td>Buttons (20 variants), Navigation, App bars, Tabs, Chips, Segmented Control, Tags</td></tr>
+        <tr><td>Medium touch</td><td>Cards, Dialogs, Sheets, Text fields, Search, Date pickers, Loading, Snackbar, Tooltips</td></tr>
+        <tr><td>Low touch</td><td>Lists, Dividers, Checkboxes, Radio buttons, Switch, Sliders, Menu, Avatars, Badges</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Out of Scope -->
+    <h3>Out of Scope</h3>
+    <ul>
+      <li>Typography change (if Roboto recommendation accepted)</li>
+      <li>Sizing &amp; spacing tokens &mdash; not affected</li>
+      <li>Icons &amp; iconography &mdash; not changing</li>
+      <li>Layout utilities &mdash; not affected</li>
+      <li>Feature-level screens &mdash; updated separately after system refresh</li>
+      <li>Certification pages (DES-610 through DES-726) &mdash; inherit library changes</li>
+    </ul>
+  </section>
+
+  <!-- 2. Risk Register -->
+  <section>
+    <div class="section-num">Section 2</div>
+    <h2>Risk Register</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Owner</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><span class="dot-high"></span><strong>Brand guide not finalized</strong> &mdash; expected mid-Nov 2026, no "final" confirmation received</td>
+          <td>High</td>
+          <td>Medium</td>
+          <td>Scott F.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><span class="dot-high"></span><strong>Dark mode palette incomplete</strong> &mdash; app has dark mode but not every color has a dark variant; guide only shows light theme</td>
+          <td>High</td>
+          <td>High</td>
+          <td>Fiore + Scott</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><span class="dot-high"></span><strong>Typography goes against brand guide</strong> &mdash; guide p.32 specifies DM Sans for app; keeping Roboto is a platform exception needing sign-off</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>Fiore &rarr; Scott</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><span class="dot-med"></span><strong>Contrast failures with orange</strong> &mdash; orange at 3:1 insufficient for WCAG AA text (4.5:1). Guide contrast matrix (p.25) helps</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>Fiore</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><span class="dot-low"></span><strong>Teal 4 vs Teal 5</strong> &mdash; guide uses Teal 4 <code>#3ca495</code>; app uses Teal 5 <code>#1d8574</code> &mdash; <strong>confirmed by Scott</strong></td>
+          <td>Low</td>
+          <td>Low (confirmed)</td>
+          <td>Fiore &rarr; Devs</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><span class="dot-med"></span><strong>Timeline not yet defined</strong> &mdash; once decided, timeline pressure determines sequencing</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>All</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><span class="dot-low"></span><strong>Android-specific icon assets</strong> &mdash; not in brand guide; design team produces from SVG source files</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Fiore + Katherine &rarr; Scott approval</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><span class="dot-low"></span><strong>Component cascade failures</strong> &mdash; some components may not inherit color changes automatically</td>
+          <td>Medium</td>
+          <td>Medium</td>
+          <td>Fiore</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><span class="dot-high"></span><strong>Brand guide hex discrepancy (ALL primary colors)</strong> &mdash; PDF hex codes don&rsquo;t match rendered colors for Teal 5 (<code>#1D8574</code> vs <code>#188671</code>), Orange 4 (<code>#EF6F2E</code> vs <code>#EFCF2D</code>), Pearl (<code>#F7F4F0</code> vs <code>#F4F3EE</code>), Charcoal (<code>#3A3633</code> vs <code>#3A3532</code>). Only pure black matches. <strong>ALL color token work blocked.</strong></td>
+          <td>High</td>
+          <td>High</td>
+          <td>Scott / brand team</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Effort Estimate -->
+  <section>
+    <div class="section-num">Section 3</div>
+    <h2>Effort Estimate</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">Assumes typography stays as Roboto. If DM Sans is required, add 8&ndash;12 hours for weight mapping + verification.</p>
+    <table>
+      <thead><tr><th>Task</th><th style="text-align:right">Hours</th><th>Dependencies</th></tr></thead>
+      <tbody>
+        <tr><td>Color primitives update</td><td style="text-align:right">3&ndash;4h</td><td>Final brand guide</td></tr>
+        <tr><td>Light mode semantic tokens</td><td style="text-align:right">4&ndash;6h</td><td>Color primitives</td></tr>
+        <tr><td>Dark mode palette completion</td><td style="text-align:right">6&ndash;8h</td><td>Light mode done</td></tr>
+        <tr><td>Sepia mode (new &mdash; from iOS primitives, eBook reader only)</td><td style="text-align:right">3&ndash;4h</td><td>iOS sepia reviewed + Light mode done</td></tr>
+        <tr><td>Scott review cycles</td><td style="text-align:right">2&ndash;4h</td><td>Palettes ready</td></tr>
+        <tr><td>Logo &amp; brandmark updates</td><td style="text-align:right">4&ndash;6h</td><td>SVG source files from Scott</td></tr>
+        <tr><td>Android-specific icon assets</td><td style="text-align:right">3&ndash;4h</td><td>Logo updates done</td></tr>
+        <tr><td>Component verification (27 components)</td><td style="text-align:right">6&ndash;8h</td><td>All tokens updated</td></tr>
+        <tr><td>Color Mappout page update</td><td style="text-align:right">2&ndash;3h</td><td>All tokens finalized</td></tr>
+        <tr><td>Contrast audit (guide matrix helps)</td><td style="text-align:right">2&ndash;3h</td><td>All tokens finalized</td></tr>
+        <tr><td>Handover documentation</td><td style="text-align:right">3&ndash;4h</td><td>Everything above</td></tr>
+        <tr><td style="color:var(--fg-muted)">Buffer for revisions</td><td style="text-align:right;color:var(--fg-muted)">4&ndash;6h</td><td></td></tr>
+        <tr class="total-row"><td><strong>Total estimate</strong></td><td style="text-align:right"><strong>42&ndash;60h</strong></td><td><strong>~6&ndash;8 working days</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note info" style="margin-top:1rem;border-left:4px solid var(--teal);background:color-mix(in srgb, var(--teal) 8%, transparent)">
+      <strong>Comparison to iOS (DBA-558):</strong> Android estimate is 42&ndash;60h vs. iOS&rsquo;s 37&ndash;55h. The difference comes from: dark mode palette incomplete (build vs update), potential typography change (DM Sans risk), and more semantic tokens to remap.
+    </div>
+    <p style="margin-top:0.5rem;font-size:13px;color:var(--fg-muted)"><strong>Critical path:</strong> Brand guide finalization &rarr; Color primitives &rarr; Light mode tokens &rarr; Dark/Sepia palettes &rarr; Scott review &rarr; Component verification &rarr; Handover</p>
+  </section>
+
+  <!-- 4. Handover -->
+  <section>
+    <div class="section-num">Section 4</div>
+    <h2>Handover Plan for Android Dev Team</h2>
+
+    <p style="font-weight:600;margin-bottom:0.5rem">Deliverables:</p>
+    <table>
+      <thead><tr><th>Deliverable</th><th>Format</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Updated Figma library</td><td>Figma link</td><td>M3 Design Kit with all brand changes applied</td></tr>
+        <tr><td>Color token mapping</td><td>Figma + spreadsheet</td><td>Old &rarr; New for every semantic token, all 3 modes</td></tr>
+        <tr><td>Typography reference</td><td>Figma page</td><td>Confirmation Roboto stays (or DM Sans mapping)</td></tr>
+        <tr><td>Logo asset exports</td><td>PNG / SVG</td><td>All variants at all Android densities</td></tr>
+        <tr><td>App icon assets</td><td>PNG</td><td>Adaptive icon (monochrome), splash screen, notification icons at all density buckets</td></tr>
+        <tr><td>Contrast audit report</td><td>Spreadsheet</td><td>WCAG AA pass/fail for every color combination</td></tr>
+        <tr><td>Change summary</td><td>Doc / Linear</td><td>What changed, what's new, what's unchanged</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-weight:600;margin-top:1.25rem;margin-bottom:0.5rem">Process:</p>
+    <ol>
+      <li><strong>Design review meeting</strong> &mdash; walk Android dev team (Tom Welch) through all changes in Figma</li>
+      <li><strong>Token export</strong> &mdash; export updated tokens as JSON or Android XML resources</li>
+      <li><strong>Asset export</strong> &mdash; deliver all logo/icon assets at mdpi through xxxhdpi densities</li>
+      <li><strong>Q&amp;A session</strong> &mdash; dedicated time for dev questions on implementation</li>
+      <li><strong>Implementation support</strong> &mdash; design team available for questions as devs build</li>
+    </ol>
+
+    <p style="font-weight:600;margin-top:1.25rem;margin-bottom:0.5rem">Dev implementation notes:</p>
+    <ul>
+      <li>Color tokens use M3 semantic naming &rarr; map to Android <code>MaterialTheme.colorScheme</code></li>
+      <li>If Roboto stays, no typography changes needed in code</li>
+      <li>Adaptive icon, splash screen, notification icons follow Android platform APIs</li>
+      <li>Dark mode maps to Android <code>isSystemInDarkTheme()</code></li>
+      <li>Sepia mode is app-specific (eBook reader), not an Android system theme</li>
+    </ul>
+  </section>
+
+  <!-- 5. Responses to Scott's Questions -->
+  <section>
+    <div class="section-num">Section 5</div>
+    <h2>Responses to Scott's Questions</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">Mapping each question from the email thread to our answer:</p>
+    <table>
+      <thead><tr><th>#</th><th>Scott's question</th><th>Scott's answer</th><th>Our plan</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Dark &amp; sepia modes</strong> &mdash; who builds them?</td>
+          <td>"Have you guys build these out and send them back for review"</td>
+          <td>Dark mode exists but not every color has a dark variant. We complete the palette. Sepia mode is net-new on Android &mdash; built from the same primitives defined and reviewed on iOS. Sepia is eBook reader only on both platforms. Pearl for cards/surfaces (light), Charcoal for cards/surfaces (dark). <strong>ALL primary color hex codes need brand team confirmation (Teal 5, Orange 4, Pearl, Charcoal &mdash; only pure black matches).</strong> 6&ndash;8h dark, 3&ndash;4h sepia + Scott review.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Contrast for Orange/Teal</strong> &mdash; which treatment?</td>
+          <td>"Main colors are Orange 4 and Teal 5 &mdash; error on my part." Leans dark text on orange.</td>
+          <td>App primary = Teal 5 <code>#1d8574</code>. Dark text on orange buttons. Guide contrast matrix (p.25) accelerates audit.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Font weights</strong> &mdash; map to 3 approved?</td>
+          <td>"Keep to three weights... call it out if not enough breadth."</td>
+          <td><strong>Calling it out:</strong> collapsing Medium into Regular loses body emphasis distinction. Recommend keeping Roboto as platform exception. Needs sign-off.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Dynamic text sizing</strong> &mdash; recommendation?</td>
+          <td>"I would love a recommendation... I'd defer to you."</td>
+          <td>Body text follows system scaling uncapped. Headlines/titles/labels scale with caps. Display fixed. See Section 1 above.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>DM Sans licensing</strong> &mdash; can we bundle?</td>
+          <td>"Google fonts... open-licensed and free to embed."</td>
+          <td>Confirmed (SIL Open Font License). Moot if Roboto stays on Android.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Icon/logo files</strong> &mdash; who provides?</td>
+          <td>"Work from what you have and let me review."</td>
+          <td>Design team (Fiore + Katherine) produces all Android-specific assets from SVG source files (provided by Scott&rsquo;s team). Sends to Scott for review.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Timing of final guide</strong> &mdash; what's locked?</td>
+          <td>"No additional changes to logo/emblem/icon. Finalized this week."</td>
+          <td>As of Dec 2026, no "final" version received. Logo work can proceed. Color tokens blocked until confirmed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. Brand Guide Cross-Reference -->
+  <section>
+    <div class="section-num">Section 6</div>
+    <h2>Brand Guide Cross-Reference</h2>
+    <p style="margin-bottom:1rem;color:var(--fg-secondary)">Validated against the PROPOSED Bookshelf Branding guide (November 2026, 40 pages). Key discrepancies between the guide and app decisions:</p>
+    <table>
+      <thead><tr><th>Brand guide says</th><th>App decision</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Orange leads, teal supports (p.22)</td>
+          <td>Teal primary, orange for brand moments</td>
+          <td>Teal is functional (actions, nav); orange is identity</td>
+        </tr>
+        <tr>
+          <td>Teal 4 <code>#3ca495</code> as accent</td>
+          <td>Teal 5 <code>#1d8574</code> as primary</td>
+          <td>Scott's email correction &mdash; visibly different greens</td>
+        </tr>
+        <tr>
+          <td>DM Sans for app interface (p.32)</td>
+          <td>Keep Roboto (platform exception)</td>
+          <td>DM Sans has only 2 usable weights vs. 3 needed; Roboto is Android's built-in accessibility font; same strategy as iOS keeping SF Pro. Needs Scott's sign-off.</td>
+        </tr>
+        <tr>
+          <td>DM Sans weights: ExtraLight, Regular, Black</td>
+          <td>Roboto: full weight range (platform exception)</td>
+          <td>Roboto keeps Medium distinction; DM Sans would collapse to 2 weights</td>
+        </tr>
+        <tr>
+          <td>Pearl as preferred background (p.22)</td>
+          <td>Pearl for cards/surfaces only; white stays as main background</td>
+          <td>Full-screen Pearl vs white cards too harsh; Charcoal same for dark mode</td>
+        </tr>
+        <tr>
+          <td>Light theme only</td>
+          <td>Light + Dark + Sepia (eBook reader)</td>
+          <td>Dark exists (incomplete); sepia is net-new on Android (from iOS primitives). eBook reader only.</td>
+        </tr>
+        <tr>
+          <td>ALL primary color hex values in PDF</td>
+          <td><strong>Hex codes need confirmation for ALL primary colors</strong></td>
+          <td>PDF hex codes don&rsquo;t match rendered colors for Teal 5, Orange 4, Pearl, Charcoal &mdash; only pure black matches</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Next Steps -->
+  <section>
+    <div class="section-num">Section 7</div>
+    <h2>Next Steps</h2>
+    <ul class="checklist">
+      <li class="blocked">
+        <div class="check-box"></div>
+        <div><strong>Confirm all primary color hex codes</strong> with Scott/brand team &mdash; guide vs eyedropper mismatch on Teal 5, Orange 4, Pearl, Charcoal <span class="blocked-tag">Blocked</span></div>
+      </li>
+      <li class="blocked">
+        <div class="check-box"></div>
+        <div><strong>Get Scott's confirmation</strong> on final brand guide <span class="blocked-tag">Blocked</span></div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Present typography</strong> as a platform exception &mdash; we're calling out the weight breadth issue as Scott requested</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Present dynamic text sizing</strong> recommendation to Scott for approval</div>
+      </li>
+      <li>
+        <div class="check-box" style="background:var(--teal);border-color:var(--teal)"></div>
+        <div><s><strong>Clarify Teal 4 vs Teal 5</strong></s> &mdash; Confirmed by Scott. App uses Teal 5 (<code>#1d8574</code>)</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Build sepia mode from iOS primitives</strong> &mdash; net-new on Android, eBook reader only. Same tokens as iOS after review.</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Begin logo asset work</strong> with Katherine &amp; check for retired marks (guide p.18)</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Schedule handover review</strong> meeting with Android dev team (Tom Welch)</div>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <div><strong>Attach this plan</strong> to DBA-568 in Linear</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Figma References -->
+  <section>
+    <div class="section-num">Reference</div>
+    <h2>Figma File References</h2>
+    <table>
+      <thead><tr><th>File/Page</th><th>Node ID</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Material 3 Design Kit (Deseret Book)</td><td><code>60968:34262</code></td><td>Main design system library</td></tr>
+        <tr><td>Colors page</td><td><code>49823:12141</code></td><td>Color guidance + semantic tokens</td></tr>
+        <tr><td>Typography page</td><td><code>60958:20614</code></td><td>Type scale (Roboto, 30 styles)</td></tr>
+        <tr><td>Logos page</td><td><code>60958:14683</code></td><td>All brandmark and logo variants</td></tr>
+        <tr><td>Color Mappout page</td><td><code>61084:1511</code></td><td>Developer token reference mapping</td></tr>
+        <tr><td>Effects page</td><td><code>60958:20227</code></td><td>Shadow and elevation tokens</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    DBA-568 &middot; Bookshelf+ Android Brand Refresh &middot; Spike Plan &middot; December 2026<br>
+    Based on PROPOSED Bookshelf Branding guide (November 2026)
+  </div>
+
+</div>
