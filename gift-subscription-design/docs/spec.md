@@ -102,6 +102,18 @@
 | Add to cart | In card | Sticky at bottom | Done |
 | Home promos | 3 cards | Hidden | Done |
 
+### Blake review · Dec 4, 2026 (post-launch cosmetic pass)
+- **Goal:** this is the final cosmetic pass. Mocks must show only scenarios that are live. Anything not live (promo code, prorated-first-year proposal, unconfirmed pricing) goes to 📦 Archive or a "Future" area so devs aren't confused.
+- **Style guide:** check every Offers + Redeem screen against the current DB style guide (fonts, colors). The live modal uses old style guide fonts.
+- **Offers:** "Your gifts" 1-2-3 steps use a light Bookshelf orange instead of yellow. ADD ANOTHER GIFT becomes a pill (round) button. The recipient icon is a person with no plus.
+- **Redeem · promo code:** not live; removed from all mocks (done Dec 8). Possible early 2027.
+- **Redeem · Order breakdown (always shown on Confirm):** Blake's frames are in the Desktop section (Monthly no Platinum 820:30798 · Monthly + Platinum 817:30745 · 3-month on Yearly 817:30685 · 6-month on Yearly, gift covers it 817:30655 · 6-month on Yearly, gift doesn't cover it 820:30768 · 12-month on Yearly 817:30715). Rows: plan price → automatic discounts (BLACKFRIDAY coupon, Platinum member price, "Applied automatically") → Your price (only when there is a discount) → "Your gift · N months — Covers N months" (no dollar value for the gift) → "Due today" or "Due on {date}" → "Then renews on {date} at {price}". Merge these into the existing Confirm cards ("meld it with the other one").
+- **Gift model:** gifts are a term length, not a dollar value. On Monthly, the gift always covers its months and nothing is due today. On Yearly, a 3- or 6-month gift is subtracted from the year's price. If it covers the price, $0 is due. Blake still has to confirm with Tim what happens to the extra value.
+- **Platinum:** say "Platinum" on the Monthly/Yearly plan options; the breakdown also shows the Platinum line.
+- **Free trial:** stated above the breakdown, so no breakdown line is needed (optional "Free trial" line if eligible).
+- **Remove "estimated tax".** Keep the legal text and the "I agree…" consent checkbox; Blake may update the legal copy.
+- **Chargebee checkout constraint:** billing address goes **above** the card; the card field loads only after the address is filled. The layout can't change much (fonts maybe).
+
 ## Open items
 **Figma TODOs (notes are on the canvas):**
 - [ ] Offers: summary for a saved gift with unnamed recipients ("For: Sam · 2 codes emailed to you"), desktop + mobile.
@@ -113,6 +125,8 @@
 - [ ] Cart page: design desktop + mobile.
 
 **Business decisions (Blake / Finance):**
+- [ ] Order breakdown math: "6-month on Yearly, no coupon" shows $129 − $27 = $103.00 → $25.06 due; should be $102.00 → $24.06. Yearly frames say "Due on 12/4/2027" (after the 12/2/2027 renewal) — likely meant today. Confirm with Blake.
+- [ ] Tim/Chargebee: what happens when a gift is worth more than the yearly price (extra value).
 - [ ] B1 — revisit the redeem payment model (sales tax + card on file + auto-renew were the main friction).
 - [ ] B2 — send E3 at launch, or only when the buyer adds the recipient's email (E6 depends on it).
 - [ ] Prorated first year: keep the current model or adopt the proposal? If proposal: prorate by months ($32.25) or by gift value ($38.97 → $90.03)? Charge when the gift ends?
