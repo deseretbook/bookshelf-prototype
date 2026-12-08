@@ -109,6 +109,7 @@
 - **Redeem · promo code:** not live; removed from all mocks (done Dec 8). Possible early 2027.
 - **Redeem · Order breakdown (always shown on Confirm):** Blake's frames are in the Desktop section (Monthly no Platinum 820:30798 · Monthly + Platinum 817:30745 · 3-month on Yearly 817:30685 · 6-month on Yearly, gift covers it 817:30655 · 6-month on Yearly, gift doesn't cover it 820:30768 · 12-month on Yearly 817:30715). Rows: plan price → automatic discounts (BLACKFRIDAY coupon, Platinum member price, "Applied automatically") → Your price (only when there is a discount) → "Your gift · N months — Covers N months" (no dollar value for the gift) → "Due today" or "Due on {date}" → "Then renews on {date} at {price}". Merge these into the existing Confirm cards ("meld it with the other one").
 - **Order breakdown in Confirm cards (done Dec 8):** placed right after the plan options. Monthly, no Platinum → Confirm New member (200:9897 · 203:4667), Not active (200:10234 · 203:3727), No card (200:10409 · 203:3939). Monthly + Platinum → Platinum (254:5588 · 253:3223), replacing the old "Price breakdown". 3-month on Yearly → Gift shorter than plan (254:5513), without the Platinum row: $129 − $39 = $90, due $51.03 plus tax (derived from Blake's formula, not in his frames). Removed the "Due today" summary row (mobile New member). Monthly cards' renewal alert now says $12.99 per month (it said $129.00 per year). Blake's source frames stay in the Desktop section for reference.
+- **Done Dec 8:** "Plan option" component (128:206) has a new "Platinum tag" boolean; on in mobile Platinum. Consent checkbox added to both Platinum cards. Billing address now sits above "Your payment card" on the Confirm cards that collect a card (New member 200:9897 · 203:4667, No card on file 200:10409 · 203:3939). Proposal and Stacked-discounts screens weren't touched (to be archived).
 - **Gift model:** gifts are a term length, not a dollar value. On Monthly, the gift always covers its months and nothing is due today. On Yearly, a 3- or 6-month gift is subtracted from the year's price. If it covers the price, $0 is due. Blake still has to confirm with Tim what happens to the extra value.
 - **Platinum:** say "Platinum" on the Monthly/Yearly plan options; the breakdown also shows the Platinum line.
 - **Free trial:** stated above the breakdown, so no breakdown line is needed (optional "Free trial" line if eligible).
@@ -122,9 +123,7 @@
 - [ ] Redeem: move Questions to a full-width section below (like Offers), all screens.
 - [ ] Redeem: remove the Account → Redeem progress bar and the "Due today" rows (removed in prototype only).
 - [ ] Redeem: desktop Confirm frame preview still shows "Welcome Back" + teal button — check it.
-- [ ] Redeem: Platinum Confirm cards have no consent checkbox (Blake requires it); mobile Platinum plan options lack the PLATINUM tag that desktop has.
 - [ ] Redeem: Yearly option strikethrough shows "$129.00/year SAVE $26.88" (strikethrough equals the price) on regular Confirm cards — fix the reference price.
-- [ ] Redeem: move billing address above the card (Chargebee) on all Confirm screens.
 - [ ] Emails: the orange gift card image is only 56 px; place a larger image for sharper output.
 - [ ] Cart page: design desktop + mobile.
 
