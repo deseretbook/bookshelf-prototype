@@ -123,12 +123,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;col
 .pcard button{background:none;border:0;padding:0;color:var(--bronze);font-size:12px;text-transform:uppercase}
 
 /* shared: how it works + questions */
-.faq{border-top:1px solid var(--granite)}
-.faq details{border-bottom:1px solid var(--granite)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;cursor:pointer;font-size:15px}
+.faq{border:1px solid var(--granite);border-radius:8px;overflow:hidden;background:var(--white)}
+.faq details+details{border-top:1px solid var(--granite)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;cursor:pointer;font-size:15px}
 .faq summary::-webkit-details-marker{display:none}
-.faq details[open] summary .ms{transform:rotate(180deg)}
-.faq p{margin:0 0 16px;color:var(--stone);font-size:14px;max-width:80ch}
+.faq summary .ms{font-size:20px}
+.faq summary .i-close,.faq details[open] summary .i-open{display:none}
+.faq details[open] summary .i-close{display:inline-block}
+.faq p{margin:-6px 16px 16px;color:var(--stone);font-size:14px;max-width:80ch}
 .how{display:flex;flex-direction:column;gap:12px;list-style:none;margin:0;padding:0}
 .how li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .how .n{width:24px;height:24px;border-radius:50%;background:var(--placeholder);display:grid;place-items:center;font-size:11px;flex:none;margin-top:1px}
@@ -142,10 +144,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;col
 .o-intro .lead{font-size:17px;color:var(--charcoal);max-width:520px}
 .ohero{display:block;width:100%;max-width:600px;height:auto}
 .how.o .n{background:var(--bookshelf);color:var(--white);font-weight:500}
-.qs{padding-block:64px;display:flex;flex-direction:column;gap:8px}
+.qs{padding-block:64px;display:flex;flex-direction:column;gap:24px}
 .qs h2{font-size:30px}
-.qs .faq summary{padding:16px 0 6px}
-.qs .faq p{font-size:12px;margin:0 0 16px;max-width:none}
+.qs .faq{max-width:600px}
+.qs .faq p{font-size:12px;max-width:none}
 .gc{background:var(--hero-bg);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:16px}
 .gc>h2{font-size:26px;padding-top:4px}
 .gbox{background:#fff;padding:16px;display:flex;flex-direction:column;gap:16px}
@@ -591,10 +593,10 @@ function footer(){
 }
 const HOW_OFFERS=["Choose a length and check out.","Get a gift code by email, ready to forward or print.","They redeem it on deseretbook.com and read in the Bookshelf+ app."];
 const HOW_REDEEM=["Sign in or create a Deseret Book account.","Redeem your code.","Your gift subscription is added to your Bookshelf+ subscription. Codes never expire."];
-const FAQ_OFFERS=[["Is this a gift card?","No. It’s a gift subscription to Bookshelf+. Only for Bookshelf+."],["What does the person need to redeem it?","A Deseret Book account and a Bookshelf+ subscription with a card on file. New members can start one when they redeem, with a 2-week free trial."],["What if they already subscribe?","Their gift adds time to their current Bookshelf+ subscription. Nothing is refunded or wasted."],["Does it expire?","Never expires."],["Can I buy more than one?","Yes. Set the number of gifts, then add a name for each one or leave them blank. We’ll email you a separate code for each gift."],["Will they be charged anything?","Sales tax applies to the Bookshelf+ subscription, not the gift. After the gift subscription ends, Bookshelf+ renews at the regular price unless they cancel, and we email them first."]];
+const FAQ_OFFERS=[["Is this a gift card?", "No. It’s a gift subscription to Bookshelf+. It can only be used for a Bookshelf+ subscription."], ["What does the person need to redeem it?", "A Deseret Book account and a Bookshelf+ subscription with a card on file. New members can start one when they redeem, with a 2-week free trial. Returning members don’t get a new trial."], ["What if they already subscribe?", "The gift subscription is added to their current Bookshelf+ subscription. Only one gift can run at a time, so another code can be redeemed after the current gift ends."], ["Does it expire?", "No. No expiration or fees."], ["Can I buy more than one?", "Yes. Each gift subscription gets its own code."], ["Will they be charged anything?", "Recipients are responsible for any sales tax based on their location and local tax rates. After the gift ends, Bookshelf+ renews at the plan’s price, plus tax, until they cancel."], ["Can I get a refund?", "Gift subscriptions are non-refundable and not redeemable for cash, except where required by law."]];
 const FAQ_REDEEM=[["Already subscribe?","Your gift subscription is added to your current Bookshelf+ subscription."],["Will I be charged?","Nothing is charged today. Your subscription will renew automatically when your gift subscription ends, unless you cancel. Your gift isn’t taxed. Sales tax applies to your Bookshelf+ subscription based on your billing address, and is charged with each subscription payment. We’ll email you before you’re charged."],["Do I need a Bookshelf+ subscription?","Yes. A Bookshelf+ subscription is required to redeem. If you don’t have one, you can start it here with your gift."],["Can I redeem in the app?","Not yet. Gift subscriptions are redeemed on deseretbook.com, then you can read and listen in the Bookshelf+ app."],["What if I cancel?","You keep Bookshelf+ until your gift subscription ends. Canceling only stops your subscription from renewing after that."]];
 const howList=items=>`<ol class="how">${items.map((t,i)=>`<li><span class="n">${i+1}</span><span>${t}</span></li>`).join("")}</ol>`;
-const faqList=items=>`<div class="faq">${items.map(([q,a])=>`<details><summary>${q}${ic("expand_more")}</summary><p>${a}</p></details>`).join("")}</div>`;
+const faqList=items=>`<div class="faq">${items.map(([q,a])=>`<details><summary>${q}${ic("add","i-open")}${ic("remove","i-close")}</summary><p>${a}</p></details>`).join("")}</div>`;
 const howBlock=(how,faq)=>`<div style="display:flex;flex-direction:column;gap:14px"><h2 class="h-card">How It Works</h2>${howList(how)}</div><div style="display:flex;flex-direction:column;gap:6px"><h2 class="h-card">Questions</h2>${faqList(faq)}</div>`;
 
 /* ---------- home ---------- */
@@ -663,7 +665,7 @@ function offers(){
       <div class="ghr"></div>
       <p class="gnote">Have a gift subscription? <button class="link" data-go="redeem-manual">Redeem it</button></p>
     </div></div></div>
-    <section class="wrap qs"><h2>Questions</h2><div class="faq">${FAQ_OFFERS.map(([q,a])=>`<details open><summary>${q}${ic("expand_more")}</summary><p>${a}</p></details>`).join("")}</div></section>`;
+    <section class="wrap qs"><h2>Questions</h2><div class="faq">${FAQ_OFFERS.map(([q,a],k)=>`<details${k===0?" open":""}><summary>${q}${ic("add","i-open")}${ic("remove","i-close")}</summary><p>${a}</p></details>`).join("")}</div></section>`;
 }
 
 /* ---------- cart ---------- */
@@ -796,7 +798,7 @@ function redeem(){
   return `<div class="wrap two rd"><div class="leftcol"><h1 class="h-page">Redeem a Gift Subscription</h1>${showBanner?banner():""}<div class="mob-hide" style="display:contents">${how}</div></div>
     <div class="rightcol">${S.step==="code"?codeCard():confirmCard()}</div></div>
     <div class="wrap mob-only" style="display:none">${how}</div>
-    <section class="wrap qs"><h2>Questions</h2><div class="faq">${FAQ_REDEEM.map(([q,a])=>`<details open><summary>${q}${ic("expand_more")}</summary><p>${a}</p></details>`).join("")}</div></section>`;
+    <section class="wrap qs"><h2>Questions</h2><div class="faq">${FAQ_REDEEM.map(([q,a],k)=>`<details${k===0?" open":""}><summary>${q}${ic("add","i-open")}${ic("remove","i-close")}</summary><p>${a}</p></details>`).join("")}</div></section>`;
 }
 function modal(){
   if(!S.modal) return "";
