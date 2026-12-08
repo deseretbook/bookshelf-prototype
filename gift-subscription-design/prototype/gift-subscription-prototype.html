@@ -624,7 +624,7 @@ function offersTotal(){ return S.addedGifts.reduce((a,g)=>a+giftPrice(g.len,g.re
 function rrow(g,i){
   const n=S.gifts.length, open=g.open;
   const sub=(g.name||g.email)?`For: ${esc(g.name)}${g.name&&g.email?" · ":""}${esc(g.email)}`:"Not added — we’ll email the code to you";
-  let h=`<div class="rrow"><button class="rrow-h" data-act="rtog" data-i="${i}" aria-expanded="${open}">${open?"":`<span class="av">${ic("person_add")}</span>`}<span class="who"><b>${open||n>1?`Recipient ${i+1}`:"Recipient"}</b>${open?"":`<small>${sub}</small>`}</span>${ic(open?"expand_less":"expand_more")}</button>`;
+  let h=`<div class="rrow"><button class="rrow-h" data-act="rtog" data-i="${i}" aria-expanded="${open}">${open?"":`<span class="av">${ic("person")}</span>`}<span class="who"><b>${open||n>1?`Recipient ${i+1}`:"Recipient"}</b>${open?"":`<small>${sub}</small>`}</span>${ic(open?"expand_less":"expand_more")}</button>`;
   if(open) h+=`<div class="rrow-b">
       <div class="field"><label for="rn${i}">Recipient’s name</label><div class="box"><input id="rn${i}" data-bind="name" data-i="${i}" value="${esc(g.name)}"></div></div>
       <div class="field ${g.emailErr?"err":""}"><label for="re${i}">Recipient’s email</label><div class="box"><input id="re${i}" type="email" data-bind="email" data-i="${i}" value="${esc(g.email)}"></div>${g.emailErr?`<div class="errmsg">${ic("error")}Enter a full email address, like name@example.com.</div>`:""}</div>
