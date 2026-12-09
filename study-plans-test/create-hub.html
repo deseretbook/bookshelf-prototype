@@ -1567,6 +1567,23 @@ html, body { height: 100%; margin: 0; }
 .pl-bot svg { width: 26px; height: 26px; }
 
 
+
+.er-right { display: flex; align-items: center; gap: 6px; }
+.er-spot { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--accent-light); color: var(--accent); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.er-spot[hidden] { display: none; }
+.er-spot svg { width: 18px; height: 18px; }
+.er-done { position: absolute; left: 16px; right: 16px; bottom: 10px; z-index: 4; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.14); display: flex; flex-direction: column; gap: 10px; }
+.er-done[hidden] { display: none; }
+.erd-t { display: flex; flex-direction: column; gap: 2px; }
+.erd-t b { font: 600 16px/22px var(--font-body); color: var(--fg); }
+.erd-t span { font: 400 14px/20px var(--font-body); color: var(--fg-secondary); }
+.rdm-row { display: flex; width: 100%; align-items: center; gap: 14px; background: none; border: none; border-top: 1px solid var(--border-light); padding: 14px 0; text-align: left; font-family: var(--font-body); color: var(--fg); cursor: pointer; }
+.rdm-row:first-child { border-top: none; }
+.rdm-row svg { width: 24px; height: 24px; flex: 0 0 auto; color: var(--accent); }
+.rdm-row div { display: flex; flex-direction: column; gap: 2px; }
+.rdm-row b { font-size: 16px; font-weight: 600; }
+.rdm-row span { font-size: 13px; color: var(--fg-secondary); }
+.bk-more { border: none; background: none; color: var(--accent); font: 600 14px var(--font-body); padding: 6px 2px 10px; text-align: left; cursor: pointer; }
 </style>
 
 <div class="phone-frame" id="app">
@@ -2049,6 +2066,19 @@ html, body { height: 100%; margin: 0; }
     <div class="sheet-grip"></div>
     <div id="bookFormatBody"></div>
   </div>
+  <div class="sheet" id="readDoneSheet" role="dialog" aria-modal="true" aria-labelledby="readDoneTitle">
+    <div class="sheet-grip"></div>
+    <div class="sheet-title" id="readDoneTitle">Did you finish today's reading?</div>
+    <div class="sheet-sub" id="readDoneBody"></div>
+    <div class="sheet-actions">
+      <button class="btn btn-primary" onclick="confirmReadDone()">I completed my reading today</button>
+      <button class="btn btn-outline" onclick="closeSheets()">Not yet</button>
+    </div>
+  </div>
+  <div class="sheet" id="rdMoreSheet" role="dialog" aria-modal="true" aria-label="More">
+    <div class="sheet-grip"></div>
+    <div id="rdMoreBody"></div>
+  </div>
   <div class="sheet" id="upgradeSheet" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
     <div class="sheet-grip"></div>
     <div class="upgrade-badge">
@@ -2210,6 +2240,7 @@ html, body { height: 100%; margin: 0; }
       <button onclick="rdDemo('ebook','timed')">E-reader · Timed</button>
       <button onclick="rdDemo('ebook','milestone')">E-reader · Milestone</button>
       <button onclick="rdDemo('ebook','ai')">E-reader · AI plan</button>
+      <button onclick="rdDemo('ebook','plain')">E-reader · Book, no plan</button>
       <button onclick="rdDemo('audio','timed')">Player · Timed</button>
       <button onclick="rdDemo('audio','milestone')">Player · Milestone</button>
       <button onclick="rdDemo('audio','ai')">Player · AI plan</button>
@@ -3187,9 +3218,10 @@ function renderDetail() {
   document.getElementById('app').dataset.art = 'cover';
   document.getElementById('app').style.setProperty('--hero', heroColor(id));
   document.getElementById('detailCover').innerHTML = coverSvg(id, { aspect: ((document.getElementById('app').clientWidth || 390) / 148), size: 'full', badge: 'bl' });
+  const studyDays = plan.sched ? ` · ${dowText(plan.sched.dows)}` : ''; // the days the member chose, for plans they made
   document.getElementById('detailMeta').textContent = active
-    ? `${plan.focus} · ${plan.timePerDay} min a day`
-    : `${plan.focus} · ${durationLabel(plan)} · ${plan.timePerDay} min a day`;
+    ? `${plan.focus} · ${plan.timePerDay} min a day${studyDays}`
+    : `${plan.focus} · ${durationLabel(plan)} · ${plan.timePerDay} min a day${studyDays}`;
 
   const rem = isPremium() ? reminders[id] : null;
   document.getElementById('detailReminderBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>${rem || 'Set reminder'}`;
@@ -3604,7 +3636,7 @@ function rdSetup(id, d, i) {
   const plan = PLANS[id], [type, title, sub, min] = getItem(id, d, i), k = id + ':' + d + ':' + i;
   const bk = BOOKS.find(b => b.title === plan.request) || BOOKS.find(b => b.title === sub) || BOOKS.find(b => title.startsWith(b.title)) || null;
   const ch = +((/ch\.\s*(\d+)/.exec(title) || [])[1] || 0);
-  Object.assign(RD, { id, d, i, k, plan, type, title, sub, bk, mode: rdMode(plan), goalMin: min || 10, goalSecs: (min || 10) * 60, reached: doneSet(id).has(d + ':' + i), paused: false, playing: false, rate: 1, bookName: bk ? bk.title : (title.split(', ch.')[0] || plan.title) });
+  Object.assign(RD, { id, d, i, k, plan, type, title, sub, bk, mode: rdMode(plan), goalMin: min || 10, goalSecs: (min || 10) * 60, reached: doneSet(id).has(d + ':' + i), autoDone: false, scrubbing: false, paused: false, playing: false, rate: 1, bookName: bk ? bk.title : (title.split(', ch.')[0] || plan.title) });
   RD.outside = rdFrom === 'library'; RD.backTo = rdFrom === 'library' ? 'my-plans-lib' : 'detail';
   currentPlan = id; currentItem = { d, i };
   if (type === EB) {
@@ -3655,9 +3687,12 @@ function rdUpdate() {
     const a = document.getElementById('erPg');
     if (a) a.textContent = `Page ${FN(RD.page)} of ${FN(RD.total)} · ${Math.round(RD.page / RD.total * 100)}%`;
   } else plSync();
+  rdDoneUi();
+  if (RD.type === AB) rdAutoDone();
 }
 function rdTick() {
   if (currentScreen !== 'ereader' && currentScreen !== 'player') return;
+  if (RD.scrubbing) return; // dragging the progress bar never adds or removes time
   if (RD.type === EB ? RD.paused : !RD.playing) return;
   const inc = timerSpeed;
   // The goal stops at 100%, but the time keeps counting: minutes past the goal only show in the statistics
@@ -3668,15 +3703,82 @@ function rdTick() {
 }
 function rdStart() { clearInterval(rdHandle); rdHandle = setInterval(rdTick, 1000); }
 function rdStop() { clearInterval(rdHandle); rdHandle = null; if (RD.k) { if (RD.type === EB) rdPage[RD.k] = RD.page; else rdPosMap[RD.k] = RD.pos; } RD.playing = false; }
-function rdClose() { navigateTo(RD.outside ? (RD.backTo || 'my-plans-lib') : 'detail'); }
-function rdToPlan() { navigateTo('detail', RD.id); }
+function rdClose() {
+  const settle = RD.autoDone, key = RD.d + ':' + RD.i; // an audiobook day that finished by itself is settled when the member leaves
+  if (settle) { RD.autoDone = false; doneSet(RD.id).delete(key); }
+  navigateTo(RD.outside ? (RD.backTo || 'my-plans-lib') : 'detail');
+  if (settle) completeItem(RD.id, RD.d, RD.i);
+}
+function rdToPlan() {
+  const settle = RD.autoDone, key = RD.d + ':' + RD.i;
+  if (settle) { RD.autoDone = false; doneSet(RD.id).delete(key); }
+  navigateTo('detail', RD.id);
+  if (settle) completeItem(RD.id, RD.d, RD.i);
+}
 function rdTogglePause() { RD.paused = !RD.paused; rdUpdate(); }
 function rdToast(t) { showToast(t); }
 function rdTopHtml(kind) {
   const tools = [['toc', 'Table of contents'], ['hl', 'Highlight'], ['aa', 'Text size'], ['bm', 'Bookmark'], ['search', 'Search'], ['more', 'More']];
-  if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
+  if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button aria-label="${l}" onclick="${k === 'more' ? 'rdMore()' : `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
   return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Back to plan"><svg class="nbv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><span class="pl-sp"></span><button class="glass er-circle share" aria-label="Share" onclick="rdToast('Share')">${RDI.share}</button><div class="glass er-pill pl-pill" role="toolbar" aria-label="Player tools">${[['dl', 'Download'], ['info', 'Details'], ['gear', 'Settings']].map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
 }
+
+
+/* ---------- Finishing a reading day ----------
+   Ebook: the member confirms ("I completed my reading today"). Reaching the page count never does it, because people jump around in a book.
+   Audiobook: timed plans finish by themselves when the playing time is up (the timer counts only while audio plays);
+   milestone plans finish when the listening position reaches the spot. */
+const rdIsDone = () => doneSet(RD.id).has(RD.d + ':' + RD.i);
+function rdDoneUi() {
+  if (RD.type !== EB) return;
+  const spot = document.getElementById('erSpot'), card = document.getElementById('erDone'); if (!spot || !card) return;
+  const live = isStarted(RD.id) && !isFinished(RD.id) && !rdIsDone() && isPremium();
+  spot.hidden = !live;
+  const reached = live && RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1);
+  card.hidden = !reached;
+  if (reached && !card.innerHTML) card.innerHTML = `<div class="erd-t"><b>You reached today's goal</b><span>Jumping ahead doesn't finish the day. Tell us when you're done.</span></div><button class="btn btn-primary" onclick="askReadDone('reader')">I completed my reading today</button>`;
+}
+function rdAutoDone() {
+  if (RD.autoDone || RD.mode === 'plain' || !(RD.reached || rdFrac() >= 1)) return;
+  if (!isStarted(RD.id) || isFinished(RD.id) || rdIsDone()) return;
+  RD.autoDone = true; doneSet(RD.id).add(RD.d + ':' + RD.i);
+  showToast("Today's listening is done");
+}
+let readDonePending = null;
+function askReadDone(src) {
+  const r = src === 'reader' ? { id: RD.id, d: RD.d, i: RD.i, from: 'reader' } : { id: src.id, d: src.d, i: src.i, from: 'plan' };
+  readDonePending = r;
+  let body = "Reaching the page count doesn't finish the day on its own. Tap the button when you're happy with today's reading. Jumping ahead or skipping around is fine.";
+  if (r.from === 'reader' && RD.mode !== 'plain' && !(RD.reached || rdFrac() >= 1)) {
+    const left = RD.mode === 'milestone' ? Math.max(0, RD.pEnd - RD.page) : 0;
+    body = left ? `You have ${left} ${left === 1 ? 'page' : 'pages'} to go to your spot. You can still finish the day if you've read what you wanted.` : "You haven't reached today's goal yet. You can still finish the day if you've read what you wanted.";
+  } else if (r.from === 'plan') body = "Tap the button once you've finished today's reading in this ebook. Jumping ahead or skipping around is fine.";
+  document.getElementById('readDoneBody').textContent = body;
+  openSheet('readDoneSheet');
+}
+function confirmReadDone() {
+  const r = readDonePending; closeSheets(); readDonePending = null; if (!r) return;
+  if (r.from === 'reader') { rdStop(); currentPlan = r.id; currentItem = { d: r.d, i: r.i }; finishReaderItem(); }
+  else completeItem(r.id, r.d, r.i);
+}
+// "More" in the e-reader: a low-key way to start a reading plan for a book that is not in a plan yet
+function rdMore() {
+  const can = RD.type === EB && RD.bk && !(RD.plan && RD.plan.source === 'book') && !(RD.plan && RD.mode !== 'plain');
+  document.getElementById('rdMoreBody').innerHTML = `${can ? `<button class="rdm-row" onclick="rdCreatePlan()">${PLAN_ICON}<div><b>Create a reading plan</b><span>Set a daily time for ${esc(RD.bk.title)}</span></div></button>` : ''}
+    <button class="rdm-row" onclick="closeSheets(); rdToast('Book details')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></svg><div><b>Book details</b></div></button>
+    <button class="rdm-row" onclick="closeSheets(); rdToast('Share')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M7 11H6a1 1 0 00-1 1v7a1 1 0 001 1h12a1 1 0 001-1v-7a1 1 0 00-1-1h-1"/></svg><div><b>Share</b></div></button>`;
+  openSheet('rdMoreSheet');
+}
+function rdCreatePlan() {
+  closeSheets(); if (needUpgrade()) return;
+  const i = BOOKS.findIndex(b => b.id === RD.bk.id); if (i < 0) return;
+  rdStop(); resetCreate();
+  aiStep = 'bookform'; bookDraft.book = i; bookDraft.format = 'EB'; bookDraft.name = ''; bkStepN = 2; // the book is already filled in
+  setTabActive('studyplans'); navigateTo('ai');
+}
+// The progress bar belongs to the finger while it is dragged: no time is added or removed meanwhile
+['pointerdown', 'touchstart', 'mousedown'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.id === 'plRange') RD.scrubbing = true; }, true));
+['pointerup', 'pointercancel', 'touchend', 'mouseup', 'change'].forEach(ev => document.addEventListener(ev, () => { RD.scrubbing = false; }, true));
 
 /* ----- e-reader ----- */
 function erBodyHtml() {
@@ -3697,9 +3799,9 @@ function renderEreader() {
   document.getElementById('plRoot').innerHTML = ''; // both screens share element ids, so only one is ever filled
   rdFit(document.getElementById('erRoot'));
   document.getElementById('erRoot').innerHTML = `${rdTopHtml('er')}
-    <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
+    <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><div class="er-done" id="erDone" hidden></div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
     ${rdPlanLinkHtml()}
-    <div class="er-foot"><span id="erPg"></span><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div>`;
+    <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div><button class="er-spot" id="erSpot" onclick="askReadDone('reader')" aria-label="I'm done reading for today" hidden>${RDI.flag}</button></div></div>`;
   rdUpdate(); erFit();
 }
 function erTurn(dir) {
@@ -3729,7 +3831,7 @@ function plSync() {
   const r = document.getElementById('plRange'); if (!r) return;
   const c = plChap(), el = RD.pos - c.a, span = c.z - c.a;
   document.getElementById('plCh').textContent = `Chapter ${c.n}`;
-  r.max = span; r.value = el; r.style.setProperty('--p', (span ? el / span * 100 : 0) + '%');
+  r.max = span; if (!RD.scrubbing) r.value = el; // the thumb belongs to the finger while it is dragged r.style.setProperty('--p', (span ? el / span * 100 : 0) + '%');
   document.getElementById('plEl').textContent = hmsClock(el);
   document.getElementById('plRem').textContent = '-' + hmsClock(span - el);
   document.getElementById('plMid').textContent = `${Math.round(RD.pos / RD.len * 100)}% · ${hmsLeft(RD.len - RD.pos)} left`;
@@ -3748,13 +3850,13 @@ function rdDemo(kind, mode) {
   userType = 'premium';
   const b = BOOKS.find(x => x.id === 'happiness'), id = 'demo-' + kind + '-' + mode, eb = kind === 'ebook';
   delete PLANS[id]; Object.keys(rdSecs).filter(k => k.startsWith(id)).forEach(k => delete rdSecs[k]); delete rdPage[id + ':0:0']; delete rdPosMap[id + ':0:0']; delete rdPage[id + ':0:1']; delete rdPosMap[id + ':0:1'];
-  const base = { id, source: mode === 'ai' ? 'ai' : 'book', kind: mode === 'ai' ? 'topic' : 'book', title: mode === 'ai' ? 'Hope in hard times' : b.title, author: b.author, request: mode === 'ai' ? 'Hope in hard times' : b.title, tagline: '', desc: '', focus: '', tags: [], weekTitles: [], people: 0, duration: 7, timePerDay: 30, createdAt: Date.now() };
+  const base = { id, source: mode === 'ai' ? 'ai' : mode === 'plain' ? 'curated' : 'book', kind: mode === 'ai' ? 'topic' : 'book', title: mode === 'ai' ? 'Hope in hard times' : b.title, author: b.author, request: mode === 'ai' ? 'Hope in hard times' : b.title, tagline: '', desc: '', focus: '', tags: [], weekTitles: [], people: 0, duration: 7, timePerDay: 30, createdAt: Date.now() };
   if (mode === 'ai') {
     PLANS[id] = Object.assign(base, { sched: Object.assign(newSched(), { type: 'timed' }), days: [[[S, 'Alma 32:21', 'Faith is not to have a perfect knowledge', 4], [eb ? EB : AB, 'Our Search for Happiness, ch. 2', 'Choosing hope', 12]]] });
   } else {
-    PLANS[id] = Object.assign(base, { sched: Object.assign(newSched(), { type: mode }), days: [[[eb ? EB : AB, eb ? 'Pages 24–44' : 'Listen 0:50–1:20', b.title, 30]]] });
+    PLANS[id] = Object.assign(base, { sched: mode === 'plain' ? undefined : Object.assign(newSched(), { type: mode }), days: [[[eb ? EB : AB, eb ? 'Pages 24–44' : 'Listen 0:50–1:20', b.title, 30]]] });
   }
-  doneSet(id).clear(); startedPlans.add(id); currentPlan = id; setTabActive('library');
+  doneSet(id).clear(); if (mode !== 'plain') startedPlans.add(id); else startedPlans.delete(id); currentPlan = id; setTabActive('library');
   openItem(0, eb && mode === 'ai' ? 1 : eb ? 0 : mode === 'ai' ? 1 : 0);
 }
 
@@ -3872,6 +3974,8 @@ function toggleItem(d, i) {
     renderHub();
     return;
   }
+  // Ebook days are confirmed by the member, never by the page count
+  if (typeof i !== 'string' && getItem(currentPlan, d, i)[0] === EB && !isFinished(currentPlan)) { askReadDone({ id: currentPlan, d, i }); return; }
   completeItem(currentPlan, d, i);
 }
 
@@ -5151,20 +5255,37 @@ const AI_SUGG = [
   ['Peace', 'topic'], ['Stress', 'topic'], ['Discouragement', 'topic'], ['Strengthening my marriage', 'topic'], ['Healing after loss', 'topic'],
   ['John 1–5', 'week'], ['Matthew 3–4', 'week'], ['Alma 32', 'week'], ['3 Nephi 11', 'week'], ['Moroni 7', 'week'],
   ['The Savior\'s baptism', 'lesson'], ['Faith and doubt', 'lesson'], ['Serving one another', 'lesson'],
-  ['Why prayer matters', 'talk'], ['Gratitude for sacrament meeting', 'talk']
+  ['Why prayer matters', 'talk'], ['Gratitude for sacrament meeting', 'talk'],
+  ['The Atonement', 'topic'], ['Forgiveness', 'topic'], ['Jesus\'s miracles', 'topic'], ['Faith in Jesus Christ', 'topic'], ['Repentance', 'topic'], ['The Sacrament', 'topic'], ['Keeping the Sabbath day holy', 'topic']
 ];
+// Placeholder groups for the suggested topics (the real list and its order come from the content team)
+const AI_GROUPS = [
+  ['Gospel topics', ['The Atonement', 'Forgiveness', 'Jesus\'s miracles', 'Faith in Jesus Christ', 'Repentance', 'The Sacrament', 'Keeping the Sabbath day holy']],
+  ['Feelings and life', ['Anxiety', 'Gratitude', 'Feeling lonely', 'Hope in hard times', 'Healing after loss', 'Peace', 'Stress', 'Discouragement']],
+  ['Family', ['Patience with my kids', 'Strengthening my marriage']],
+  ['Scripture readings', ['John 1–5', 'Matthew 3–4', 'Alma 32', '3 Nephi 11', 'Moroni 7']],
+  ['Lessons and talks', ['The Savior\'s baptism', 'Faith and doubt', 'Serving one another', 'Why prayer matters', 'Gratitude for sacrament meeting']]
+];
+const GROUP_SHOW = 4; let aiGrpOpen = {};
 // Starting topics: the same themes as the real study plans in the library
-const AI_START = ['Anxiety', 'Gratitude', 'Feeling lonely', 'Hope in hard times', 'Healing after loss', 'Forgiving someone', 'Strengthening my marriage', 'Patience with my kids'];
+const AI_START = ['The Atonement', 'Forgiveness', 'Jesus\'s miracles', 'Faith in Jesus Christ', 'Anxiety', 'Gratitude', 'Hope in hard times', 'Patience with my kids'];
 const C_KIND = { topic: 'Topic', week: 'Reading', lesson: 'Lesson', talk: 'Talk' };
 function aiCResultsHtml() {
   const q = (aiDraft.q || '').trim(), ql = q.toLowerCase();
   const hits = AI_SUGG.map((x, i) => [x, i]).filter(([x]) => !ql || x[0].toLowerCase().includes(ql));
-  const list = ql ? hits : hits.filter(([x]) => AI_START.includes(x[0])).sort((a, b) => AI_START.indexOf(a[0][0]) - AI_START.indexOf(b[0][0]));
+  const list = hits;
   const row = ([x, i]) => `<button class="bk bk-lib ${aiDraft.text === x[0] ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === x[0]}" onclick="aiCPick(${i})"><div class="bk-cover"><div class="illus">${coverSvg('topic-' + x[0], { source: 'ai', aspect: 1, size: 'tiny' })}</div></div><div class="bk-text"><b>${esc(x[0])}</b></div></button>`;
   const free = q.length >= 3 && !hits.some(([x]) => x[0].toLowerCase() === ql) ? `<button class="bk bk-lib free ${aiDraft.text === q ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === q}" onclick="aiCFree()"><div class="bk-cover free-ico">${SPARK_SVG}</div><div class="bk-text"><b>Make a plan about “${esc(shortText(q, 40))}”</b><em><span class="bk-kind">${C_KIND[aiInfer(q)]}</span></em></div></button>` : '';
-  const head = ql && !hits.length ? '' : `<div class="bk-label">${ql ? 'Suggestions' : 'Suggested topics'}</div>`;
+  if (!ql) {
+    // No search yet: the topics sit in groups, the first few of each, and a group opens up to show the rest
+    const byName = n => { const i = AI_SUGG.findIndex(x => x[0] === n); return i < 0 ? null : [AI_SUGG[i], i]; };
+    return AI_GROUPS.map(([g, names], gi) => { const all = names.map(byName).filter(Boolean), open = aiGrpOpen[gi], shown = open ? all : all.slice(0, GROUP_SHOW);
+      return `<div class="bk-label">${g}</div>${shown.map(row).join('')}${all.length > GROUP_SHOW ? `<button class="bk-more" onclick="aiGroupToggle(${gi})" aria-expanded="${!!open}">${open ? 'Show fewer' : `Show ${all.length - GROUP_SHOW} more`}</button>` : ''}`; }).join('');
+  }
+  const head = !hits.length ? '' : `<div class="bk-label">Suggestions</div>`;
   return head + list.map(row).join('') + free;
 }
+function aiGroupToggle(gi) { aiGrpOpen[gi] = !aiGrpOpen[gi]; document.getElementById('aiCResults').innerHTML = aiCResultsHtml(); }
 function aiCSearch(v) { aiDraft.q = v; document.getElementById('aiCResults').innerHTML = aiCResultsHtml(); document.getElementById('aiCClear').hidden = !v; }
 function aiCClear() { const i = document.getElementById('aiCQ'); i.value = ''; aiCSearch(''); i.focus(); }
 function aiCPick(i) { aiDraft.text = AI_SUGG[i][0]; aiDraft.kind = AI_SUGG[i][1]; aiDraft.manualKind = true; renderAI(); }
@@ -5196,7 +5317,18 @@ function aiMix(k, on) { aiDraft.mix[k] = on; }
 // fmts: the formats this member has for the book. EB = ebook, AB = audiobook
 
 /* ---------- Study days, start date and reminder (book plans and AI plans) ---------- */
-const DOW_L = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], DOW_N = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DOW_S = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DOW_L = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], DOW_N = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const dowIdx = dows => dows.map((v, i) => v ? i : -1).filter(i => i >= 0);
+function dowText(dows) {
+  const on = dowIdx(dows).join(',');
+  if (on === '0,1,2,3,4,5,6') return 'Every day';
+  if (on === '1,2,3,4,5') return 'Weekdays';
+  if (on === '0,6') return 'Weekends';
+  const a = dowIdx(dows);
+  if (a.length >= 4 && a[a.length - 1] - a[0] === a.length - 1) return `${DOW_S[a[0]]} to ${DOW_S[a[a.length - 1]]}`;
+  return a.length === 1 ? DOW_N[a[0]] + 's only' : a.map(i => DOW_S[i]).join(', ');
+}
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const newSched = () => ({ type: 'timed', dows: [true, true, true, true, true, true, true], start: isoD(TODAY_DATE), end: isoD(addDays(TODAY_DATE, 14)), endT: isoD(addDays(TODAY_DATE, 90)), remind: false, time: '20:00' });
 const fmt12 = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
