@@ -496,6 +496,17 @@ html, body { height: 100%; margin: 0; }
 .st-cap { font: 400 15px/20px var(--ios-font); color: var(--fg-secondary); margin-top: 4px; }
 .st-sub { font: 400 17px/22px var(--ios-font); letter-spacing: -0.43px; color: var(--ios-label); margin: 14px 0 0; }
 .st-sub b { font-weight: 600; }
+.ar { padding-top: 14px; }
+.ar-wrap { position: relative; width: 300px; max-width: 100%; height: 160px; }
+.ar-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ar-wrap .trk { stroke: var(--ios-fill-tertiary); }
+.ar-wrap .prg { stroke: var(--accent); transition: stroke-dashoffset .6s ease; }
+.ar-c { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ar-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 9px; margin-top: 22px; max-width: 240px; }
+.ar-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--ios-font); color: var(--fg-secondary); border: 1.5px solid var(--ios-fill-tertiary); box-sizing: border-box; }
+.ar-dot.done { background: var(--accent); border-color: var(--accent); }
+.ar-dot.now { border: 2px solid var(--ios-label); color: var(--ios-label); }
+.ar-dot.missed { background: var(--ios-fill-quaternary); }
 .st-sub2 { font-size: 14px; color: var(--fg-secondary); }
 .st-big { font: 700 64px/1 var(--ios-font); letter-spacing: -1.5px; color: var(--ios-label); font-variant-numeric: tabular-nums; }
 .st-big.sm { font-size: 44px; letter-spacing: -1px; }
@@ -2244,11 +2255,8 @@ html, body { height: 100%; margin: 0; }
   <div class="tweak-group">
     <h4>Progress layout</h4>
     <div class="tweak-seg row" id="tweakStats">
-      <button data-v="a" onclick="setStatsLayout('a')">A · Ring</button>
       <button data-v="b" onclick="setStatsLayout('b')">B · Big number</button>
-      <button data-v="c" onclick="setStatsLayout('c')">C · Chart first</button>
-      <button data-v="d" onclick="setStatsLayout('d')">D · Ring + big chart</button>
-      <button data-v="e" onclick="setStatsLayout('e')">E · Value in the ring + big chart</button>
+      <button data-v="f" onclick="setStatsLayout('f')">F · Half ring + day dots</button>
     </div>
   </div>
   <div class="tweak-group">
@@ -4027,26 +4035,20 @@ function renderStats() {
     var chips = [[`${sessions} / ${rows.length}`, 'Days finished'], [val(goal), pages ? 'Daily target' : mode === 'listen' ? 'Daily target' : 'Daily goal'], [bestV ? val(bestV) : '–', 'Best day']];
   }
   const chipsHtml = `<div class="st-chips">${chips.map(([b, l]) => `<div class="st-chip"><b>${b}</b><span>${l}</span></div>`).join('')}</div>`;
-  const C = 2 * Math.PI * 96;
-  const ring = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-cap" style="margin:0 0 6px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><p class="st-sub">${subHtml}</p></div>`;
   const unitLbl = pages ? `${goal} ${goal === 1 ? 'page' : 'pages'}` : `${goal} min`;
   const chart = tall => `<div class="st-chart ${tall ? 'tall' : ''}" role="group" aria-label="${pages ? 'Pages' : 'Minutes'} per day against a ${pages ? 'target' : 'goal'} of ${unitLbl}"><div class="sx-plot">${bars}<div class="st-goal" style="bottom:${goal / top * 100}%"></div></div><div class="sx-x">${win.map(r => `<span>${r.d + 1}</span>`).join('')}</div></div>`;
   const chartTitle = pages ? 'Pages per day' : mode === 'listen' ? 'Listening per day' : 'Minutes per day';
   const chartHead = `<div class="st-h"><h3>${chartTitle}</h3><span>${rows.length > 14 ? `Days ${from + 1} to ${from + win.length} · ` : ''}${pages || mode === 'listen' ? 'Target' : 'Goal'}: ${unitLbl}</span></div>`;
   const logHead = `<div class="st-h"><h3>Log</h3><span>Newest first</span></div>`;
   // The other explorations, built on the same numbers
-  const ringA = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${pct}% of the goal"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-pct">${pct}<small>%</small></div><div class="st-cap">${mode === 'ai' ? 'of your days finished' : 'of your goal'}</div></div></div><p class="st-sub">${subHtml}</p></div>`;
   const bigNum = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">${capTop}</div><div class="st-big">${big}</div><p class="st-sub" style="margin-top:10px">${subHtml}</p></div>`;
-  const active = rows.filter(r => r.v > 0), avg = active.length ? Math.round(active.reduce((n, r) => n + r.v, 0) / active.length) : 0;
-  const chartFirst = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">Average per day</div><div class="st-big">${pages ? `${avg}<i>${avg === 1 ? 'page' : 'pages'}</i>` : hmBig(avg)}</div><p class="st-sub" style="margin-top:10px">${goal ? (avg >= goal ? `<b>On target</b> · ${unitLbl} a day` : `Target is ${unitLbl} a day`) : ''}</p></div>`;
   const L = statsLayout, logBlock = `${logHead}<div class="st-log">${logHtml}</div>`;
-  document.getElementById('statsBody').innerHTML = L === 'a' ? `${ringA}${chipsHtml}${chartHead}${chart(false)}${logBlock}`
-    : L === 'b' ? `${bigNum}${chipsHtml}${chartHead}${chart(false)}${logBlock}`
-    : L === 'c' ? `${chartFirst}${chart(true)}${chipsHtml}${logBlock}`
-    : L === 'd' ? `${ringA}${chartHead}${chart(true)}${chipsHtml}${logBlock}`
-    : `${ring}${chipsHtml}${chartHead}${chart(true)}${logBlock}`;
+  // F: a half ring like Apple Books' Reading Goals, with a dot for every day under it
+  const AR = 130, AL = Math.PI * AR, dots = win.map(r => { const st = r.done ? 'done' : r.d === ti ? 'now' : r.d < ti ? 'missed' : 'next'; return `<span class="ar-dot ${st}" aria-label="Day ${r.d + 1}, ${r.done ? 'finished' : r.d === ti ? 'today' : r.d < ti ? 'not finished' : 'coming up'}">${r.done ? '' : r.d + 1}</span>`; }).join('');
+  const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/></svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><div class="ar-dots">${dots}</div><p class="st-sub" style="margin-top:14px">${subHtml}</p></div>`;
+  document.getElementById('statsBody').innerHTML = L === 'f' ? `${arc}${chipsHtml}${chartHead}${chart(false)}${logBlock}` : `${bigNum}${chipsHtml}${chartHead}${chart(false)}${logBlock}`;
 }
-let statsLayout = 'e', statsSel = null; // tweak: 'a' ring | 'b' big number | 'c' chart first | 'd' ring + big chart | 'e' value inside the ring + big chart (default)
+let statsLayout = 'b', statsSel = null; // tweak: 'b' big number | 'f' half ring with day dots
 function setStatsLayout(v) { statsLayout = v; renderTweaks(); if (currentScreen === 'stats') renderStats(); }
 function statsPick(d) { statsSel = { id: currentPlan, d }; renderStats(); }
 // Tweaks helper: fills the current goal with believable history so the screen can be reviewed full
