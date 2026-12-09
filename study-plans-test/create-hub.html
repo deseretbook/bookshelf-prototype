@@ -3247,7 +3247,7 @@ function renderDetail() {
   document.getElementById('detailJoined').innerHTML = plan.source === 'book'
     ? `<span class="ai-chip"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg>Made by you</span>`
     : plan.source === 'ai'
-    ? `<span class="ai-chip">${SPARK_SVG}Created with AI</span>`
+    ? `<span class="ai-chip">${SPARK_SVG}Created with Gospel Study AI</span>`
     : plan.people >= 100
     ? `<span class="avatar-stack" aria-hidden="true"><i style="background: #C9D3CC"></i><i style="background: #A9B9AE"></i><i style="background: #93A79A"></i></span>${compactCount(plan.people)} joined`
     : '';
@@ -4014,32 +4014,28 @@ function renderStats() {
   const hmBig = m => { const h = Math.floor(m / 60), mm = m % 60; return h ? `${h}<i>h</i>${mm}<i>m</i>` : `${mm}<i>min</i>`; };
   // What the ring shows depends on the goal: time, pages or days
   let pct, capTop, big, capBot, subHtml, overPct = 0;
+  // Every goal's ring is about one day: today's reading against today's goal. Under it, what is left in the whole goal
+  const tr = rows[Math.min(Math.max(ti, 0), rows.length - 1)], tg = Math.max(1, tr.goal), tv = tr.v;
+  pct = Math.min(100, Math.round(tv / tg * 100)); overPct = Math.min(100, Math.max(0, Math.round((tv - tg) / tg * 100)));
+  capTop = daysBetween(TODAY_DATE, tr.date) === 0 ? 'Today' : `Day ${tr.d + 1}`;
+  big = pages ? `${tv}<i>${tv === 1 ? 'page' : 'pages'}</i>` : hmBig(tv); capBot = `of ${pages ? val(tg) : hm(tg)} ${pages || mode === 'listen' ? 'target' : 'goal'}`;
+  const overTxt = tv > tg ? `<b>+${val(tv - tg)}</b> over the ${pages || mode === 'listen' ? 'day\'s target' : 'day\'s goal'}<br>` : '';
+  let leftTxt, extra = '';
+  if (mode === 'ai') { const dl = rows.filter(r => !r.done).length; leftTxt = dl ? `<b>${dl} ${dl === 1 ? 'day' : 'days'}</b> left in your goal` : '<b>Goal finished</b>'; }
+  else {
+    const bookLeft = Math.max(0, planned - total), unitTxt = bookLeft ? val(bookLeft) : '';
+    leftTxt = bookLeft ? `<b>${unitTxt}</b> left in the book` : '<b>Book finished</b>';
+    if (mode !== 'timed') { // milestone: also say if you are on pace for the finish date
+      const expected = rows.filter(r => r.d <= ti).reduce((n, r) => n + r.goal, 0), diff = total - expected;
+      extra = bookLeft ? `<br><span class="st-sub2">${diff >= 0 ? (diff ? `Ahead by ${val(diff)}` : 'On pace') : `${val(-diff)} behind`} · finish by ${fmtS(rows[rows.length - 1].date)}</span>` : '';
+    }
+  }
+  subHtml = overTxt + leftTxt + extra;
+  var chips;
   if (mode === 'ai') {
     const itemsTotal = p.days.reduce((n, it) => n + it.length, 0), itemsDone = p.days.reduce((n, it, d) => n + it.filter((_, i) => doneSet(id).has(d + ':' + i)).length, 0);
-    pct = rows.length ? Math.round(sessions / rows.length * 100) : 0;
-    capTop = 'Days finished'; big = `${sessions}`; capBot = `of ${rows.length} days`;
-    subHtml = `<b>${itemsDone} of ${itemsTotal}</b> items done`;
-    var chips = [[`${itemsDone} / ${itemsTotal}`, 'Items done'], [hm(goal), 'Daily goal'], [bestV ? hm(bestV) : '–', 'Best day']];
-  } else {
-    pct = planned ? Math.min(100, Math.round(total / planned * 100)) : 0;
-    if (pages) { capTop = 'Pages read'; big = `${total}`; capBot = `of ${planned} pages`; }
-    else { capTop = mode === 'listen' ? 'Time listened' : 'Time read'; big = hmBig(total); capBot = `of ${hm(planned)}`; }
-    if (mode === 'timed') {
-      // A timed goal's ring is about one day: today's minutes against today's goal. The time left in the whole book sits under it
-      const tr = rows[Math.min(Math.max(ti, 0), rows.length - 1)], tg = Math.max(1, tr.goal);
-      pct = Math.min(100, Math.round(tr.mins / tg * 100)); overPct = Math.min(100, Math.max(0, Math.round((tr.mins - tg) / tg * 100)));
-      capTop = daysBetween(TODAY_DATE, tr.date) === 0 ? 'Today' : `Day ${tr.d + 1}`; big = hmBig(tr.mins); capBot = `of ${hm(tg)} goal`;
-      const bookLeft = Math.max(0, planned - timeTotal);
-      subHtml = (tr.mins > tg ? `<b>+${hm(tr.mins - tg)}</b> over the day's goal<br>` : '') + (bookLeft ? `<b>${hm(bookLeft)}</b> left in the book` : '<b>Book finished</b>');
-    }
-    else {
-      // Milestone: are you on pace for the finish date?
-      const expected = rows.filter(r => r.d <= ti).reduce((n, r) => n + r.goal, 0), diff = total - expected;
-      const pace = !left ? 'Goal complete' : diff >= 0 ? (diff ? `Ahead by ${val(diff)}` : 'On pace') : `${val(-diff)} behind`;
-      subHtml = `<b>${pace}</b> · finish by ${fmtS(rows[rows.length - 1].date)}` + (timeTotal && pages ? `<br><span class="st-sub2">${hm(timeTotal)} reading time</span>` : '');
-    }
-    var chips = [[`${sessions} / ${rows.length}`, 'Days finished'], [val(goal), pages ? 'Daily target' : mode === 'listen' ? 'Daily target' : 'Daily goal'], [bestV ? val(bestV) : '–', 'Best day']];
-  }
+    chips = [[`${itemsDone} / ${itemsTotal}`, 'Items done'], [hm(goal), 'Daily goal'], [bestV ? hm(bestV) : '–', 'Best day']];
+  } else chips = [[`${sessions} / ${rows.length}`, 'Days finished'], [val(goal), mode === 'timed' ? 'Daily goal' : 'Daily target'], [bestV ? val(bestV) : '–', 'Best day']];
   const chipsHtml = `<div class="st-chips">${chips.map(([b, l]) => `<div class="st-chip"><b>${b}</b><span>${l}</span></div>`).join('')}</div>`;
   const unitLbl = pages ? `${goal} ${goal === 1 ? 'page' : 'pages'}` : `${goal} min`;
   const chart = tall => `<div class="st-chart ${tall ? 'tall' : ''}" role="group" aria-label="${pages ? 'Pages' : 'Minutes'} per day against a ${pages ? 'target' : 'goal'} of ${unitLbl}"><div class="sx-plot">${bars}<div class="st-goal" style="bottom:${goal / top * 100}%"></div></div><div class="sx-x">${win.map(r => `<span>${r.d + 1}</span>`).join('')}</div></div>`;
@@ -5189,9 +5185,9 @@ function planVisible(id) {
   return p.source === 'ai' ? aiEnabled() && createTypes !== 'book' && !(p.seed && launchMode === 'ai') : launchMode !== 'ai';
 }
 const allEntries = () => Object.entries(PLANS).filter(([id]) => planVisible(id));
-const aiTextLabel = p => (p.source === 'ai' && aiLabelMode === 'label') ? `<span class="ai-label">${SPARK_SVG}Created with AI</span>` : p.source === 'book' ? `<span class="ai-label">${PLAN_ICON.replace('<svg ', '<svg class="spark" ')}Made by you</span>` : '';
+const aiTextLabel = p => (p.source === 'ai' && aiLabelMode === 'label') ? `<span class="ai-label">${SPARK_SVG}Created with Gospel Study AI</span>` : p.source === 'book' ? `<span class="ai-label">${PLAN_ICON.replace('<svg ', '<svg class="spark" ')}Made by you</span>` : '';
 
-const metaFocus = p => (p.source === 'ai' && aiLabelMode === 'label') ? 'Created with AI' : p.focus;
+const metaFocus = p => (p.source === 'ai' && aiLabelMode === 'label') ? 'Created with Gospel Study AI' : p.focus;
 /* ---------- Create flow: form → build → preview → save or start ---------- */
 const AI_KINDS = [
   { k: 'lesson', label: 'Sunday lesson', sub: 'Prepare to teach', icon: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v7l2-1.5L13 10V3"/>' },
@@ -5847,7 +5843,7 @@ function aiPreviewHtml() {
   <div class="ai-wrap">
     <div class="ai-cover"><div class="illus">${coverSvg(p.id, { source: 'ai', aspect: 2.5, size: 'full' })}</div></div>
     <div>
-      <div class="ai-kicker">${SPARK_SVG}Created with AI · ${p.duration} days · about ${p.timePerDay} min a day</div>
+      <div class="ai-kicker">${SPARK_SVG}Created with Gospel Study AI · ${p.duration} days · about ${p.timePerDay} min a day</div>
       <h2 class="ai-title">${esc(p.title)}</h2>
       <p class="ai-sub">${esc(p.desc)}</p>
     </div>
