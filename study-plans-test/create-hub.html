@@ -2231,13 +2231,6 @@ html, body { height: 100%; margin: 0; }
     </div>
   </div>
   <div class="tweak-group">
-    <h4>Create flow (when both kinds)</h4>
-    <div class="tweak-seg row" id="tweakHubLayout">
-      <button data-v="tabs" onclick="setHubLayout('tabs')">1 · Tabs, no bars</button>
-      <button data-v="cards" onclick="setHubLayout('cards')">2 · Cards + bars</button>
-    </div>
-  </div>
-  <div class="tweak-group">
     <h4>Statistics layout</h4>
     <div class="tweak-seg row" id="tweakStats">
       <button data-v="a" onclick="setStatsLayout('a')">A · Ring</button>
@@ -2984,8 +2977,19 @@ function illus(planId, cls = '', style = '') {
 }
 
 /* ---------- Navigation ---------- */
+// The Tweaks demos (E-reader and Player buttons) make up a goal for one book. They are thrown away as soon as you leave the goal, so they never show up in My Goals, Home or the Library
+function purgeDemos() {
+  Object.keys(PLANS).filter(k => k.startsWith('demo-')).forEach(k => {
+    delete PLANS[k]; startedPlans.delete(k); finishedPlans.delete(k); savedPlans.delete(k); delete doneItems[k];
+    Object.keys(rdSecs).filter(x => x.startsWith(k)).forEach(x => delete rdSecs[x]);
+    Object.keys(studySecs).filter(x => x.startsWith(k)).forEach(x => delete studySecs[x]);
+  });
+}
 function navigateTo(screen, planId) {
   const RS = ['reader', 'ereader', 'player'];
+  if (!['detail', 'reader', 'ereader', 'player', 'stats', 'complete'].includes(screen)) purgeDemos();
+  if (screen === 'hub' && hubLayout === 'tabs') { openCreateTab(); return; } // there is no cards screen: My Goals opens straight on the form
+  if (screen === 'hub' || screen === 'ai') setTabActive('studyplans'); // My Goals is always the highlighted tab on its own screens
   if (RS.includes(currentScreen) && !RS.includes(screen)) { stopStudyTimer(true); rdStop(); }
   document.getElementById('app').classList.toggle('reading', screen === 'ereader' || screen === 'player');
   if (planId) currentPlan = planId;
