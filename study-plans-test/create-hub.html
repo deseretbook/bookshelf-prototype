@@ -1569,9 +1569,9 @@ html, body { height: 100%; margin: 0; }
 
 
 .er-right { display: flex; align-items: center; gap: 6px; }
-.er-spot { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--accent-light); color: var(--accent); display: grid; place-items: center; padding: 0; cursor: pointer; }
-.er-spot[hidden] { display: none; }
-.er-spot svg { width: 18px; height: 18px; }
+.er-mark { margin: 0 24px 14px; height: 44px; border-radius: 100px; border: 1.5px solid var(--accent); background: none; color: var(--accent); font: 600 15px var(--font-body); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.er-mark[hidden] { display: none; }
+.er-mark svg { width: 18px; height: 18px; }
 .er-done { position: absolute; left: 16px; right: 16px; bottom: 10px; z-index: 4; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.14); display: flex; flex-direction: column; gap: 10px; }
 .er-done[hidden] { display: none; }
 .erd-t { display: flex; flex-direction: column; gap: 2px; }
@@ -3801,7 +3801,8 @@ function renderEreader() {
   document.getElementById('erRoot').innerHTML = `${rdTopHtml('er')}
     <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><div class="er-done" id="erDone" hidden></div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
     ${rdPlanLinkHtml()}
-    <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div><button class="er-spot" id="erSpot" onclick="askReadDone('reader')" aria-label="I'm done reading for today" hidden>${RDI.flag}</button></div></div>`;
+    <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div></div>
+    <button class="er-mark" id="erSpot" onclick="askReadDone('reader')" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mark today's reading as done</button>`;
   rdUpdate(); erFit();
 }
 function erTurn(dir) {
