@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script>document.documentElement.dataset.theme = 'light';</script>
-<title>Study Plans Create</title>
+<title>My Goals Create</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap">
 
@@ -276,7 +276,7 @@ html, body { height: 100%; margin: 0; }
 .icon-btn { background: none; border: none; padding: 4px; cursor: pointer; color: var(--fg); display: inline-flex; -webkit-tap-highlight-color: transparent; }
 .icon-btn svg { width: 22px; height: 22px; }
 
-/* Where my plans live: section header with View all, top tabs, My plans screen */
+/* Where my plans live: section header with View all, top tabs, My goals screen */
 .section-row { display: flex; align-items: center; justify-content: space-between; padding-right: 20px; }
 .view-all { border: none; background: none; padding: 16px 0 8px; color: var(--accent); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; }
 .hub-tabs { display: flex; gap: 18px; margin: 14px -20px -12px; padding: 0 20px; border-bottom: 1px solid var(--border); }
@@ -298,14 +298,14 @@ html, body { height: 100%; margin: 0; }
 .mp-empty .btn { margin-top: 12px; }
 .dl-icon { width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px; color: var(--accent); }
 
-/* Active plans: side-scrolling strip on the Study Plans tab */
+/* Active goals: side-scrolling strip on the My Goals tab */
 .active-strip {
   display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 6px;
   scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 .active-strip::-webkit-scrollbar { display: none; }
-/* Same "in progress" card the Library uses for audiobooks, music, etc.; Study Plans shows % complete */
+/* Same "in progress" card the Library uses for audiobooks, music, etc.; My Goals shows % complete */
 /* Mini-player card spec: 216 × 76 */
 .active-card {
   flex: 0 0 216px; width: 216px; height: 76px; box-sizing: border-box;
@@ -349,7 +349,7 @@ html, body { height: 100%; margin: 0; }
 .hc-tag svg { width: 15px; height: 15px; color: var(--fg-secondary); }
 .hc-cover { width: 150px; height: 150px; border-radius: 8px; padding: 12px; box-sizing: border-box; display: flex; align-items: flex-end; color: #fff; font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.15; }
 
-/* Discover option: "Try a Study Plan" banner, Discover screen */
+/* Discover option: "Try a Goal" banner, Discover screen */
 .try-banner { position: relative; margin: 16px 20px 0; padding: 14px 40px 14px 14px; border-radius: 18px; background: var(--accent-light); border: 1px solid var(--border); display: flex; gap: 14px; align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .try-banner:active { transform: scale(0.99); }
 .try-banner .illus { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 12px; }
@@ -395,7 +395,7 @@ html, body { height: 100%; margin: 0; }
 .hc-sub { font-size: 13px; color: var(--fg-secondary); margin-top: 1px; }
 
 
-/* Study Plans tab: category filters (chips wrap, no sideways scroll) */
+/* My Goals tab: category filters (chips wrap, no sideways scroll) */
 .pf { padding: 4px 20px 6px; }
 .pf-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .pf-row + .pf-row { margin-top: 10px; }
@@ -409,7 +409,7 @@ html, body { height: 100%; margin: 0; }
 .pf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .pf-tag { font-size: 12px; font-weight: 600; color: var(--fg-secondary); background: var(--card-muted); padding: 3px 9px; border-radius: 100px; }
 
-/* Study Plans tab: other ways to browse by category (tiles, rows, filter sheet) */
+/* My Goals tab: other ways to browse by category (tiles, rows, filter sheet) */
 .bt-all { width: 100%; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: var(--bg-card); border-radius: 14px; padding: 14px 16px; font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--fg); cursor: pointer; text-align: left; }
 .bt-all span { margin-left: auto; font-weight: 400; font-size: 14px; color: var(--fg-tertiary); }
 .bt-all svg { width: 16px; height: 16px; color: var(--fg-tertiary); }
@@ -646,7 +646,7 @@ html, body { height: 100%; margin: 0; }
 .browse-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.2; }
 .browse-tagline { font-size: 13px; color: var(--fg-secondary); margin-top: 4px; }
 
-/* Study Plan page (single page: preview when not started, Today-first when started) */
+/* Goal page (single page: preview when not started, Today-first when started) */
 /* Plan header (green hero) */
 .pd-hero {
   position: relative; overflow: hidden; background: var(--hero); color: var(--hero-fg);
@@ -1098,7 +1098,7 @@ html, body { height: 100%; margin: 0; }
 .lib-pill.pill-podcasts svg { color: #8B6F47; }
 .lib-pill.pill-studyplans svg { color: var(--accent); }
 
-/* Study Plans detail page (content-type format page) */
+/* My Goals detail page (content-type format page) */
 .sp-detail-header {
   display: flex;
   align-items: center;
@@ -1236,7 +1236,7 @@ html, body { height: 100%; margin: 0; }
   gap: 4px;
 }
 
-/* ---------- Study Plans tab: search bar ---------- */
+/* ---------- My Goals tab: search bar ---------- */
 .ps-box { position: relative; padding: 6px 20px 10px; }
 .ps-box svg.ps-mag { position: absolute; left: 31px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #1a1a1a; pointer-events: none; margin-top: -2px; z-index: 1; }
 .ps-box input { width: 100%; box-sizing: border-box; height: 44px; border: none; border-radius: 296px; background: rgba(244,244,244,0.72); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: 0 8px 40px rgba(0,0,0,0.12), inset 0 0 0 0.5px rgba(255,255,255,0.7), inset 0 1px 0 rgba(255,255,255,0.9); padding: 0 46px 0 40px; font-family: var(--ios-font); font-size: 17px; font-weight: 400; color: #1a1a1a; caret-color: #1570ef; -webkit-appearance: none; appearance: none; }
@@ -1585,6 +1585,14 @@ html, body { height: 100%; margin: 0; }
 .rdm-row b { font-size: 16px; font-weight: 600; }
 .rdm-row span { font-size: 13px; color: var(--fg-secondary); }
 .bk-more { border: none; background: none; color: var(--accent); font: 600 14px var(--font-body); padding: 6px 2px 10px; text-align: left; cursor: pointer; }
+
+.rd-ask { margin: 0 16px 8px; padding: 12px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.08); position: relative; z-index: 4; }
+.rda-t b { display: block; font: 600 15px/20px var(--font-body); color: var(--fg); }
+.rda-t span { font: 400 14px/20px var(--font-body); color: var(--fg-secondary); }
+.rda-b { display: flex; gap: 8px; }
+.rda-b button { flex: 1; height: 40px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg-card); font: 600 14px var(--font-body); color: var(--fg); cursor: pointer; }
+.rda-b button.p { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rd-count { height: 32px; padding: 0 12px; border-radius: 100px; border: none; background: var(--accent-light); color: var(--accent); font: 600 14px var(--font-body); cursor: pointer; white-space: nowrap; }
 </style>
 
 <div class="phone-frame" id="app">
@@ -1601,14 +1609,14 @@ html, body { height: 100%; margin: 0; }
   <!-- Screen Content Area -->
   <div class="screen-content" id="screenContent">
 
-    <!-- ============ PLAN HUB (Study Plans tab) ============ -->
+    <!-- ============ PLAN HUB (My Goals tab) ============ -->
     <div class="screen active" id="screen-hub">
       <div class="screen-header">
         <div class="hub-title-row">
-          <div class="screen-title">My Study Plans</div>
+          <div class="screen-title">My Goals</div>
           <div class="hub-actions">
-            <button class="hub-create-btn" id="hubCreateBtn" onclick="startCreate()" aria-label="Create a study plan with AI, beta"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Create<span class="beta-chip">Beta</span></button>
-            <button class="hub-filter-btn" id="hubFilterBtn" hidden onclick="openFilterSheet()" aria-label="Filter study plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="fs-badge" id="hubFilterBadge" hidden></span></button>
+            <button class="hub-create-btn" id="hubCreateBtn" onclick="startCreate()" aria-label="Create a goal with AI, beta"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Create<span class="beta-chip">Beta</span></button>
+            <button class="hub-filter-btn" id="hubFilterBtn" hidden onclick="openFilterSheet()" aria-label="Filter goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="fs-badge" id="hubFilterBadge" hidden></span></button>
           </div>
         </div>
         <div class="hub-tabs" id="hubTabs" role="tablist" hidden>
@@ -1623,34 +1631,34 @@ html, body { height: 100%; margin: 0; }
 
       <div id="activePlansSection">
         <div class="section-row">
-          <div class="section-label" id="activePlansLabel">Your Active Plans</div>
+          <div class="section-label" id="activePlansLabel">Your Active Goals</div>
           <button class="view-all" id="hubViewAll" onclick="openMyPlans()" hidden>View all</button>
         </div>
-        <div id="hubActive" class="active-strip" aria-label="Your plans"></div>
+        <div id="hubActive" class="active-strip" aria-label="Your goals"></div>
       </div>
 
       <div id="browseSection">
-        <div class="section-label" id="browseLabel" style="margin-top: 8px;">Browse Plans</div>
+        <div class="section-label" id="browseLabel" style="margin-top: 8px;">Browse goals</div>
         <div class="ps-box" id="planSearchBox" role="search">
           <svg class="ps-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" id="planSearch" placeholder="Search study plans" aria-label="Search study plans" enterkeyhint="search" autocomplete="off" oninput="setPlanQuery(this.value)">
+          <input type="search" id="planSearch" placeholder="Search goals" aria-label="Search goals" enterkeyhint="search" autocomplete="off" oninput="setPlanQuery(this.value)">
           <button class="ps-clear" id="planSearchClear" hidden onclick="setPlanQuery('', true)" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
-        <div class="pf" id="planFilters" role="group" aria-label="Filter study plans"></div>
+        <div class="pf" id="planFilters" role="group" aria-label="Filter goals"></div>
         <div class="pf-count" id="planFilterCount" aria-live="polite"></div>
         <div id="hubBrowse" style="padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px;"></div>
       </div>
     </div>
 
-    <!-- ============ MY PLANS (Study Plans tab · minimal) ============ -->
+    <!-- ============ MY PLANS (My Goals tab · minimal) ============ -->
     <div class="screen" id="screen-my-plans-lib">
       <div style="padding: 8px 20px 0;">
         <button class="back-btn" onclick="goBrowse()">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>
-          <span>Study Plans</span>
+          <span>My Goals</span>
         </button>
       </div>
-      <div class="screen-header" style="padding-top: 0;"><div class="screen-title">My plans</div></div>
+      <div class="screen-header" style="padding-top: 0;"><div class="screen-title">My goals</div></div>
       <div id="myPlansLibRows"></div>
       <div id="myPlansLibAll"></div>
     </div>
@@ -1659,11 +1667,11 @@ html, body { height: 100%; margin: 0; }
       <div style="padding: 8px 20px 0;">
         <button class="back-btn" onclick="myPlansBack()">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>
-          <span id="myPlansBackLabel">My Study Plans</span>
+          <span id="myPlansBackLabel">My Goals</span>
         </button>
       </div>
       <div class="screen-header" style="padding-top: 0;">
-        <div class="screen-title" id="myPlansTitle">My plans</div>
+        <div class="screen-title" id="myPlansTitle">My goals</div>
         <div class="seg" id="myPlansSeg" role="tablist" hidden>
           <button data-v="saved" role="tab" onclick="setMyPlansSeg('saved')">Saved for Later <span class="seg-count"></span></button>
           <button data-v="progress" role="tab" onclick="setMyPlansSeg('progress')">In Progress <span class="seg-count"></span></button>
@@ -1683,13 +1691,13 @@ html, body { height: 100%; margin: 0; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div class="pd-actions">
-            <button class="hero-btn" onclick="sharePlan()" aria-label="Share plan">
+            <button class="hero-btn" onclick="sharePlan()" aria-label="Share goal">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
             </button>
             <button class="hero-btn" id="detailMenuBtn" onclick="openPlanMenu('menu')" aria-label="More actions" hidden>
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
             </button>
-            <button class="hero-btn" id="detailSaveBtn" onclick="savePlan()" aria-label="Save plan">
+            <button class="hero-btn" id="detailSaveBtn" onclick="savePlan()" aria-label="Save goal">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
             </button>
           </div>
@@ -1728,7 +1736,7 @@ html, body { height: 100%; margin: 0; }
       </div>
 
       <div class="pd-cta" id="detailCta">
-        <button class="btn btn-primary" id="detailStartBtn" onclick="primaryAction()">Start Plan</button>
+        <button class="btn btn-primary" id="detailStartBtn" onclick="primaryAction()">Start Goal</button>
       </div>
     </div>
 
@@ -1737,7 +1745,7 @@ html, body { height: 100%; margin: 0; }
       <div style="padding: 8px 20px;">
         <button class="back-btn" onclick="navigateTo('detail')">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>
-          <span id="readerBackLabel">Plan</span>
+          <span id="readerBackLabel">Goal</span>
         </button>
       </div>
 
@@ -1768,7 +1776,7 @@ html, body { height: 100%; margin: 0; }
       <div style="padding: 8px 20px;">
         <button class="back-btn" onclick="navigateTo('detail')">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>
-          <span>Plan</span>
+          <span>Goal</span>
         </button>
       </div>
       <div class="screen-header" style="border-bottom: 1px solid var(--border);">
@@ -1791,20 +1799,20 @@ html, body { height: 100%; margin: 0; }
     <!-- ============ CREATE A PLAN WITH AI (beta) ============ -->
     <div class="screen" id="screen-ai"><div class="ai-root" id="aiRoot"></div></div>
 
-    <!-- ============ EMPTY HUB (No Active Plans) ============ -->
+    <!-- ============ EMPTY HUB (No Active Goals) ============ -->
     <div class="screen" id="screen-empty-hub">
       <div class="screen-header">
-        <div class="screen-title">Study Plans</div>
+        <div class="screen-title">My Goals</div>
         <div class="screen-subtitle">Deepen your daily study</div>
       </div>
 
       <div class="empty-state">
         <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-        <div style="font-family: var(--font-display); font-size: 20px; font-weight: 600;">Start your first plan</div>
-        <div style="font-size: 14px; color: var(--fg-secondary); line-height: 1.5;">Choose from curated study plans to build a daily scripture study habit.</div>
+        <div style="font-family: var(--font-display); font-size: 20px; font-weight: 600;">Start your first goal</div>
+        <div style="font-size: 14px; color: var(--fg-secondary); line-height: 1.5;">Choose from curated goals to build a daily scripture study habit.</div>
       </div>
 
-      <div class="section-label">Browse Plans</div>
+      <div class="section-label">Browse goals</div>
       <div id="emptyBrowse" style="padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px;"></div>
     </div>
 
@@ -1861,7 +1869,7 @@ html, body { height: 100%; margin: 0; }
         </div>
         <div class="lib-pill pill-studyplans" onclick="navigateTo('study-plans-detail')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/></svg>
-          My Study Plans
+          My Goals
         </div>
       </div>
 
@@ -1953,11 +1961,11 @@ html, body { height: 100%; margin: 0; }
           <svg width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           Library
         </button>
-        <button class="icon-btn" id="spFilterBtn" onclick="showToast('Filter study plans')" aria-label="Filter">
+        <button class="icon-btn" id="spFilterBtn" onclick="showToast('Filter goals')" aria-label="Filter">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
         </button>
       </div>
-      <div class="sp-detail-title">My Study Plans</div>
+      <div class="sp-detail-title">My Goals</div>
 
       <div id="spHasPlans">
       <!-- Sub-filter category rows -->
@@ -1982,22 +1990,22 @@ html, body { height: 100%; margin: 0; }
         </div>
       </div>
 
-      <!-- The user's own study plans (saved, in progress, finished) -->
+      <!-- The user's own goals (saved, in progress, finished) -->
       <div style="display: flex; align-items: center; padding: 12px 20px 8px;">
-        <h3 style="flex: 1; font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0;">Your plans</h3>
+        <h3 style="flex: 1; font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0;">Your goals</h3>
         <span style="font-size: 14px; color: var(--fg-tertiary);" id="spAllCount"></span>
       </div>
       <div id="spAllPlans" style="padding-bottom: 16px;"></div>
       </div>
 
-      <!-- Empty state: shown only when the user has no study plans at all -->
+      <!-- Empty state: shown only when the user has no goals at all -->
       <div class="sp-empty" id="spEmpty" hidden>
         <div class="sp-empty-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 13l2 2 4-4"/></svg>
         </div>
-        <div class="sp-empty-title">No study plans yet</div>
-        <p class="sp-empty-body" id="spEmptyBody">When you start or save a study plan, it will show up here. Find one that fits you in Study Plans.</p>
-        <button class="btn btn-primary" id="spEmptyBtn" onclick="goBrowse()">Browse Study Plans</button>
+        <div class="sp-empty-title">No goals yet</div>
+        <p class="sp-empty-body" id="spEmptyBody">When you start or save a goal, it will show up here. Find one that fits you in My Goals.</p>
+        <button class="btn btn-primary" id="spEmptyBtn" onclick="goBrowse()">Browse goals</button>
       </div>
     </div>
 
@@ -2014,8 +2022,8 @@ html, body { height: 100%; margin: 0; }
     <div class="sheet-title" id="dayDoneTitle">Day complete</div>
     <div class="sheet-sub" id="dayDoneBody"></div>
     <div class="sheet-actions">
-      <button class="btn btn-primary" id="dayDonePrimary">Back to plan</button>
-      <button class="btn btn-outline" id="dayDoneSecond">Explore more plans</button>
+      <button class="btn btn-primary" id="dayDonePrimary">Back to goal</button>
+      <button class="btn btn-outline" id="dayDoneSecond">Explore more goals</button>
     </div>
   </div>
 
@@ -2032,7 +2040,7 @@ html, body { height: 100%; margin: 0; }
   <div class="sheet" id="reminderSheet" role="dialog" aria-modal="true" aria-labelledby="reminderTitle">
     <div class="sheet-grip"></div>
     <div class="sheet-title" id="reminderTitle">Daily reminder</div>
-    <div class="sheet-sub">Pick a time and we'll remind you each day to open this plan.</div>
+    <div class="sheet-sub">Pick a time and we'll remind you each day to open this goal.</div>
     <div class="notif-prompt in-sheet" id="reminderNotif" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.7 21a2 2 0 01-3.4 0M18.6 13A14 14 0 0118 8M6.3 6.3A6 6 0 006 8c0 7-3 9-3 9h14M18 8a6 6 0 00-9.3-5M3 3l18 18"/></svg>
       <span class="np-text"><b>Notifications are off</b><span>Turn on notifications to get your reminder.</span></span>
@@ -2054,9 +2062,9 @@ html, body { height: 100%; margin: 0; }
   <div class="sheet" id="dpSheet" role="dialog" aria-modal="true" aria-label="Choose a date"><div class="sheet-grip"></div><div id="dpBody"></div></div>
   <div class="sheet" id="tpSheet" role="dialog" aria-modal="true" aria-label="Choose a time"><div class="sheet-grip"></div><div id="tpBody"></div></div>
   <div class="sheet" id="durSheet" role="dialog" aria-modal="true" aria-label="Time to read each day"><div class="sheet-grip"></div><div id="durBody"></div></div>
-  <div class="sheet" id="planMenuSheet" role="dialog" aria-modal="true" aria-label="Plan actions"><div class="sheet-grip"></div><div id="planMenuBody"></div></div>
+  <div class="sheet" id="planMenuSheet" role="dialog" aria-modal="true" aria-label="Goal actions"><div class="sheet-grip"></div><div id="planMenuBody"></div></div>
 
-  <div class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-label="Filter study plans">
+  <div class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-label="Filter goals">
     <div class="sheet-grip"></div>
     <div class="sheet-title">Filter</div>
     <div id="filterSheetBody"></div>
@@ -2089,8 +2097,8 @@ html, body { height: 100%; margin: 0; }
     <div class="upgrade-badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
     </div>
-    <div class="sheet-title" id="upgradeTitle">Study plans are part of Premium</div>
-    <div class="sheet-sub">Upgrade to start this plan, track your progress, and get daily reminders.</div>
+    <div class="sheet-title" id="upgradeTitle">Goals are part of Premium</div>
+    <div class="sheet-sub">Upgrade to start this goal, track your progress, and get daily reminders.</div>
     <div class="sheet-actions">
       <button class="btn btn-upgrade" onclick="upgradeToPremium()">Upgrade to Premium</button>
       <button class="btn btn-outline" onclick="closeSheets()">Not now</button>
@@ -2107,7 +2115,7 @@ html, body { height: 100%; margin: 0; }
     <div class="sheet-sub" id="weekDoneBody"></div>
     <div id="weekDoneReflect"></div>
     <div class="sheet-actions">
-      <button class="btn btn-primary" onclick="dismissMoment()">Back to plan</button>
+      <button class="btn btn-primary" onclick="dismissMoment()">Back to goal</button>
     </div>
   </div>
 
@@ -2127,10 +2135,10 @@ html, body { height: 100%; margin: 0; }
     <div class="moment-badge" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1015.5-6.2"/><path d="M19 3v4h-4"/></svg>
     </div>
-    <div class="sheet-title" id="restartTitle">Restart this plan?</div>
+    <div class="sheet-title" id="restartTitle">Restart this goal?</div>
     <div class="sheet-sub">You'll begin again at Day 1 today, with fresh progress. Just want to look back at one day? You can open any item on this page without restarting.</div>
     <div class="sheet-actions">
-      <button class="btn btn-primary" onclick="restartPlan()">Restart Plan</button>
+      <button class="btn btn-primary" onclick="restartPlan()">Restart Goal</button>
       <button class="btn btn-outline" onclick="closeSheets()">Not now</button>
     </div>
   </div>
@@ -2175,8 +2183,8 @@ html, body { height: 100%; margin: 0; }
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <!-- Android: floating action button on the Study Plans tab -->
-  <button class="ai-fab" id="aiFab" hidden onclick="startCreate()" aria-label="Create a study plan with AI, beta"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Create<span class="beta-chip">Beta</span></button>
+  <!-- Android: floating action button on the My Goals tab -->
+  <button class="ai-fab" id="aiFab" hidden onclick="startCreate()" aria-label="Create a goal with AI, beta"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Create<span class="beta-chip">Beta</span></button>
 
   <!-- Bottom Tab Bar -->
   <div class="tab-bar">
@@ -2198,7 +2206,7 @@ html, body { height: 100%; margin: 0; }
     </button>
     <button class="tab-item active" id="tabPlans" data-tab="studyplans" onclick="switchTab('plans')">
       <svg id="tabPlansIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/></svg>
-      <span id="tabPlansLabel">My Study Plans</span>
+      <span id="tabPlansLabel">My Goals</span>
     </button>
   </div>
 </div>
@@ -2790,7 +2798,7 @@ const libLike = () => plansHome === 'library' || plansHome === 'discover';
 let memberGateTest = false; // test link on the Library option: Home also uses the member rules (the Home shelf and member rules)
 const memberGate = () => plansHome === 'discover' || memberGateTest;
 let memberStarted = true; // tweak (Discover option): member has started a plan
-const FEATURED_PLAN = 'love'; // not started in the default demo, so the Home banner and Discover hero show // tweak: 'rows' (Study Plans tab, Library-style My plans) or 'library'
+const FEATURED_PLAN = 'love'; // not started in the default demo, so the Home banner and Discover hero show // tweak: 'rows' (My Goals tab, Library-style My goals) or 'library'
 const startDates = { anxiety: addDays(TODAY_DATE, -4), joy: addDays(TODAY_DATE, -2) };
 const reminders = { anxiety: '7:00 AM' };
 const doneItems = {
@@ -2812,7 +2820,7 @@ function keysForDays(planId, n) {
 }
 function doneSet(id) { return doneItems[id] || (doneItems[id] = new Set()); }
 function lockCallout(plan) {
-  return `<button class="lock-callout" onclick="openSheet('upgradeSheet')">${LOCK_ICON}<span class="lc-text"><b>Preview of a Premium study plan</b><span>Upgrade to open each day, track your progress and get daily reminders.</span></span></button>`;
+  return `<button class="lock-callout" onclick="openSheet('upgradeSheet')">${LOCK_ICON}<span class="lc-text"><b>Preview of a Premium goal</b><span>Upgrade to open each day, track your progress and get daily reminders.</span></span></button>`;
 }
 function isPremium() { return userType === 'premium'; }
 function isStarted(id) { return isPremium() && startedPlans.has(id); }
@@ -2861,7 +2869,7 @@ function markSvg(path, cls) {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }
 
-/* ============ Plan covers: one tile language (Figma board "Study plan covers · Proposal") ============
+/* ============ Plan covers: one tile language (Figma board "Goal covers · Proposal") ============
    Curated plans: 3 rows of tiles, two colors + cream, one shape per tile, red book badge, bookshelf+ mark.
    AI plans: same grid and shapes, picked by code from the plan's id, softer palette, sparkle badge, no bookshelf+ mark.
    Same art at every size: 3 rows always, and the grid adds columns as the cover gets wider (hero 8 columns, tile 3). */
@@ -2876,7 +2884,7 @@ const COVER_PALETTES = {
 const AI_SLATE = '#5C6B67';
 const AI_COVER_COLORS = [AI_SLATE, '#94A0B8', '#A8B5A3', '#C8B3A0', '#F3EEE5'];
 const PLAN_PALETTE = { anxiety: 'teal', family: 'mustard', joy: 'peri', love: 'rose', sadness: 'sage', lonely: 'coral', loss: 'peri', marriage: 'rose', kids: 'mustard', gratitude: 'coral', hope: 'teal', stress: 'sage', anger: 'coral' };
-const PLAN_PATH = '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/>'; // the clipboard from the Study Plans tab: the one icon for "study plan" on every badge
+const PLAN_PATH = '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/>'; // the clipboard from the My Goals tab: the one icon for "goal" on every badge
 const BOOK_PATH = '<path d="M12 7c-1.7-1.3-4-1.8-7-1.5v11c3-.3 5.3.2 7 1.5 1.7-1.3 4-1.8 7-1.5v-11c-3-.3-5.3.2-7 1.5zM12 7v11"/>';
 const SPARK_PATH = '<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>';
 const SPARK_SVG = '<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + SPARK_PATH + '</svg>';
@@ -3006,9 +3014,9 @@ function navigateTo(screen, planId) {
 function goBackFromDetail() { navigateTo(detailReturn || 'hub'); }
 function openedFromLibrary() { return ['library', 'study-plans-detail'].includes(detailReturn); }
 
-/* ---------- Study Plans hub ---------- */
+/* ---------- My Goals hub ---------- */
 function renderHub() {
-  // The Study Plans tab is only for making plans. Plans a member makes live in the Library
+  // The My Goals tab is only for making plans. Plans a member makes live in the Library
   ['hubTabs', 'hubMine', 'activePlansSection', 'planSearchBox', 'hubFilterBtn', 'hubCreateBtn', 'browseLabel', 'planFilters', 'planFilterCount'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
   document.getElementById('browseSection').hidden = false;
   document.getElementById('hubBrowse').innerHTML = createHubHtml();
@@ -3047,7 +3055,7 @@ function planMatches(p) {
   return p.tags.some(t => { const [c, sb] = t.split(':'); return c === cat && (!sub || sb === sub); });
 }
 const countFor = (cat, sub) => allEntries().map(e => e[1]).filter(p => p.tags.some(t => { const [c, sb] = t.split(':'); return c === cat && (!sub || sb === sub); })).length;
-const plural = n => `${n} ${n === 1 ? 'plan' : 'plans'}`;
+const plural = n => `${n} ${n === 1 ? 'goal' : 'goals'}`;
 function setPlanFilter(cat, sub) {
   // chips: tapping the chip that is already on goes back to All
   if (cat !== 'All' && planFilter.cat === cat && !sub) planFilter = { cat: 'All', sub: null, view: 'list' };
@@ -3067,11 +3075,11 @@ const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentC
 const markIcon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SUB_MARK[k]}</svg>`;
 const catItems = c => c.subs.map(x => ({ label: x, cat: c.key, sub: x }));
 function tilesHome() {
-  const all = `<button class="bt-all" onclick="openCat('All')">All study plans<span>${plural(allEntries().length)}</span>${CHEV}</button>`;
+  const all = `<button class="bt-all" onclick="openCat('All')">All goals<span>${plural(allEntries().length)}</span>${CHEV}</button>`;
   return all + PLAN_CATS.map(c => `<div class="pf-sub-label">${c.key}</div><div class="bt-grid">${catItems(c).map(it => `<button class="bt-tile ${c.key.toLowerCase()} ${it.wide ? 'wide' : ''}" onclick="openCat('${it.cat}'${it.sub ? `,'${it.sub}'` : ''})">${markIcon(it.sub, 'bt-mark')}<b>${it.label}</b><span>${plural(countFor(it.cat, it.sub))}</span></button>`).join('')}</div>`).join('');
 }
 function rowsHome() {
-  const all = `<div class="br-group"><button class="br-row" onclick="openCat('All')"><span class="nm" style="font-weight:600">All study plans</span><span class="ct">${allEntries().length}</span>${CHEV}</button></div>`;
+  const all = `<div class="br-group"><button class="br-row" onclick="openCat('All')"><span class="nm" style="font-weight:600">All goals</span><span class="ct">${allEntries().length}</span>${CHEV}</button></div>`;
   return all + PLAN_CATS.map(c => `<div class="pf-sub-label">${c.key}</div><div class="br-group">${catItems(c).map(it => `<button class="br-row" onclick="openCat('${it.cat}'${it.sub ? `,'${it.sub}'` : ''})">${markIcon(it.sub)}<span class="nm">${it.label}</span><span class="ct">${countFor(it.cat, it.sub)}</span>${CHEV}</button>`).join('')}</div>`).join('');
 }
 const BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -3107,7 +3115,7 @@ const refreshSheet = () => { renderFilterSheet(); renderBrowse('hubBrowse'); };
 function sheetCount() { return allEntries().filter(([, p]) => planMatches(p)).length; }
 /* Search: every word has to appear in the title, tagline, description, tags, kind or the request the plan was made from */
 let planQuery = '';
-function planText(p) { return [p.title, p.tagline, p.desc, p.focus, p.request || '', p.source === 'ai' ? 'ai created with ai' : p.source === 'book' ? 'book plan made by you ' + (p.author || '') : '', ...p.tags.map(t => t.replace(':', ' '))].join(' ').toLowerCase(); }
+function planText(p) { return [p.title, p.tagline, p.desc, p.focus, p.request || '', p.source === 'ai' ? 'ai created with ai' : p.source === 'book' ? 'book goal made by you ' + (p.author || '') : '', ...p.tags.map(t => t.replace(':', ' '))].join(' ').toLowerCase(); }
 function queryMatches(p) {
   const words = planQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
   if (!words.length) return true;
@@ -3128,7 +3136,7 @@ function setSheetLen(v) {
   // no re-render of the sheet body here, so the slider keeps its drag
   sheetLen = +v;
   const h = document.querySelector('.fs-slider-head b'); if (h) h.textContent = lenLabel();
-  document.getElementById('filterMatch').innerHTML = `<b>${sheetCount()}</b> ${sheetCount() === 1 ? 'plan matches' : 'plans match'}`;
+  document.getElementById('filterMatch').innerHTML = `<b>${sheetCount()}</b> ${sheetCount() === 1 ? 'goal matches' : 'goals match'}`;
   renderBrowse('hubBrowse');
 }
 function clearSheetTags() { sheetTags.clear(); sheetSort = 'recommended'; sheetLen = 4; refreshSheet(); }
@@ -3142,7 +3150,7 @@ function renderFilterSheet() {
   const family = `<div class="pf-row">${PLAN_CATS[1].subs.map(x => pill('Family:' + x, x)).join('')}</div>`;
   const slider = `<div class="fs-slider-head"><b>${lenLabel()}</b></div><input class="fs-range" type="range" min="0" max="4" step="1" value="${sheetLen}" aria-label="Length" oninput="setSheetLen(this.value)" style="--pct:${sheetLen * 25}%"><div class="fs-ticks"><span>7</span><span>10</span><span>14</span><span>21</span><span>30+</span></div>`;
   document.getElementById('filterSheetBody').innerHTML = sec('sort', 'Sort by', seg) + sec('mood', 'Mood', mood) + sec('family', 'Family', family) + sec('length', 'Length', slider);
-  document.getElementById('filterMatch').innerHTML = `<b>${sheetCount()}</b> ${sheetCount() === 1 ? 'plan matches' : 'plans match'}`;
+  document.getElementById('filterMatch').innerHTML = `<b>${sheetCount()}</b> ${sheetCount() === 1 ? 'goal matches' : 'goals match'}`;
 }
 function activeFilters() {
   const out = [];
@@ -3178,24 +3186,24 @@ function renderBrowse(containerId) {
   const entries = sortedEntries(allEntries().filter(([, p]) => planMatches(p) && queryMatches(p)));
   if (catScreens() && planFilter.view === 'home') pf.innerHTML = ''; // searching from the category screen: just the results
   else if (catScreens()) {
-    const title = planFilter.cat === 'All' ? 'All study plans' : (planFilter.sub || planFilter.cat);
+    const title = planFilter.cat === 'All' ? 'All goals' : (planFilter.sub || planFilter.cat);
     pf.innerHTML = `<button class="bl-back" onclick="backToCats()">${BACK_SVG}Categories</button><h2 class="bl-title">${title}</h2>`;
   } else if (planBrowse === 'sheet') pf.innerHTML = sheetBar();
   else pf.innerHTML = chipsFilters();
   cnt.textContent = plural(entries.length);
   const none = searching
-    ? `<div class="pf-empty">No study plans match “${esc(planQuery.trim())}”.<br><button class="ai-link" onclick="setPlanQuery('', true)">Clear search</button></div>`
-    : '<div class="pf-empty">No study plans match this filter yet.</div>';
+    ? `<div class="pf-empty">No goals match “${esc(planQuery.trim())}”.<br><button class="ai-link" onclick="setPlanQuery('', true)">Clear search</button></div>`
+    : '<div class="pf-empty">No goals match this filter yet.</div>';
   box.innerHTML = entries.length ? entries.map(([id]) => planCard(id)).join('') : none;
 }
 // Only AI, before the first plan: no plans to browse, just a way to make one
 function aiEmptyState() {
   return `<div class="ai-empty">
     <div class="ai-empty-cover"><div class="illus">${coverSvg('ai-empty', { source: 'ai', aspect: 1.6, size: 'full' })}</div></div>
-    <h2 class="ai-h">Create your first study plan</h2>
-    <p class="ai-sub">Tell us what you're studying for, like a Sunday lesson, a talk or a topic on your heart, and we'll build a plan from Bookshelf readings.</p>
-    <button class="btn btn-primary" onclick="startCreate()">${SPARK_SVG}Create a plan<span class="beta-pill ai-empty-beta">Beta</span></button>
-    <p class="ai-note">Your plans will show up here.</p>
+    <h2 class="ai-h">Create your first goal</h2>
+    <p class="ai-sub">Tell us what you're studying for, like a Sunday lesson, a talk or a topic on your heart, and we'll build a goal from Bookshelf readings.</p>
+    <button class="btn btn-primary" onclick="startCreate()">${SPARK_SVG}Create a goal<span class="beta-pill ai-empty-beta">Beta</span></button>
+    <p class="ai-note">Your goals will show up here.</p>
   </div>`;
 }
 function planCard(id) {
@@ -3212,7 +3220,7 @@ function planCard(id) {
     </div>`;
 }
 
-/* ---------- Study Plan page ---------- */
+/* ---------- Goal page ---------- */
 function renderDetail() {
   const id = currentPlan;
   const plan = PLANS[id];
@@ -3294,7 +3302,7 @@ function renderDetail() {
 
   const btn = document.getElementById('detailStartBtn');
   btn.classList.toggle('btn-upgrade', !isPremium());
-  let label = !isPremium() ? 'Upgrade to start' : isFinished(id) ? 'Restart Plan' : active && pausedPlans.has(id) ? 'Resume Plan' : active ? 'Continue Plan' : 'Start Plan';
+  let label = !isPremium() ? 'Upgrade to start' : isFinished(id) ? 'Restart Goal' : active && pausedPlans.has(id) ? 'Resume Goal' : active ? 'Continue Goal' : 'Start Goal';
   btn.classList.toggle('btn-outline', isPremium() && isFinished(id));
   btn.classList.toggle('btn-primary', !(isPremium() && isFinished(id)));
   if (strip && active && isPremium() && !isFinished(id)) {
@@ -3303,7 +3311,7 @@ function renderDetail() {
     const doneCount = PLANS[id].days[sel].filter((it, i) => isAvailable(it) && doneSet(id).has(sel + ':' + i)).length;
     label = doneCount === items.length ? `Day ${sel + 1} complete` : `${doneCount ? 'Continue' : 'Start'} Day ${sel + 1}`;
   }
-  if (active && isPremium() && pausedPlans.has(id)) label = 'Resume plan';
+  if (active && isPremium() && pausedPlans.has(id)) label = 'Resume goal';
   btn.textContent = label;
   renderReflectionsSection(id);
   updateSaveButton();
@@ -3497,7 +3505,7 @@ function primaryAction() {
     openGroups[id] = new Set();
     renderDetail();
     renderHub();
-    showToast('Plan started. Day 1 is ready');
+    showToast('Goal started. Day 1 is ready');
     return;
   }
   if (daysLayout === 'strip') {
@@ -3581,14 +3589,14 @@ function showReader(id, d, i) {
   const isDone = !review && doneSet(id).has(d + ':' + i);
   btn.disabled = isDone;
   btn.style.opacity = isDone ? 0.5 : 1;
-  btn.textContent = review ? 'Back to plan' : isDone ? 'Completed' : type === 'reflection' ? 'Mark as Done' : 'Mark as Read';
+  btn.textContent = review ? 'Back to goal' : isDone ? 'Completed' : type === 'reflection' ? 'Mark as Done' : 'Mark as Read';
 }
 
 
 /* ============ E-reader and audio player ============
    One reading session for a timed plan, a milestone plan or an AI plan.
    Timed: a clock counts down the minutes for the day. Milestone: a flag marks where today's reading or listening ends. AI plans are always timed. */
-const RD = {}; const rdPage = {}, rdPosMap = {}, rdSecs = {};
+const RD = {}; const rdPage = {}, rdPosMap = {}, rdSecs = {}, rdAskSeen = {};
 let rdFrom = 'plan'; // tweak: 'plan' (opened from the plan page) | 'library' (opened from the Library or Home, outside the plan)
 function setRdFrom(v) { rdFrom = v; renderTweaks(); }
 let rdHandle = null;
@@ -3643,6 +3651,10 @@ function rdSetup(id, d, i) {
   const ch = +((/ch\.\s*(\d+)/.exec(title) || [])[1] || 0);
   Object.assign(RD, { id, d, i, k, plan, type, title, sub, bk, mode: rdMode(plan), goalMin: min || 10, goalSecs: (min || 10) * 60, reached: doneSet(id).has(d + ':' + i), autoDone: false, askedGoal: false, scrubbing: false, paused: false, playing: false, rate: 1, bookName: bk ? bk.title : (title.split(', ch.')[0] || plan.title) });
   RD.outside = rdFrom === 'library'; RD.backTo = rdFrom === 'library' ? 'my-plans-lib' : 'detail';
+  // A book opened from outside its goal (Library, Search, Home): ask once a day whether to count today's reading toward the goal
+  RD.eligible = RD.outside && (plan.source === 'book' || plan.source === 'ai') && isStarted(id) && !isFinished(id) && !pausedPlans.has(id) && !RD.reached;
+  const seen = rdAskSeen[k + '@' + isoD(TODAY_DATE)];
+  RD.counting = !RD.eligible || seen === 'yes'; RD.ask = RD.eligible && !seen;
   currentPlan = id; currentItem = { d, i };
   if (type === EB) {
     const total = bk ? bk.pages : 240; RD.total = total; RD.chSize = ch ? 18 : Math.max(10, Math.round(total / 14));
@@ -3676,18 +3688,29 @@ function rdRing(f, done) {
 }
 function rdGoalHtml() {
   if (RD.mode === 'plain') return '';
+  if (RD.eligible && !RD.counting) return RD.ask ? '' : `<button class="rd-count" onclick="rdCount(true)">Count toward goal</button>`;
   const done = RD.reached || rdFrac() >= 1, f = done ? 1 : rdFrac();
   const pause = RD.mode === 'timed' && RD.type === EB && !done ? `<button class="rp-btn" onclick="rdTogglePause()" aria-label="${RD.paused ? 'Resume timer' : 'Pause timer'}">${RD.paused ? RDI.play : RDI.pause}</button>` : '';
   return `${rdRing(f, done)}${RD.mode === 'milestone' && !done ? `<span class="rp-flag">${RDI.flag}</span>` : ''}<b>${rdGoalText(RD.type === EB)}</b>${pause}`;
 }
 // A quiet reminder, only when the content is opened outside the plan: it says the content is in a plan and offers a way back to it
+function rdAskHtml() {
+  if (!RD.ask) return '';
+  return `<div class="rd-ask" id="rdAsk" role="group" aria-label="This book is in your goal"><div class="rda-t"><b>This book is in your goal</b><span>${esc(RD.plan.title)}. Count today's reading toward it?</span></div><div class="rda-b"><button class="p" onclick="rdCount(true)">Continue my goal</button><button onclick="rdCount(false)">Just read</button></div></div>`;
+}
+function rdCount(yes) {
+  rdAskSeen[RD.k + '@' + isoD(TODAY_DATE)] = yes ? 'yes' : 'no';
+  RD.ask = false; RD.counting = yes;
+  if (RD.type === EB) renderEreader(); else renderPlayer();
+  showToast(yes ? 'Counting toward your goal' : 'Just reading. Your goal is not counting');
+}
 function rdPlanLinkHtml() {
-  if (!RD.outside || !RD.plan) return '';
-  return `<button class="rd-plan" onclick="rdToPlan()" aria-label="This content is in your plan ${esc(RD.plan.title)}. Continue plan"><svg class="rpl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg><span class="rpl-t">In your plan · ${esc(RD.plan.title)}</span><span class="rpl-go">Continue plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;
+  if (!RD.outside || !RD.plan || RD.ask) return '';
+  return `<button class="rd-plan" onclick="rdToPlan()" aria-label="This content is in your goal ${esc(RD.plan.title)}. Continue goal"><svg class="rpl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg><span class="rpl-t">In your goal · ${esc(RD.plan.title)}</span><span class="rpl-go">Continue goal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;
 }
 function rdUpdate() {
-  if (!RD.reached && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; if (RD.type === EB) rdAskGoal(); }
-  const g = document.getElementById('rdGoal'); if (g) { g.className = 'rd-goal pill' + (RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1) ? ' done' : ''); g.innerHTML = rdGoalHtml(); g.hidden = RD.mode === 'plain'; }
+  if (!RD.reached && RD.counting && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; if (RD.type === EB) rdAskGoal(); }
+  const g = document.getElementById('rdGoal'); if (g) { g.className = 'rd-goal pill' + (RD.mode !== 'plain' && RD.counting && (RD.reached || rdFrac() >= 1) ? ' done' : ''); g.innerHTML = rdGoalHtml(); g.hidden = RD.mode === 'plain' || (RD.eligible && !RD.counting && RD.ask); }
   if (RD.type === EB) {
     const a = document.getElementById('erPg');
     if (a) a.textContent = `Page ${FN(RD.page)} of ${FN(RD.total)} · ${Math.round(RD.page / RD.total * 100)}%`;
@@ -3698,6 +3721,7 @@ function rdUpdate() {
 function rdTick() {
   if (currentScreen !== 'ereader' && currentScreen !== 'player') return;
   if (RD.scrubbing) return; // dragging the progress bar never adds or removes time
+  if (!RD.counting) { if (RD.type === AB) { RD.pos = Math.min(RD.len, RD.pos + timerSpeed * RD.rate); if (RD.pos >= RD.len) RD.playing = false; rdUpdate(); } return; } // reading outside the goal: nothing is counted
   if (RD.type === EB ? RD.paused : !RD.playing) return;
   const inc = timerSpeed;
   // The goal stops at 100%, but the time keeps counting: minutes past the goal only show in the statistics
@@ -3725,7 +3749,7 @@ function rdToast(t) { showToast(t); }
 function rdTopHtml(kind) {
   const tools = [['toc', 'Table of contents'], ['hl', 'Highlight'], ['aa', 'Text size'], ['bm', 'Bookmark'], ['search', 'Search'], ['more', 'More']];
   if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button aria-label="${l}" onclick="${({ more: 'rdMore()', toc: 'erToc()', bm: 'erToc()' })[k] || `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
-  return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Back to plan"><svg class="nbv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><span class="pl-sp"></span><button class="glass er-circle share" aria-label="Share" onclick="rdToast('Share')">${RDI.share}</button><div class="glass er-pill pl-pill" role="toolbar" aria-label="Player tools">${[['dl', 'Download'], ['info', 'Details'], ['gear', 'Settings']].map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
+  return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Back to goal"><svg class="nbv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><span class="pl-sp"></span><button class="glass er-circle share" aria-label="Share" onclick="rdToast('Share')">${RDI.share}</button><div class="glass er-pill pl-pill" role="toolbar" aria-label="Player tools">${[['dl', 'Download'], ['info', 'Details'], ['gear', 'Settings']].map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
 }
 
 
@@ -3736,7 +3760,7 @@ function rdTopHtml(kind) {
 const rdIsDone = () => doneSet(RD.id).has(RD.d + ':' + RD.i);
 function rdDoneUi() {} // no extra button or card in the reader: a popup asks when it matters
 function rdAutoDone() {
-  if (RD.autoDone || RD.mode === 'plain' || !(RD.reached || rdFrac() >= 1)) return;
+  if (RD.autoDone || !RD.counting || RD.mode === 'plain' || !(RD.reached || rdFrac() >= 1)) return;
   if (!isStarted(RD.id) || isFinished(RD.id) || rdIsDone()) return;
   RD.autoDone = true; doneSet(RD.id).add(RD.d + ':' + RD.i);
   showToast("Today's listening is done");
@@ -3762,7 +3786,7 @@ function confirmReadDone() {
 }
 
 // A popup asks "Did you finish today's reading?" only when it matters: the goal is reached, or the member jumps far (contents, bookmarks, search)
-const rdCanAsk = () => RD.type === EB && isStarted(RD.id) && !isFinished(RD.id) && !rdIsDone() && isPremium() && currentScreen === 'ereader';
+const rdCanAsk = () => RD.counting && RD.type === EB && isStarted(RD.id) && !isFinished(RD.id) && !rdIsDone() && isPremium() && currentScreen === 'ereader';
 function rdAskGoal() { if (RD.askedGoal || !rdCanAsk()) return; RD.askedGoal = true; setTimeout(() => { if (rdCanAsk() && !document.getElementById('readDoneSheet').classList.contains('active')) askReadDone('reader'); }, 400); }
 const JUMP_PAGES = 10;
 function erJump(page) {
@@ -3781,7 +3805,7 @@ function erToc() {
 // "More" in the e-reader: a low-key way to start a reading plan for a book that is not in a plan yet
 function rdMore() {
   const can = RD.type === EB && RD.bk && !(RD.plan && RD.plan.source === 'book') && !(RD.plan && RD.mode !== 'plain');
-  document.getElementById('rdMoreBody').innerHTML = `${can ? `<button class="rdm-row" onclick="rdCreatePlan()">${PLAN_ICON}<div><b>Create a reading plan</b><span>Set a daily time for ${esc(RD.bk.title)}</span></div></button>` : ''}
+  document.getElementById('rdMoreBody').innerHTML = `${can ? `<button class="rdm-row" onclick="rdCreatePlan()">${PLAN_ICON}<div><b>Create a reading goal</b><span>Set a daily time for ${esc(RD.bk.title)}</span></div></button>` : ''}
     <button class="rdm-row" onclick="closeSheets(); rdToast('Book details')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></svg><div><b>Book details</b></div></button>
     <button class="rdm-row" onclick="closeSheets(); rdToast('Share')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M7 11H6a1 1 0 00-1 1v7a1 1 0 001 1h12a1 1 0 001-1v-7a1 1 0 00-1-1h-1"/></svg><div><b>Share</b></div></button>`;
   openSheet('rdMoreSheet');
@@ -3815,7 +3839,7 @@ function erFit() {
 function renderEreader() {
   document.getElementById('plRoot').innerHTML = ''; // both screens share element ids, so only one is ever filled
   rdFit(document.getElementById('erRoot'));
-  document.getElementById('erRoot').innerHTML = `${rdTopHtml('er')}
+  document.getElementById('erRoot').innerHTML = `${rdTopHtml('er')}${rdAskHtml()}
     <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
     ${rdPlanLinkHtml()}
     <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div></div>`;
@@ -3833,7 +3857,7 @@ function renderPlayer() {
   document.getElementById('erRoot').innerHTML = '';
   rdFit(document.getElementById('plRoot'));
   const cv = RD.bk ? bookCoverSvg(RD.bk.id, 1) : coverSvg(RD.id, { aspect: 1, size: 'tiny' });
-  document.getElementById('plRoot').innerHTML = `${rdTopHtml('pl')}
+  document.getElementById('plRoot').innerHTML = `${rdTopHtml('pl')}${rdAskHtml()}
     <h1 class="pl-title">${esc(RD.bookName)}</h1><p class="pl-ch" id="plCh"></p>
     <div class="pl-cover">${cv}</div>
     <div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div>
@@ -3890,7 +3914,7 @@ function renderStudyTimer() {
   const goal = timerGoalMin * 60, spent = Math.min(goal, studySecs[studyKey()] || 0), done = spent >= goal;
   box.classList.toggle('done', done);
   document.getElementById('rtTime').textContent = clockMS(goal - spent);
-  document.getElementById('rtSub').textContent = done ? 'Time goal reached' : `Timed plan · ${timerGoalMin} min today`;
+  document.getElementById('rtSub').textContent = done ? 'Time goal reached' : `Timed goal · ${timerGoalMin} min today`;
   document.getElementById('rtFill').style.width = (goal ? spent / goal * 100 : 100) + '%';
   const b = document.getElementById('rtBtn');
   b.innerHTML = done ? RT_CHECK : timerHandle ? RT_PAUSE : RT_PLAY;
@@ -3945,9 +3969,9 @@ function renderStats() {
   const hmBig = m => { const h = Math.floor(m / 60), mm = m % 60; return h ? `${h}<i>h</i>${mm}<i>m</i>` : `${mm}<i>min</i>`; };
   const chips = `<div class="st-chips"><div class="st-chip"><b>${sessions} / ${rows.length}</b><span>Days finished</span></div><div class="st-chip"><b>${hm(goal)}</b><span>Daily goal</span></div><div class="st-chip"><b>${bestMins ? hm(bestMins) : '–'}</b><span>Best day</span></div></div>`;
   const C = 2 * Math.PI * 96;
-  const ring = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${pct}% of the plan read"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-pct">${pct}<small>%</small></div><div class="st-cap">of your plan read</div></div></div><p class="st-sub"><b>${hm(total)}</b> read${left ? ` · ${hm(left)} to go` : ' · plan complete'}</p></div>`;
-  const ring2 = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${pct}% of the plan read, ${hm(total)} read"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-cap" style="margin:0 0 6px">Time read</div><div class="st-big sm">${hmBig(total)}</div><div class="st-cap">of ${hm(planned)}</div></div></div><p class="st-sub"><b>${pct}%</b> of your plan${left ? ` · ${hm(left)} to go` : ' · complete'}</p></div>`;
-  const bigNum = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">Time read</div><div class="st-big">${hmBig(total)}</div><p class="st-sub" style="margin-top:10px">${left ? `<b>${hm(left)}</b> left in your plan` : 'You finished your plan'}</p></div>`;
+  const ring = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${pct}% of the goal read"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-pct">${pct}<small>%</small></div><div class="st-cap">of your goal read</div></div></div><p class="st-sub"><b>${hm(total)}</b> read${left ? ` · ${hm(left)} to go` : ' · goal complete'}</p></div>`;
+  const ring2 = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${pct}% of the goal read, ${hm(total)} read"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-cap" style="margin:0 0 6px">Time read</div><div class="st-big sm">${hmBig(total)}</div><div class="st-cap">of ${hm(planned)}</div></div></div><p class="st-sub"><b>${pct}%</b> of your goal${left ? ` · ${hm(left)} to go` : ' · complete'}</p></div>`;
+  const bigNum = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">Time read</div><div class="st-big">${hmBig(total)}</div><p class="st-sub" style="margin-top:10px">${left ? `<b>${hm(left)}</b> left in your goal` : 'You finished your goal'}</p></div>`;
   const avg = sessions ? Math.round(total / sessions) : 0;
   const chartFirst = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">Average per session</div><div class="st-big">${hmBig(avg)}</div><p class="st-sub" style="margin-top:10px">${goal ? (avg >= goal ? `<b>On goal</b> · ${hm(goal)} a day` : `Goal is ${hm(goal)} a day`) : ''}</p></div>`;
   const chart = (tall) => `<div class="st-chart ${tall ? 'tall' : ''}" role="group" aria-label="Minutes read per session against a goal of ${goal} minutes"><div class="sx-plot">${bars}<div class="st-goal" style="bottom:${goal / top * 100}%"></div></div><div class="sx-x">${win.map(r => `<span>${r.d + 1}</span>`).join('')}</div></div>`;
@@ -4048,7 +4072,7 @@ function showDayComplete(id, d) {
   document.getElementById('dayDoneTitle').textContent = `Day ${d + 1} complete`;
   const primary = document.getElementById('dayDonePrimary');
   const second = document.getElementById('dayDoneSecond');
-  primary.textContent = 'Back to plan';
+  primary.textContent = 'Back to goal';
   primary.onclick = dismissMoment;
   document.getElementById('dayDoneBody').textContent = isLast
     ? 'That was the last day. Take a moment with what you learned.'
@@ -4057,7 +4081,7 @@ function showDayComplete(id, d) {
     second.textContent = `Keep going: ${items[left][1].replace(/"/g, '')}`;
     second.onclick = () => { closeSheets(); momentQueue = []; openItem(d, left); };
   } else {
-    second.textContent = 'Explore more plans';
+    second.textContent = 'Explore more goals';
     second.onclick = () => { closeSheets(); momentQueue = []; goBrowse(); };
   }
   openSheet('dayDoneSheet');
@@ -4106,19 +4130,19 @@ function showCompletion(id, daysDone) {
       <p class="complete-msg" style="margin-top: 10px;">Thank you for the time you gave to the Lord these past days. Whatever each day looked like, you kept coming back, and that matters.</p>
     </div>
     ${np ? `<div class="next-suggest">
-      <div class="next-suggest-label">Based on this plan, you might like <span>· Optional</span></div>
+      <div class="next-suggest-label">Based on this goal, you might like <span>· Optional</span></div>
       <div class="card next-card">
         ${illus(next, 'mini')}
         <div style="flex: 1; min-width: 0;">
           <div class="browse-kicker">${np.focus} · ${durationLabel(np)}</div>
           <div style="font-weight: 600; font-size: 16px; margin-top: 2px;">${np.title}</div>
           <div style="font-size: 13px; color: var(--fg-secondary); margin-top: 2px;">${np.tagline}</div>
-          <button class="btn btn-outline next-view" onclick="navigateTo('detail', '${next}')">View plan</button>
+          <button class="btn btn-outline next-view" onclick="navigateTo('detail', '${next}')">View goal</button>
         </div>
       </div>
     </div>` : ''}
     <div style="margin-top: auto;">
-      <button class="btn btn-primary" style="width: 100%;" onclick="goBrowse()">Back to Study Plans</button>
+      <button class="btn btn-primary" style="width: 100%;" onclick="goBrowse()">Back to My Goals</button>
     </div>`;
   navigateTo('complete');
 }
@@ -4131,7 +4155,7 @@ function previewCompletion() {
 
 
 /* ---------- Header actions + sheets ---------- */
-function sharePlan() { showToast('Share sheet opens with a link to this plan'); }
+function sharePlan() { showToast('Share sheet opens with a link to this goal'); }
 
 function openSheet(id) {
   document.getElementById('sheetBackdrop').classList.add('active');
@@ -4235,7 +4259,7 @@ function savePlan() {
     return;
   } else {
     savedPlans.add(currentPlan);
-    const where = libLike() ? 'your Library' : 'My plans';
+    const where = libLike() ? 'your Library' : 'My goals';
     showToast(isPremium() ? `Saved to ${where}` : `Saved to ${where}. Start it anytime with Premium`);
   }
   updateSaveButton();
@@ -4248,7 +4272,7 @@ function updateSaveButton() {
   const mb = document.getElementById('detailMenuBtn'); if (mb) mb.hidden = !made;
   const saved = savedPlans.has(currentPlan);
   btn.classList.toggle('on', saved);
-  btn.setAttribute('aria-label', saved ? 'Remove from saved' : 'Save plan');
+  btn.setAttribute('aria-label', saved ? 'Remove from saved' : 'Save goal');
   btn.querySelector('svg').setAttribute('fill', saved ? 'currentColor' : 'none');
 }
 
@@ -4283,8 +4307,8 @@ function populateStudyPlansDetail() {
   document.getElementById('spHasPlans').hidden = mine.length === 0;
   document.getElementById('spEmpty').hidden = mine.length > 0;
   const ai = launchMode === 'ai'; // Only AI: the empty state offers to create a plan, not to browse
-  document.getElementById('spEmptyBody').textContent = ai ? 'Plans you create will show up here.' : 'When you start or save a study plan, it will show up here. Find one that fits you in Study Plans.';
-  const eb = document.getElementById('spEmptyBtn'); eb.textContent = ai ? 'Create a study plan' : 'Browse Study Plans'; eb.setAttribute('onclick', ai ? 'startCreate()' : 'goBrowse()');
+  document.getElementById('spEmptyBody').textContent = ai ? 'Goals you create will show up here.' : 'When you start or save a goal, it will show up here. Find one that fits you in My Goals.';
+  const eb = document.getElementById('spEmptyBtn'); eb.textContent = ai ? 'Create a goal' : 'Browse goals'; eb.setAttribute('onclick', ai ? 'startCreate()' : 'goBrowse()');
   document.getElementById('spFilterBtn').style.visibility = mine.length ? 'visible' : 'hidden';
   document.getElementById('spAllCount').textContent = mine.length;
   document.getElementById('spAllPlans').innerHTML = allPlansCards(mine);
@@ -4353,7 +4377,7 @@ function openCatchUp() {
   if (!n) { closeSheets(); showToast('You\'re all caught up'); return; }
   const from = firstOpenDay(id) + 1;
   document.getElementById('catchUpBody').textContent =
-    `Today will pick up at Day ${from}, where you left off. The rest of the plan moves forward ${n} day${n === 1 ? '' : 's'}, and everything you've finished stays checked.`;
+    `Today will pick up at Day ${from}, where you left off. The rest of the goal moves forward ${n} day${n === 1 ? '' : 's'}, and everything you've finished stays checked.`;
   openSheet('catchUpSheet');
 }
 function doCatchUp() {
@@ -4457,7 +4481,7 @@ function turnOnNotifications() {
 }
 
 
-/* ---------- Where my plans live (tweak): Study Plans tab minimal / tabs, or Library ---------- */
+/* ---------- Where my plans live (tweak): My Goals tab minimal / tabs, or Library ---------- */
 const DOWNLOAD_ICON = '<svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Downloaded"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>';
 function plansInProgress() { return isPremium() ? [...startedPlans].filter(id => !finishedPlans.has(id) && planVisible(id)) : []; }
 // Saved lists every bookmarked plan, even one already started or finished (it also shows in In progress / Completed)
@@ -4506,16 +4530,16 @@ function planRow(id, kind) {
 }
 
 function hasAnyPlan() { return plansInProgress().length + plansSaved().length + plansCompleted().length > 0; }
-const emptyCta = cls => launchMode === 'ai' ? `<button class="btn ${cls}" onclick="startCreate()">Create a study plan</button>` : `<button class="btn ${cls}" onclick="goBrowse()">Browse Study Plans</button>`;
+const emptyCta = cls => launchMode === 'ai' ? `<button class="btn ${cls}" onclick="startCreate()">Create a goal</button>` : `<button class="btn ${cls}" onclick="goBrowse()">Browse goals</button>`;
 function newUserEmpty() {
   return launchMode === 'ai'
-    ? `<div class="mp-empty"><b>No study plans yet</b><span>Plans you create will show up here.</span>${emptyCta('btn-primary')}</div>`
-    : `<div class="mp-empty"><b>No study plans yet</b><span>When you start or save a study plan, it will show up here. Find one that fits you in Browse.</span>${emptyCta('btn-primary')}</div>`;
+    ? `<div class="mp-empty"><b>No goals yet</b><span>Goals you create will show up here.</span>${emptyCta('btn-primary')}</div>`
+    : `<div class="mp-empty"><b>No goals yet</b><span>When you start or save a goal, it will show up here. Find one that fits you in Browse.</span>${emptyCta('btn-primary')}</div>`;
 }
 const MP_EMPTY = {
-  progress: ['Nothing in progress', 'Start a plan from Browse plans and it will show up here.'],
-  saved: ['Nothing saved for later', 'Tap the bookmark on any plan to save it for later.'],
-  completed: ['No finished plans yet', 'Plans you finish will show up here.']
+  progress: ['Nothing in progress', 'Start a goal from Browse goals and it will show up here.'],
+  saved: ['Nothing saved for later', 'Tap the bookmark on any goal to save it for later.'],
+  completed: ['No finished goals yet', 'Goals you finish will show up here.']
 };
 function mpEmpty(kind) {
   const [t, b] = MP_EMPTY[kind];
@@ -4524,15 +4548,15 @@ function mpEmpty(kind) {
 }
 function goBrowse() {
   if (aiEmbedded() && plansHome !== 'discover') { openCreateTab(); return; }
-  // Discover option: plans are browsed in Discover > Study Plans; the old Study Plans tab screen is never shown
-  if (plansHome === 'discover') { dscPill = 'Study Plans'; setTabActive('discover'); navigateTo('discover'); return; }
+  // Discover option: plans are browsed in Discover > My Goals; the old My Goals tab screen is never shown
+  if (plansHome === 'discover') { dscPill = 'My Goals'; setTabActive('discover'); navigateTo('discover'); return; }
   setTabActive('studyplans');
   hubTab = 'browse';
   if (catScreens()) planFilter = { cat: 'All', sub: null, view: 'home' }; // the tab and See All both open on the categories
   navigateTo('hub');
 }
 
-// Option 1: "My plans" screen with segmented tabs
+// Option 1: "My goals" screen with segmented tabs
 let myPlansSeg = 'progress';
 function openMyPlans(seg) {
   if (plansHome === 'rows' && !seg) { setTabActive('studyplans'); navigateTo('my-plans-lib'); return; }
@@ -4541,7 +4565,7 @@ function openMyPlans(seg) {
   setTabActive(libLike() ? 'library' : 'studyplans');
   navigateTo('my-plans');
 }
-// Library-style "My plans": the Library > Study Plans rows (count + chevron), each opens its list
+// Library-style "My goals": the Library > My Goals rows (count + chevron), each opens its list
 function renderMyPlansLib() {
   const lists = [
     ['saved', 'Saved for Later', plansSaved().length, '<path d="M5 3v18l7-4.5L19 21V3z"/>'],
@@ -4549,7 +4573,7 @@ function renderMyPlansLib() {
     ['completed', 'Finished', plansCompleted().length, '<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>']
   ];
   const mine = Object.keys(PLANS).filter(id => planVisible(id) && (savedPlans.has(id) || isStarted(id) || isFinished(id)));
-  document.getElementById('myPlansLibAll').innerHTML = mine.length ? `<div style="display:flex;align-items:center;padding:12px 20px 8px;"><h3 style="flex:1;font-family:var(--font-display);font-size:18px;font-weight:600;margin:0;">All Study Plans</h3><span style="font-size:14px;color:var(--fg-tertiary);">${mine.length}</span></div><div style="padding-bottom:16px;">${allPlansCards(mine)}</div>` : '';
+  document.getElementById('myPlansLibAll').innerHTML = mine.length ? `<div style="display:flex;align-items:center;padding:12px 20px 8px;"><h3 style="flex:1;font-family:var(--font-display);font-size:18px;font-weight:600;margin:0;">All goals</h3><span style="font-size:14px;color:var(--fg-tertiary);">${mine.length}</span></div><div style="padding-bottom:16px;">${allPlansCards(mine)}</div>` : '';
   document.getElementById('myPlansLibRows').innerHTML = lists.map(([k, label, n, icon]) => `<div class="sp-filter-row" role="button" tabindex="0" onclick="openMyPlans('${k}')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${icon}</svg>
       <span>${label}</span><span class="count">${n}</span>
@@ -4558,11 +4582,11 @@ function renderMyPlansLib() {
 }
 function myPlansBack() {
   if (plansHome === 'rows') navigateTo('my-plans-lib');
-  else { setTabActive('library'); navigateTo('study-plans-detail'); } // Library and Discover options: back to My Library > Study Plans
+  else { setTabActive('library'); navigateTo('study-plans-detail'); } // Library and Discover options: back to My Library > My Goals
 }
 function setMyPlansSeg(seg) { myPlansSeg = seg; renderMyPlans(); }
 function renderMyPlans() {
-  document.getElementById('myPlansBackLabel').textContent = plansHome === 'rows' ? 'My plans' : 'My Study Plans';
+  document.getElementById('myPlansBackLabel').textContent = plansHome === 'rows' ? 'My goals' : 'My Goals';
   const lists = { progress: plansInProgress(), saved: plansSaved(), completed: plansCompleted() };
   document.querySelectorAll('#myPlansSeg button').forEach(b => {
     const on = b.dataset.v === myPlansSeg;
@@ -4575,10 +4599,10 @@ function renderMyPlans() {
   document.getElementById('myPlansList').innerHTML = list.length ? list.map(id => planRow(id, myPlansSeg)).join('') : mpEmpty(myPlansSeg);
 }
 
-// Option 2: top tabs on the Study Plans tab
+// Option 2: top tabs on the My Goals tab
 let hubTab = 'browse';
 function setHubTab(t) { hubTab = t; renderHub(); document.getElementById('screenContent').scrollTop = 0; }
-// Tabs option: Browse · In progress · Saved · Completed (same three lists as the minimal My plans screen)
+// Tabs option: Browse · In progress · Saved · Completed (same three lists as the minimal My goals screen)
 function hubListHtml(kind) {
   const list = { progress: plansInProgress(), saved: plansSaved(), completed: plansCompleted() }[kind];
   return list.length ? `<div class="mp-pad">${list.map(id => planRow(id, kind)).join('')}</div>` : mpEmpty(kind);
@@ -4596,11 +4620,11 @@ function setPlansHome(v) {
 }
 function applyPlansHome() {
   document.getElementById('tabLabelLibrary').textContent = libLike() ? 'My Library' : 'Library';
-  // The Library's Study Plans entry is only used when plans live in the Library
+  // The Library's My Goals entry is only used when plans live in the Library
   document.querySelector('.lib-pill.pill-studyplans').hidden = !libLike();
-  // Discover option: no Study Plans tab, Account takes its place
+  // Discover option: no My Goals tab, Account takes its place
   const dsc = plansHome === 'discover';
-  document.getElementById('tabPlansLabel').textContent = dsc ? 'Account' : 'My Study Plans';
+  document.getElementById('tabPlansLabel').textContent = dsc ? 'Account' : 'My Goals';
   document.getElementById('tabPlans').dataset.tab = dsc ? 'account' : 'studyplans';
   document.getElementById('tabPlans').setAttribute('onclick', dsc ? "switchTab('account')" : "switchTab('plans')");
   document.getElementById('tabPlansIcon').innerHTML = dsc ? '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>' : '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/>';
@@ -4620,7 +4644,7 @@ function restartPlan() {
   renderDetail();
   renderHub();
   document.getElementById('screenContent').scrollTop = 0;
-  showToast('Plan restarted. Day 1 is ready');
+  showToast('Goal restarted. Day 1 is ready');
 }
 
 
@@ -4633,7 +4657,7 @@ let reflectDraft = null;       // { id, key }
 function canReflect(id) { return isPremium() && (isStarted(id) || isFinished(id)); }
 function fmtShort(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
 function reflectLabel(key) {
-  if (key === 'plan') return 'Plan complete';
+  if (key === 'plan') return 'Goal complete';
   return (key[0] === 'w' ? 'Week ' : 'Day ') + (+key.slice(1) + 1);
 }
 function reflectPrompt(id, key) {
@@ -4807,9 +4831,9 @@ function homeOtherCard(type) {
 }
 function homePlanCard(id) {
   const p = PLANS[id];
-  return `<div class="active-card" role="button" tabindex="0" onclick="openPlanFromHome('${id}')" aria-label="${esc(p.title)}, study plan, day ${todayIndex(id) + 1} of ${p.duration}">
+  return `<div class="active-card" role="button" tabindex="0" onclick="openPlanFromHome('${id}')" aria-label="${esc(p.title)}, goal, day ${todayIndex(id) + 1} of ${p.duration}">
     <div class="ac-media">${illus(id, 'tiny')}<span class="ac-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 13l2 2 4-4"/></svg></span></div>
-    <div class="ac-text"><div class="ac-title">${p.title}</div><div class="ac-sub">Study Plan${p.source === 'ai' && aiLabelMode === 'label' ? ' · AI' : ''}</div><div class="ac-meta">${pausedPlans.has(id) ? 'Paused' : `Day ${todayIndex(id) + 1} of ${p.duration}`}</div></div>
+    <div class="ac-text"><div class="ac-title">${p.title}</div><div class="ac-sub">Goal${p.source === 'ai' && aiLabelMode === 'label' ? ' · AI' : ''}</div><div class="ac-meta">${pausedPlans.has(id) ? 'Paused' : `Day ${todayIndex(id) + 1} of ${p.duration}`}</div></div>
   </div>`;
 }
 /* ---------- More actions for a plan you made: change start date, pause, delete ---------- */
@@ -4828,13 +4852,13 @@ function renderPlanMenu(view) {
     const cur = (p.sched && p.sched.start) || isoD(TODAY_DATE);
     el.innerHTML = `<div class="sheet-title">Change start date</div><div class="sheet-sub">Your days and reminders move to match.</div><div class="sch-row" style="margin:6px 0 16px"><label for="pmDate">Start</label><input type="date" id="pmDate" value="${cur}"></div><div class="sheet-actions"><button class="btn btn-primary" onclick="changeStart(document.getElementById('pmDate').value)">Save date</button><button class="btn btn-outline" onclick="openPlanMenu('menu')">Back</button></div>`;
   } else if (view === 'delete') {
-    el.innerHTML = `<div class="sheet-title">Delete this plan?</div><div class="sheet-sub">“${esc(p.title)}” and your progress will be removed from your Library. This can’t be undone.</div><div class="sheet-actions"><button class="btn btn-primary" style="background:#B23A2E" onclick="deletePlan()">Delete plan</button><button class="btn btn-outline" onclick="closeSheets()">Keep plan</button></div>`;
+    el.innerHTML = `<div class="sheet-title">Delete this goal?</div><div class="sheet-sub">“${esc(p.title)}” and your progress will be removed from your Library. This can’t be undone.</div><div class="sheet-actions"><button class="btn btn-primary" style="background:#B23A2E" onclick="deletePlan()">Delete goal</button><button class="btn btn-outline" onclick="closeSheets()">Keep goal</button></div>`;
   } else {
     el.innerHTML = `<div class="sheet-title">${esc(p.title)}</div>
       ${isTimedBook(id) && isStarted(id) ? `<button class="pm-row" onclick="navigateTo('stats')">${PM_ICON.stats}Statistics</button>` : ''}
       <button class="pm-row" onclick="openPlanMenu('date')">${PM_ICON.date}Change start date</button>
-      ${isStarted(id) ? `<button class="pm-row" onclick="${paused ? 'resumePlan()' : 'pausePlan()'}">${paused ? PM_ICON.play : PM_ICON.pause}${paused ? 'Resume plan' : 'Pause plan'}</button>` : ''}
-      <button class="pm-row danger" onclick="openPlanMenu('delete')">${PM_ICON.trash}Delete plan</button>`;
+      ${isStarted(id) ? `<button class="pm-row" onclick="${paused ? 'resumePlan()' : 'pausePlan()'}">${paused ? PM_ICON.play : PM_ICON.pause}${paused ? 'Resume goal' : 'Pause goal'}</button>` : ''}
+      <button class="pm-row danger" onclick="openPlanMenu('delete')">${PM_ICON.trash}Delete goal</button>`;
   }
 }
 function changeStart(v) {
@@ -4842,16 +4866,16 @@ function changeStart(v) {
   p.sched = p.sched || newSched(); p.sched.start = v; if (isStarted(id)) startDates[id] = new Date(v + 'T12:00:00');
   closeSheets(); renderDetail(); showToast(`Start date is now ${fmtDay(new Date(v + 'T12:00:00'))}`);
 }
-function pausePlan() { const id = currentPlan; pausedPlans.add(id); pausedAt[id] = TODAY_DATE; closeSheets(); renderDetail(); renderHub(); showToast('Plan paused. Reminders are off'); }
+function pausePlan() { const id = currentPlan; pausedPlans.add(id); pausedAt[id] = TODAY_DATE; closeSheets(); renderDetail(); renderHub(); showToast('Goal paused. Reminders are off'); }
 function resumePlan() {
   const id = currentPlan; pausedPlans.delete(id);
   paceShift[id] = (paceShift[id] || 0) - daysBetween(pausedAt[id] || TODAY_DATE, TODAY_DATE); // the days you were away don't count against you
-  closeSheets(); renderDetail(); renderHub(); showToast('Welcome back. Your plan picks up where you left off');
+  closeSheets(); renderDetail(); renderHub(); showToast('Welcome back. Your goal picks up where you left off');
 }
 function deletePlan() {
   const id = currentPlan;
   [startedPlans, savedPlans, finishedPlans, pausedPlans].forEach(st => st.delete(id)); delete PLANS[id];
-  closeSheets(); openLibStudyPlans(); showToast('Plan deleted');
+  closeSheets(); openLibStudyPlans(); showToast('Goal deleted');
 }
 function openPlanFromHome(id) { setTabActive('home'); navigateTo('detail', id); }
 function homeCoversRow(title, sub, type, items) {
@@ -4864,14 +4888,14 @@ function homePlansShelf() {
   const ids = allEntries().map(e => e[0]).filter(id => !startedPlans.has(id) && !finishedPlans.has(id) && (isMade(PLANS[id]) === (launchMode === 'ai'))).slice(0, 6);
   if (launchMode === 'ai' && !ids.length) {
     // Only AI, before the first plan: the shelf is one card that starts the create flow
-    return `<div class="home-row-head"><div><h3>Study Plans</h3><p>Made for you, one day at a time</p></div></div>
-    <div class="home-covers"><div class="hc" role="button" tabindex="0" onclick="startCreate()" aria-label="Create a study plan with AI, beta"><div class="hc-cover plan"><div class="illus">${coverSvg('ai-empty', { source: 'ai', aspect: 1, size: 'full' })}</div></div><div class="hc-name">Create your own plan</div><div class="hc-sub">${SPARK_SVG}Beta</div></div></div>`;
+    return `<div class="home-row-head"><div><h3>My Goals</h3><p>Made for you, one day at a time</p></div></div>
+    <div class="home-covers"><div class="hc" role="button" tabindex="0" onclick="startCreate()" aria-label="Create a goal with AI, beta"><div class="hc-cover plan"><div class="illus">${coverSvg('ai-empty', { source: 'ai', aspect: 1, size: 'full' })}</div></div><div class="hc-name">Create your own goal</div><div class="hc-sub">${SPARK_SVG}Beta</div></div></div>`;
   }
-  return `<div class="home-row-head"><div><h3>Study Plans</h3><p>Daily study, one day at a time</p></div><button onclick="openLibStudyPlans()">See All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="home-covers">${ids.map(id => { const p = PLANS[id]; return `<div class="hc" role="button" tabindex="0" onclick="openPlanFromHome('${id}')" aria-label="${esc(p.title)}, study plan, ${p.duration} days"><div class="hc-cover plan">${illus(id)}</div><div class="hc-name">${p.title}</div><div class="hc-sub">${p.duration} days</div></div>`; }).join('')}</div>`;
+  return `<div class="home-row-head"><div><h3>My Goals</h3><p>Daily study, one day at a time</p></div><button onclick="openLibStudyPlans()">See All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="home-covers">${ids.map(id => { const p = PLANS[id]; return `<div class="hc" role="button" tabindex="0" onclick="openPlanFromHome('${id}')" aria-label="${esc(p.title)}, goal, ${p.duration} days"><div class="hc-cover plan">${illus(id)}</div><div class="hc-name">${p.title}</div><div class="hc-sub">${p.duration} days</div></div>`; }).join('')}</div>`;
 }
 function renderHome() {
-  // Continue mixes everything in progress. The most recent study plan comes first so it shows without scrolling
+  // Continue mixes everything in progress. The most recent goal comes first so it shows without scrolling
   const dsc = memberGate();
   const started = !dsc || hasStartedPlan();
   const plans = (started ? plansInProgress() : []).sort((a, b) => (a === lastPlanOpened ? -1 : 0) - (b === lastPlanOpened ? -1 : 0));
@@ -4894,23 +4918,23 @@ function renderHome() {
   document.getElementById('homeTry').innerHTML = '';
   document.getElementById('homeRows').innerHTML =
     homeCoversRow('New Music', 'Based on what you listen to', 'song', HOME_NEW_MUSIC) +
-    /* Study Plans shelf hidden for now: homePlansShelf() */
+    /* My Goals shelf hidden for now: homePlansShelf() */
     homeCoversRow('New Audiobooks', 'Checkout the latest titles', 'audiobook', HOME_NEW_AUDIO);
 }
 
 
-/* ---------- Try a Study Plan banner (Home) and Discover (Discover option) ---------- */
+/* ---------- Try a Goal banner (Home) and Discover (Discover option) ---------- */
 function tryBanner(force) {
   const id = FEATURED_PLAN, p = PLANS[id];
   if (!force && (startedPlans.has(id) || finishedPlans.has(id))) return '';
-  return `<div class="try-banner" role="button" tabindex="0" onclick="openPlanFromHome('${id}')" aria-label="Try a Study Plan: ${esc(p.title)}">
+  return `<div class="try-banner" role="button" tabindex="0" onclick="openPlanFromHome('${id}')" aria-label="Try a Goal: ${esc(p.title)}">
     ${illus(id, 'mini')}
-    <div class="try-body"><div class="try-kicker">Try a Study Plan</div><div class="try-title">${p.title}</div><div class="try-meta">${p.duration} days · ${p.timePerDay} min a day</div><div class="try-desc">${p.tagline}</div></div>
+    <div class="try-body"><div class="try-kicker">Try a Goal</div><div class="try-title">${p.title}</div><div class="try-meta">${p.duration} days · ${p.timePerDay} min a day</div><div class="try-desc">${p.tagline}</div></div>
     <button class="try-x" onclick="dismissTry(event)" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>`;
 }
 let tryDismissed = false;
-let homeOtherFirst = false; // test link B: a music or audiobook card leads Continue, so the study plan card is partly off screen
+let homeOtherFirst = false; // test link B: a music or audiobook card leads Continue, so the goal card is partly off screen
 function dismissTry(e) { e.stopPropagation(); tryDismissed = true; document.getElementById('homeTry').innerHTML = ''; }
 // A member has started a plan when one is In Progress or Finished. The tweak can switch it off to preview a first-time member
 function hasStartedPlan() { return memberStarted && isPremium() && (plansInProgress().length > 0 || plansCompleted().length > 0); }
@@ -4921,7 +4945,7 @@ function setMemberStarted(v) {
   if (memberGate()) { setTabActive('home'); navigateTo('home'); }
 }
 let dscPill = 'All';
-const DSC_PILLS = ['All', 'Audiobooks', 'Music', 'Study Plans', 'Summer Reading'];
+const DSC_PILLS = ['All', 'Audiobooks', 'Music', 'My Goals', 'Summer Reading'];
 const DSC_NEW_MUSIC = [
   { t: 'This New Day', s: 'Reflection and Devotion', c: 'linear-gradient(160deg,#9DB8D2,#4F7DA6)' },
   { t: 'Redeemed', s: 'Nashville Tribute Band', c: 'linear-gradient(160deg,#C79A6B,#7A4F34)' },
@@ -4933,7 +4957,7 @@ const DSC_NEW_ALBUMS = [
   { t: 'Come Unto Him', s: 'Deseret Music', c: 'linear-gradient(160deg,#9DB8D2,#4F7DA6)' }
 ];
 function dscPillClick(p) {
-  if (p === 'All' || p === 'Music' || p === 'Study Plans') { dscPill = p; renderDiscover(); document.getElementById('screenContent').scrollTop = 0; }
+  if (p === 'All' || p === 'Music' || p === 'My Goals') { dscPill = p; renderDiscover(); document.getElementById('screenContent').scrollTop = 0; }
   else showToast(p);
 }
 const DSC_CHEV = '<svg class="dsc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -4962,12 +4986,12 @@ function dscPlansPage() {
   const hero = `<div class="dsc-hero" role="button" tabindex="0" onclick="navigateTo('detail', '${FEATURED_PLAN}')" aria-label="${esc(f.title)}"><div class="dsc-hero-art">${illus(FEATURED_PLAN)}</div><h2>${f.title}</h2><p>${f.duration} days · ${f.timePerDay} min a day</p></div>`;
   const cards = `<div class="home-covers">${ids.map(id => { const p = PLANS[id]; return `<div class="hc" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')"><div class="hc-cover plan">${illus(id)}</div><div class="hc-name">${p.title}</div><div class="hc-sub">${p.duration} days</div></div>`; }).join('')}</div>`;
   const list = `<div class="dsc-songs">${ids.map(id => { const p = PLANS[id]; return `<div class="dsc-song" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')"><div class="dsc-thumb">${illus(id, 'mini')}</div><div class="dsc-song-text"><div class="dsc-song-title">${p.title}</div><div class="dsc-song-sub">${p.kicker}</div></div>${DSC_CHEV}</div>`; }).join('')}</div>`;
-  return hero + dscRowHead('Study Plans', 'Daily study, one day at a time', false) + cards + dscRowHead('All Study Plans', '', false) + list;
+  return hero + dscRowHead('My Goals', 'Daily study, one day at a time', false) + cards + dscRowHead('All goals', '', false) + list;
 }
 function renderDiscover() {
   setTabActive('discover');
   document.getElementById('dscPills').innerHTML = DSC_PILLS.map(p => `<button class="dsc-pill${p === dscPill ? ' on' : ''}" role="tab" aria-selected="${p === dscPill}" onclick="dscPillClick('${p}')">${p}</button>`).join('');
-  document.getElementById('dscBody').innerHTML = dscPill === 'Study Plans' ? dscPlansPage() : dscMusicPage();
+  document.getElementById('dscBody').innerHTML = dscPill === 'My Goals' ? dscPlansPage() : dscMusicPage();
 }
 
 /* ============ AI plan creation (conceptual) ============
@@ -5082,7 +5106,7 @@ function generatePlan(d, id, shift = 0) {
   return {
     id, source: 'ai', kind: d.kind, request: d.text.trim(), title,
     tagline: `${AI_KIND_LABEL[d.kind]} made for you`,
-    desc: `A ${d.days}-day plan built for “${shortText(d.text, 80)}”, using readings from the Bookshelf library. You can change it whenever you like.`,
+    desc: `A ${d.days}-day goal built for “${shortText(d.text, 80)}”, using readings from the Bookshelf library. You can change it whenever you like.`,
     duration: d.days, timePerDay: d.minutes, focus: AI_KIND_LABEL[d.kind],
     tags: d.kind === 'topic' ? bank.tags.slice() : [],
     weekTitles: [], people: 0, days, _notes: notes, _shift: shift, createdAt: Date.now()
@@ -5092,7 +5116,7 @@ function aiSeed(id, d, when) {
   const p = generatePlan(d, id);
   p.createdAt = when; p.seed = true; DAY_NOTES[id] = p._notes; PLANS[id] = p;
 }
-// Two plans a member made earlier, so the Study Plans tab shows both kinds side by side
+// Two plans a member made earlier, so the My Goals tab shows both kinds side by side
 aiSeed('ai-seed-1', { kind: 'topic', text: 'Patience with my kids', days: 7, minutes: 10, mix: { AB: true, EB: true, M: true } }, new Date(2026, 10, 24).getTime());
 aiSeed('ai-seed-2', { kind: 'talk', text: 'Gratitude', days: 5, minutes: 15, mix: { AB: true, EB: true, M: true } }, new Date(2026, 10, 26).getTime());
 
@@ -5153,7 +5177,7 @@ let aiDraft = null, aiPlan = null, aiStep = 'form', aiCounter = 0, aiTimers = []
 const CLOSE_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
 
-function startCreate() { goBrowse(); } // every Create entry point lands on the Study Plans tab
+function startCreate() { goBrowse(); } // every Create entry point lands on the My Goals tab
 function aiClose() { aiTimers.forEach(clearTimeout); aiTimers = []; goBrowse(); }
 function renderAI() {
   const sc = document.getElementById('screenContent'), keep = sc.scrollTop;
@@ -5178,7 +5202,7 @@ function aiFormCurrentHtml() {
   return `${aiTop('Create with AI', createTypes === 'choose' ? "aiToChoose()" : '', true, 'Back')}
   <div class="ai-wrap">
     ${progBars(1)}
-    <div class="ai-beta"><b>Beta</b><span>Plan creation is new and still being tested. Tell us what works and what doesn't.</span></div>
+    <div class="ai-beta"><b>Beta</b><span>Goal creation is new and still being tested. Tell us what works and what doesn't.</span></div>
     <div><h2 class="ai-h">What do you need?</h2><p class="ai-sub">Pick one, then tell us a little more.</p></div>
     <div class="ai-kinds" role="radiogroup" aria-label="What do you need">${kinds}</div>
     <div class="ai-field">
@@ -5204,7 +5228,7 @@ function aiStep2Html(createCall) {
     <section class="step">${nameFieldHtml('aiName', aiNameVal(d), aiDefaultTitle(d), 'aiName', 'aiNameClear')}<div class="bk-sel">${AI_SUGG.some(x => x[0] === d.text) ? `<div class="bk-cover"><div class="illus">${coverSvg('topic-' + d.text, { source: 'ai', aspect: 1, size: 'tiny' })}</div></div>` : `<div class="bk-cover free-ico">${SPARK_SVG}</div>`}<div class="bk-text"><b>${esc(shortText(d.text, 60))}</b></div><button class="ai-link" onclick="aiGoStep(1)">Change</button></div><div class="step-body">${paceHtml('ai')}${schedHtml('ai')}${aiIncludeHtml()}</div></section>
     ${AI_NOTE}
   </div>
-  <div class="pd-cta"><button class="btn btn-primary" onclick="${createCall}">${SPARK_SVG}Create plan</button></div>`;
+  <div class="pd-cta"><button class="btn btn-primary" onclick="${createCall}">${SPARK_SVG}Create goal</button></div>`;
 }
 
 /* ---------- AI form versions (tweak): 'current' | 'a' one prompt | 'c' search and pick ---------- */
@@ -5225,7 +5249,7 @@ function aiGo() {
   aiBuild();
 }
 // Shared by A and C: the same time controls as the book form, and "What to include" folded away
-function aiTimeHtml() { return stepCard(2, 'Plan type', '', paceHtml('ai')) + stepCard(3, 'Schedule', '', schedHtml('ai')); }
+function aiTimeHtml() { return stepCard(2, 'Goal type', '', paceHtml('ai')) + stepCard(3, 'Schedule', '', schedHtml('ai')); }
 function aiIncludeHtml() {
   const d = aiDraft, names = [['AB', 'audiobooks'], ['EB', 'ebooks'], ['M', 'music']].filter(([k]) => d.mix[k]).map(x => x[1]);
   const mixRow = (k, label, icn) => `<label class="fs-check"><input type="checkbox" ${d.mix[k] ? 'checked' : ''} onchange="aiMix('${k}', this.checked); aiIncludeRefresh()"><i></i>${icon(icn, 'item-icon')}<span>${label}</span></label>`;
@@ -5237,15 +5261,15 @@ function aiIncludeRefresh() {
   const d = aiDraft, el = document.getElementById('aiMixSum');
   if (el) { const n = [['AB', 'audiobooks'], ['EB', 'ebooks'], ['M', 'music']].filter(([k]) => d.mix[k]).map(x => x[1]); el.textContent = n.length === 3 ? 'Everything' : ['scriptures'].concat(n).join(', '); }
 }
-const AI_NOTE = '<p class="ai-note">Readings come only from the Bookshelf library. AI can make mistakes, so look over your plan once it is ready.</p>';
+const AI_NOTE = '<p class="ai-note">Readings come only from the Bookshelf library. AI can make mistakes, so look over your goal once it is ready.</p>';
 
 /* A. One prompt, then time. The kind of plan is guessed from what you write */
 const A_EXAMPLES = ['Patience with my kids', 'John 1–5', 'A talk on gratitude', 'Feeling lonely'];
 function aiInferHtml() {
   const d = aiDraft;
-  if (d.text.trim().length < 3) return 'We\'ll pick the right kind of plan from what you write.';
+  if (d.text.trim().length < 3) return 'We\'ll pick the right kind of goal from what you write.';
   const k = d.manualKind ? d.kind : aiInfer(d.text);
-  return `Looks like <b>${kindLabel(k)}</b>. <button class="ai-link" onclick="aiToggleKinds()">Change</button>${d.kindOpen ? `<div class="ai-kchips" role="radiogroup" aria-label="Kind of plan">${AI_KINDS.map(o => `<button class="ai-kchip ${o.k === k ? 'on' : ''}" role="radio" aria-checked="${o.k === k}" onclick="aiSetKind('${o.k}')">${o.label}</button>`).join('')}</div>` : ''}`;
+  return `Looks like <b>${kindLabel(k)}</b>. <button class="ai-link" onclick="aiToggleKinds()">Change</button>${d.kindOpen ? `<div class="ai-kchips" role="radiogroup" aria-label="Kind of goal">${AI_KINDS.map(o => `<button class="ai-kchip ${o.k === k ? 'on' : ''}" role="radio" aria-checked="${o.k === k}" onclick="aiSetKind('${o.k}')">${o.label}</button>`).join('')}</div>` : ''}`;
 }
 function aiToggleKinds() { aiDraft.kindOpen = !aiDraft.kindOpen; if (aiDraft.kindOpen && !aiDraft.manualKind) { aiDraft.kind = aiInfer(aiDraft.text); } document.getElementById('aiInfer').innerHTML = aiInferHtml(); }
 function aiSetKind(k) { aiDraft.kind = k; aiDraft.manualKind = true; document.getElementById('aiInfer').innerHTML = aiInferHtml(); }
@@ -5284,7 +5308,7 @@ const AI_GROUPS = [
   ['Lessons and talks', ['The Savior\'s baptism', 'Faith and doubt', 'Serving one another', 'Why prayer matters', 'Gratitude for sacrament meeting']]
 ];
 const GROUP_SHOW = 4; let aiGrpOpen = {};
-// Starting topics: the same themes as the real study plans in the library
+// Starting topics: the same themes as the real goals in the library
 const AI_START = ['The Atonement', 'Forgiveness', 'Jesus\'s miracles', 'Faith in Jesus Christ', 'Anxiety', 'Gratitude', 'Hope in hard times', 'Patience with my kids'];
 const C_KIND = { topic: 'Topic', week: 'Reading', lesson: 'Lesson', talk: 'Talk' };
 function aiCResultsHtml() {
@@ -5292,7 +5316,7 @@ function aiCResultsHtml() {
   const hits = AI_SUGG.map((x, i) => [x, i]).filter(([x]) => !ql || x[0].toLowerCase().includes(ql));
   const list = hits;
   const row = ([x, i]) => `<button class="bk bk-lib ${aiDraft.text === x[0] ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === x[0]}" onclick="aiCPick(${i})"><div class="bk-cover"><div class="illus">${coverSvg('topic-' + x[0], { source: 'ai', aspect: 1, size: 'tiny' })}</div></div><div class="bk-text"><b>${esc(x[0])}</b></div></button>`;
-  const free = q.length >= 3 && !hits.some(([x]) => x[0].toLowerCase() === ql) ? `<button class="bk bk-lib free ${aiDraft.text === q ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === q}" onclick="aiCFree()"><div class="bk-cover free-ico">${SPARK_SVG}</div><div class="bk-text"><b>Make a plan about “${esc(shortText(q, 40))}”</b><em><span class="bk-kind">${C_KIND[aiInfer(q)]}</span></em></div></button>` : '';
+  const free = q.length >= 3 && !hits.some(([x]) => x[0].toLowerCase() === ql) ? `<button class="bk bk-lib free ${aiDraft.text === q ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === q}" onclick="aiCFree()"><div class="bk-cover free-ico">${SPARK_SVG}</div><div class="bk-text"><b>Make a goal about “${esc(shortText(q, 40))}”</b><em><span class="bk-kind">${C_KIND[aiInfer(q)]}</span></em></div></button>` : '';
   if (!ql) {
     // No search yet: the topics sit in groups, the first few of each, and a group opens up to show the rest
     const byName = n => { const i = AI_SUGG.findIndex(x => x[0] === n); return i < 0 ? null : [AI_SUGG[i], i]; };
@@ -5381,10 +5405,10 @@ function schedSumHtml(k) {
   const when = `starts ${fmtDay(ds[0])} · finish by <b>${fmtDay(ds[ds.length - 1])}</b>`;
   return sc.type === 'milestone' ? `<b>About ${per} min</b> a day · ${n} study days<br>${when}` : `<b>${n} study days</b> at <b>${per} min</b> a day<br>${when}`;
 }
-// Plan type: Timed (minutes each day) or Milestone (finish by a date). One or the other, never both
+// Goal type: Timed (minutes each day) or Milestone (finish by a date). One or the other, never both
 function paceHtml(k) {
   const sc = schedOf(k), t = sc.type;
-  const picker = `<div class="ptype" role="radiogroup" aria-label="Plan type">
+  const picker = `<div class="ptype" role="radiogroup" aria-label="Goal type">
     <button type="button" role="radio" aria-checked="${t === 'timed'}" class="${t === 'timed' ? 'on' : ''}" onclick="setPlanType('${k}', 'timed')"><b>Timed</b><span>Set minutes each day</span></button>
     <button type="button" role="radio" aria-checked="${t === 'milestone'}" class="${t === 'milestone' ? 'on' : ''}" onclick="setPlanType('${k}', 'milestone')"><b>Milestone</b><span>Finish by a date</span></button></div>`;
   const endRow = dtRow('schEnd', 'Finish by', sc.end, 'end', k);
@@ -5395,7 +5419,7 @@ function paceHtml(k) {
       : endRow);
   }
   sc.type = 'timed'; aiSync(); // AI plans have no Timed / Milestone choice: minutes a day and a plan length
-  return `<div class="ai-group"><h3>Time each day</h3>${timeStepper()}</div><div class="ai-group"><h3>Plan length</h3>${daysSlider()}</div>`;
+  return `<div class="ai-group"><h3>Time each day</h3>${timeStepper()}</div><div class="ai-group"><h3>Goal length</h3>${daysSlider()}</div>`;
 }
 function setPlanType(k, t) { schedOf(k).type = t; renderAI(); }
 function schedEnd(k, v) { if (v) { schedOf(k).end = v; renderAI(); } }
@@ -5434,7 +5458,7 @@ const BOOK_IMG = {
   daphne: 'data:image/jpeg;base64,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',
   pirates: 'data:image/jpeg;base64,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',
 };
-// Real book covers (from deseretbook.com). Study plans keep their own tile covers; books never use them
+// Real book covers (from deseretbook.com). Goals keep their own tile covers; books never use them
 const bookImg = (k, cls = "") => BOOK_IMG[k] ? `<img class="book-img ${cls}" src="${BOOK_IMG[k]}" alt="" loading="lazy">` : "";
 const BOOKS = [
   { id: 'believing', title: 'Believing Christ', author: 'Stephen E. Robinson', pages: 224, fmts: ['EB', 'AB'] },
@@ -5479,18 +5503,18 @@ function generateBookPlan(d, id) {
   }
   return {
     id, source: 'book', bookId: b.id, kind: 'book', title: (d.name && d.name.trim()) || b.title, author: b.author, request: b.title,
-    tagline: 'A book plan you made',
+    tagline: 'A book goal you made',
     desc: d.goal === 'for' ? `Read ${b.title} by ${b.author} for ${hm(perDay)} a day, ${n} study days.` : `Finish ${b.title} by ${b.author} in ${n} days, about ${perDay} minutes a day.`,
-    duration: n, timePerDay: perDay, focus: 'Book plan', tags: [], weekTitles: [], people: 0, days, _notes: notes, createdAt: Date.now()
+    duration: n, timePerDay: perDay, focus: 'Book goal', tags: [], weekTitles: [], people: 0, days, _notes: notes, createdAt: Date.now()
   };
 }
 const BOOK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BOOK_PATH}</svg>`;
 const PLAN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg>`;
 function aiToChoose() { aiClose(); }
 function aiChooseHtml() {
-  return `${aiTop('Create a plan', '', false, 'Back')}
+  return `${aiTop('Create a goal', '', false, 'Back')}
   <div class="ai-wrap">
-    <div><h2 class="ai-h">What kind of plan?</h2><p class="ai-sub">Pick how you want to build it.</p></div>
+    <div><h2 class="ai-h">What kind of goal?</h2><p class="ai-sub">Pick how you want to build it.</p></div>
     <div class="ai-choices">
       <button class="ai-choice" onclick="bookStart()">${BOOK_ICON}<div><b>Read a book</b><span>Pick a book from your library and choose how much time to give it.</span></div></button>
       <button class="ai-choice" onclick="aiStartAI()">${SPARK_SVG}<div><b>Create with AI <em class="beta-pill">Beta</em></b><span>Tell us what you need, like a lesson, a talk or a feeling, and we build the days.</span></div></button>
@@ -5527,7 +5551,7 @@ function bkChoose(i) {
   if (b.fmts.length > 1) { bkOpenFormats(i); return; }
   bookDraft.book = i; bookDraft.format = b.fmts[0]; bookDraft.name = ''; bkRefresh();
 }
-// The member has the book in both formats, so ask which one this plan is for (same idea as the Library's format sheet)
+// The member has the book in both formats, so ask which one this goal is for (same idea as the Library's format sheet)
 function bkOpenFormats(i) {
   bkPending = i; bkSheetFmt = bookDraft.book === i && bookDraft.format ? bookDraft.format : 'EB'; // eBook is pre-selected
   bkRenderFormats();
@@ -5539,7 +5563,7 @@ function bkRenderFormats() {
   // Same sheet as the format picker in the Library: glass close button, title and author, then one row per format. Here the trailing control is a radio button
   document.getElementById('bookFormatBody').innerHTML = `
     <div class="sh-bar"><button type="button" class="sh-x" onclick="closeSheets()" aria-label="Close">${SH_X}</button><div class="sh-t">${esc(b.title)}<span class="sh-s">${esc(b.author)}</span></div><span></span></div>
-    <p class="sheet-sub bkf-note">You have both formats. Pick the one for this plan.</p>
+    <p class="sheet-sub bkf-note">You have both formats. Pick the one for this goal.</p>
     <div role="radiogroup" aria-label="Format">${b.fmts.map(f => `<button type="button" class="bkf-row ${f === bkSheetFmt ? 'on' : ''}" role="radio" aria-checked="${f === bkSheetFmt}" onclick="bkSheetPick('${f}')"><div class="bkf-cover">${bookImg(b.id)}</div><div class="bkf-body"><div class="bkf-text"><b>${FMT_NAME[f]}</b><span><i class="fmt-c ${f === 'EB' ? 'eb' : 'ab'}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</i> · ${bkProg(b, f)}</span></div><i class="bkf-radio" aria-hidden="true"></i></div></button>`).join('')}</div>
     <div class="sheet-actions"><button class="btn btn-primary" onclick="bkPickFormat()">Continue</button></div>`;
 }
@@ -5549,8 +5573,8 @@ function bkPickFormat() { bookDraft.book = bkPending; bookDraft.format = bkSheet
 
 /* Time: a stepper for minutes a day and a slider for days to finish. They are tied together */
 const FLD_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-// Plan name: one pill-shaped field, a gray clear button appears while it has text
-const nameFieldHtml = (id, value, ph, oninput, onclear) => `<div class="fld"><label for="${id}">Plan name</label><div class="fld-in"><input type="text" id="${id}" maxlength="60" value="${esc(value)}" placeholder="${esc(ph)}" oninput="${oninput}(this.value); document.getElementById('${id}X').hidden = !this.value"><button type="button" class="fld-x" id="${id}X" ${value ? '' : 'hidden'} onclick="${onclear}()" aria-label="Clear name">${FLD_X}</button></div></div>`;
+// Goal name: one pill-shaped field, a gray clear button appears while it has text
+const nameFieldHtml = (id, value, ph, oninput, onclear) => `<div class="fld"><label for="${id}">Goal name</label><div class="fld-in"><input type="text" id="${id}" maxlength="60" value="${esc(value)}" placeholder="${esc(ph)}" oninput="${oninput}(this.value); document.getElementById('${id}X').hidden = !this.value"><button type="button" class="fld-x" id="${id}X" ${value ? '' : 'hidden'} onclick="${onclear}()" aria-label="Clear name">${FLD_X}</button></div></div>`;
 function nameClear(id, fn) { const i = document.getElementById(id); i.value = ''; fn(''); document.getElementById(id + 'X').hidden = true; i.focus(); }
 function bkName(v) { bookDraft.name = v; }
 function bkNameClear() { nameClear('bkName', bkName); }
@@ -5637,14 +5661,14 @@ function durWheelDone() {
   const b = document.getElementById('durBtn'); if (b) b.firstChild.textContent = hm(m);
   schedUpdate('book');
 }
-// Plan type tabs (Timed | Milestone), then the fields for the one chosen
+// Goal type tabs (Timed | Milestone), then the fields for the one chosen
 function bkPaneHtml() {
   const d = bookDraft, sc = d.sched, t = sc.type, k = 'book', timed = t === 'timed';
   bkSync();
   const h = Math.floor(d.minutes / 60), m = d.minutes % 60;
   const opt = (v, cur, lbl) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${lbl}</option>`;
   const dur = `<div class="sch-row"><label for="durBtn">Read for</label><button type="button" class="dur-btn" id="durBtn" onclick="openDurWheel()">${hm(d.minutes)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>`;
-  return `<div class="pt-tabs" role="tablist" aria-label="Plan type"><button role="tab" aria-selected="${timed}" class="${timed ? 'on' : ''}" onclick="setPlanType('book', 'timed')">Timed</button><button role="tab" aria-selected="${!timed}" class="${!timed ? 'on' : ''}" onclick="setPlanType('book', 'milestone')">Milestone</button></div>
+  return `<div class="pt-tabs" role="tablist" aria-label="Goal type"><button role="tab" aria-selected="${timed}" class="${timed ? 'on' : ''}" onclick="setPlanType('book', 'timed')">Timed</button><button role="tab" aria-selected="${!timed}" class="${!timed ? 'on' : ''}" onclick="setPlanType('book', 'milestone')">Milestone</button></div>
   <p class="pt-hint">${timed ? 'Read a set amount of time on the days you choose.' : 'Pick a date to finish the book. We work out the time each day.'}</p>
   <div class="sch" data-kind="book">
     <div class="ai-group"><h3>Study days</h3><div class="sch-dows" role="group" aria-label="Study days">${DOW_L.map((l, i) => `<button type="button" class="${sc.dows[i] ? 'on' : ''}" aria-pressed="${sc.dows[i]}" aria-label="${DOW_N[i]}" onclick="schedDow('book', ${i}, this)">${l}</button>`).join('')}</div></div>
@@ -5675,7 +5699,7 @@ function bookFormHtml() {
       ${bkStepper()}
       <section class="step">${nameFieldHtml('bkName', d.name || b.title, b.title, 'bkName', 'bkNameClear')}<div class="bk-sel"><div class="bk-cover real">${bookImg(b.id)}</div><div class="bk-text"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><em class="bk-fmtline">${icon(d.format === 'EB' ? EB : AB, 'bk-fmt')}${FMT_NAME[d.format]} · ${hm(bookCalc(d).total)}</em></div><button class="ai-link" onclick="bkGoStep(1)">Change</button></div><div class="step-body">${bkControls()}</div></section>
     </div>
-    <div class="pd-cta"><button class="btn btn-primary" onclick="bkBuild()">Create plan</button></div>`;
+    <div class="pd-cta"><button class="btn btn-primary" onclick="bkBuild()">Create goal</button></div>`;
   }
   return `${aiTop('Read a book', createTypes === 'choose' ? 'aiToChoose()' : '', false, 'Back')}
   <div class="ai-wrap">
@@ -5716,7 +5740,7 @@ function bookPreviewHtml() {
   const p = aiPlan, shown = bookAll ? p.days.length : Math.min(7, p.days.length);
   const days = p.days.slice(0, shown).map((items, d) => `<div class="ai-day"><div class="ai-day-h"><b>Day ${d + 1}${prevDate(p, d)}</b><span>${items.reduce((a, it) => a + it[3], 0)} min</span></div>${items.map(it => `<div class="ai-item">${icon(it[0], 'item-icon')}<div class="item-text"><div class="item-title">${it[1]}</div><div class="item-sub">${TYPE_LABEL[it[0]]} · ${it[2]} · ${it[3]} min</div></div></div>`).join('')}</div>`).join('');
   const more = shown < p.days.length ? `<button class="btn btn-outline" onclick="bkAll()">Show all ${p.days.length} days</button>` : '';
-  return `${aiTop('Review your plan', "aiStep='bookform';renderAI()", false)}
+  return `${aiTop('Review your goal', "aiStep='bookform';renderAI()", false)}
   <div class="ai-wrap">
     <div class="ai-cover"><div class="illus">${coverSvg(p.id, { source: 'book', aspect: 2.5, size: 'full' })}</div></div>
     <div>
@@ -5727,7 +5751,7 @@ function bookPreviewHtml() {
     <div class="ai-adjust"><h3>Adjust</h3>${bkControls()}</div>
     <div class="ai-days"><h3>Your days</h3>${days}${more}</div>
   </div>
-  <div class="pd-cta ai-cta"><button class="btn btn-outline" onclick="aiSave(false)">Save for later</button><button class="btn btn-primary" onclick="aiSave(true)">Start plan</button></div>`;
+  <div class="pd-cta ai-cta"><button class="btn btn-outline" onclick="aiSave(false)">Save for later</button><button class="btn btn-primary" onclick="aiSave(true)">Start goal</button></div>`;
 }
 
 /* 2. Building (a calm moment, not a chat) */
@@ -5751,10 +5775,10 @@ function aiStepDone(i) {
   if (li) li.classList.add('done');
 }
 function aiBuildHtml() {
-  return `${aiTop('Creating your plan')}
+  return `${aiTop('Creating your goal')}
   <div class="ai-build" role="status" aria-live="polite">
     <div class="ai-build-cover"><div class="illus">${coverSvg(aiPlan.id, { source: 'ai', aspect: 1, size: 'tiny', animate: true })}</div></div>
-    <div><h2 class="ai-h">Building your plan</h2><p class="ai-sub">“${esc(shortText(aiDraft.text, 70))}”</p></div>
+    <div><h2 class="ai-h">Building your goal</h2><p class="ai-sub">“${esc(shortText(aiDraft.text, 70))}”</p></div>
     <ul class="ai-steps">${aiSteps().map(s => `<li><i></i><span>${s}</span></li>`).join('')}</ul>
     <button class="ai-link" onclick="aiCancel()">Cancel</button>
   </div>`;
@@ -5765,7 +5789,7 @@ function aiCancel() { aiTimers.forEach(clearTimeout); aiTimers = []; aiStep = 'f
 function aiPreviewHtml() {
   const p = aiPlan;
   const days = p.days.map((items, d) => `<div class="ai-day"><div class="ai-day-h"><b>Day ${d + 1}${prevDate(p, d)}</b><span>${items.reduce((a, it) => a + it[3], 0)} min</span></div>${items.map((it, i) => `<div class="ai-item">${icon(it[0], 'item-icon')}<div class="item-text"><div class="item-title">${it[1]}</div><div class="item-sub">${TYPE_LABEL[it[0]]} · ${it[2]} · ${it[3]} min</div></div><button class="ai-swap" onclick="aiSwap(${d}, ${i})" aria-label="Swap ${esc(it[1])} for another reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0114-5l2 2M20 4v5h-5M20 12a8 8 0 01-14 5l-2-2M4 20v-5h5"/></svg></button></div>`).join('')}</div>`).join('');
-  return `${aiTop('Review your plan', 'aiBackToForm()')}
+  return `${aiTop('Review your goal', 'aiBackToForm()')}
   <div class="ai-wrap">
     <div class="ai-cover"><div class="illus">${coverSvg(p.id, { source: 'ai', aspect: 2.5, size: 'full' })}</div></div>
     <div>
@@ -5782,7 +5806,7 @@ function aiPreviewHtml() {
     <div class="ai-days"><h3>Your days</h3>${days}</div>
     <p class="ai-note">All readings come from the Bookshelf library. Tap <b>swap</b> on any reading to change it. <button class="ai-link" onclick="showToast('Thanks. Feedback opens here in the beta')">Send feedback</button></p>
   </div>
-  <div class="pd-cta ai-cta"><button class="btn btn-outline" onclick="aiSave(false)">Save for later</button><button class="btn btn-primary" onclick="aiSave(true)">Start plan</button></div>`;
+  <div class="pd-cta ai-cta"><button class="btn btn-outline" onclick="aiSave(false)">Save for later</button><button class="btn btn-primary" onclick="aiSave(true)">Start goal</button></div>`;
 }
 function aiBackToForm() { aiStep = 'form'; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
 function aiRegen() { aiPlan._shift++; const id = aiPlan.id; aiPlan = generatePlan(aiDraft, id, aiPlan._shift); renderAI(); }
@@ -5830,7 +5854,7 @@ function aiSave(start) {
 }
 
 
-/* ---------- Create hub (the Study Plans tab in this version) ---------- */
+/* ---------- Create hub (the My Goals tab in this version) ---------- */
 let hubLayout = 'tabs';   // tweak: 'cards' (two cards, each opens its form) | 'tabs' (the tab is the form, with a switch at the top)
 let createTab = 'book';    // which form the tab shows when both kinds are on
 const aiEmbedded = () => hubLayout === 'tabs' || createTypes !== 'choose'; // one kind alone is always just its form
@@ -5862,7 +5886,7 @@ function bookQuick(i) { if (needUpgrade()) return; resetCreate(); aiStep = 'book
 const needUpgrade = () => { if (!isPremium()) { openSheet('upgradeSheet'); return true; } return false; }; // creating plans is part of Bookshelf+
 function bookStartFromHub() { if (needUpgrade()) return; resetCreate(); aiStep = 'bookform'; setTabActive('studyplans'); navigateTo('ai'); }
 function aiStartFromHub() { if (needUpgrade()) return; resetCreate(); aiStep = 'form'; setTabActive('studyplans'); navigateTo('ai'); document.getElementById('screenContent').scrollTop = 0; }
-// Tabs layout, or a single kind: the Study Plans tab is the form itself
+// Tabs layout, or a single kind: the My Goals tab is the form itself
 function openCreateTab() {
   if (!aiDraft || !bookDraft) resetCreate();
   if (createTypes === 'ai') createTab = 'ai'; else if (createTypes === 'book') createTab = 'book';
@@ -5876,7 +5900,7 @@ function createTabHeader() {
   const both = createTypes === 'choose';
   const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Create with AI</button></div>` : '';
   const beta = createTab === 'ai' ? '<span class="beta-pill ct-beta">Beta</span>' : '';
-  return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Study Plans</div>${beta}</div>${seg}</div>`;
+  return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Goals</div>${beta}</div>${seg}</div>`;
 }
 
 /* ---------- Entry points: iOS top-bar button, Android floating action button ---------- */
@@ -5958,7 +5982,7 @@ if (libLike()) { setTabActive('home'); navigateTo('home'); }
   const h = window.TEST_PRESET ? PRESETS[window.TEST_PRESET] : location.hash.replace('#', '');
   const remLink = h === 'link-rem'; // Task 6: Library option, Home, one plan started (Finding Peace, Day 1, nothing done, Day strip), no reminder yet, full navigation
   const retLink = h === 'link-ret'; // Task 2: a member coming back the next day. Home, Finding Peace started 4 days ago (Days 1-4 done), today not done yet, Week list, full navigation
-  const libraryOption = h === 'link-lib' || remLink || retLink; // general link on the Library option: Study Plans tab for browsing, Account at the top of Home, My Library for the lists
+  const libraryOption = h === 'link-lib' || remLink || retLink; // general link on the Library option: My Goals tab for browsing, Account at the top of Home, My Library for the lists
   const planOnly = h === 'plan-week' || h === 'plan-days'; // Day 1, fresh start; testers can only use the plan page and its readings
   const layoutLink = h === 'layout-a' || h === 'layout-b' || planOnly; // days layout A/B: layout-a = week list, layout-b = day strip, both on Finding Peace in Anxious Times
   const homeReturn = h === 'home-return'; // Task 2: opens on Home, member with plans, Week list, Finding Peace is the second Continue card
