@@ -1524,7 +1524,25 @@ html, body { height: 100%; margin: 0; }
 .er-ch { font: 500 28px/1.2 var(--font-display); text-align: center; margin: 12px 0 18px; color: #1a1a1a; }
 .er-page p { font: 400 19px/1.55 var(--font-display); margin: 0 0 8px; text-indent: 1.7em; color: #1a1a1a; }
 .er-zone { position: absolute; top: 0; bottom: 0; width: 50%; background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.er-zone.l { left: 0; } .er-zone.r { right: 0; }
+.er-zone { width: 30%; } .er-zone.l { left: 0; } .er-zone.r { right: 0; } .er-zone.c { left: 30%; width: 40%; }
+.er-page.dim #erText { opacity: .45; transition: opacity .2s; }
+.er-pgbtn { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.er-panel { position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 6; background: var(--glass-bg, rgba(255,255,255,.88)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-radius: 26px; box-shadow: 0 6px 24px rgba(0,0,0,.14); padding: 14px 16px; }
+.er-panel[hidden] { display: none; }
+.ep-h { font: 700 11.5px/16px var(--ios-font); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.ep-h.mute { color: var(--fg-secondary); }
+.ep-g { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.ep-g b { font: 500 16px/22px var(--ios-font); font-variant-numeric: tabular-nums; color: var(--ios-label); }
+.ep-g span { font: 400 14px/20px var(--ios-font); color: var(--fg-secondary); }
+.ep-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.ep-btn { flex: 1; height: 28px; border: none; border-radius: 100px; background: #e5e5e5; color: var(--accent); font: 400 14px var(--ios-font); cursor: pointer; }
+.ep-ib { width: 28px; height: 28px; border: none; border-radius: 50%; background: #e5e5e5; color: #000; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
+.ep-ib svg { width: 13px; height: 13px; }
+.ep-hr { height: 1px; background: rgba(0,0,0,.1); margin: 14px -4px 12px; }
+.ep-range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 10px 0 2px; background: transparent; --p: 0%; }
+.ep-range::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--accent) var(--p), #e4e4e7 var(--p)); }
+.ep-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+.ep-lbl { text-align: center; font: 400 12.5px/18px var(--ios-font); color: var(--fg-secondary); }
 .er-foot { display: flex; justify-content: space-between; padding: 10px 24px 14px; font: 400 15px/20px var(--ios-font); color: #9a9a9a; }
 .rd-goal { margin: 0 16px 10px; padding: 12px 14px 14px; border-radius: 20px; background: var(--ios-fill-quaternary); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; }
 .rd-goal[hidden] { display: none; }
@@ -3757,7 +3775,9 @@ function rdUpdate() {
   const g = document.getElementById('rdGoal'); if (g) { g.className = 'rd-goal pill' + (RD.mode !== 'plain' && RD.counting && (RD.reached || rdFrac() >= 1) ? ' done' : ''); g.innerHTML = rdGoalHtml(); g.hidden = RD.mode === 'plain' || (RD.eligible && !RD.counting && RD.ask); }
   if (RD.type === EB) {
     const a = document.getElementById('erPg');
-    if (a) a.textContent = `Page ${FN(RD.page)} of ${FN(RD.total)} · ${Math.round(RD.page / RD.total * 100)}%`;
+    if (a) a.textContent = `Page ${FN(RD.page)} of ${FN(RD.total)}`;
+    const pc = document.getElementById('erPct'); if (pc) pc.textContent = `${Math.round(RD.page / RD.total * 100)}%`;
+    if (RD.panel && !RD.scrubbing) erPanelRender();
   } else plSync();
   if (RD.counting && RD.mode !== 'plain') rdFar[RD.k] = Math.max(rdFar[RD.k] || 0, RD.type === EB ? RD.page : RD.pos);
   rdDoneUi();
@@ -3887,12 +3907,40 @@ function renderEreader() {
   document.getElementById('plRoot').innerHTML = ''; // both screens share element ids, so only one is ever filled
   rdFit(document.getElementById('erRoot'));
   document.getElementById('erRoot').innerHTML = `${rdTopHtml('er')}${rdAskHtml()}
-    <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
+    <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone c" onclick="erPanelToggle()" aria-label="Show reading progress"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
     ${rdPlanLinkHtml()}
-    <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div></div>`;
-  rdUpdate(); erFit(); erGestures();
+    <div class="er-foot"><button class="er-pgbtn" id="erPg" onclick="erPanelToggle()" aria-label="Show reading progress"></button><span id="erPct"></span></div>
+    <div class="er-panel" id="erPanel" hidden></div>`;
+  RD.panel = false; rdUpdate(); erFit(); erGestures();
 }
 // Scrolling or swiping the text turns the page. Nothing else on the screen moves
+/* Tapping the page, or the page count, opens a panel: today's goal on top, the book scrubber below */
+function erPanelSet(on) {
+  RD.panel = on; const el = document.getElementById('erPanel'), pg = document.getElementById('erPage'); if (!el) return;
+  el.hidden = !on; if (pg) pg.classList.toggle('dim', on);
+  if (on) erPanelRender();
+}
+function erPanelToggle() { erPanelSet(!RD.panel); }
+function erPanelGoal() {
+  // Only when this reading counts toward a goal (not when the book was opened outside it and not continued)
+  if (RD.mode === 'plain' || !RD.plan || (RD.eligible && !RD.counting)) return '';
+  const done = RD.reached || rdFrac() >= 1, timed = RD.mode === 'timed';
+  const main = done ? 'Goal reached' : timed ? `${hmsClock(Math.max(0, RD.goalSecs - (rdSecs[RD.k] || 0)))} left` : `${Math.max(0, RD.pEnd - RD.page)} of ${Math.max(1, RD.pEnd - RD.p0)} pages left`;
+  const pause = timed && !done ? `<button class="ep-ib" onclick="rdTogglePause()" aria-label="${RD.paused ? 'Resume timer' : 'Pause timer'}">${RD.paused ? RDI.play : RDI.pause}</button>` : '';
+  return `<div class="ep-h">Today</div><div class="ep-g"><b>${main}</b><span>(Day ${RD.d + 1} of ${RD.plan.duration})</span></div>
+    <div class="ep-row"><button class="ep-btn" onclick="erMarkComplete()">Mark as Completed</button>${pause}</div><div class="ep-hr"></div><div class="ep-h mute">In this book</div>`;
+}
+function erPanelRender() {
+  const el = document.getElementById('erPanel'); if (!el) return;
+  const goal = erPanelGoal(), pct = Math.round(RD.page / RD.total * 100);
+  el.innerHTML = `${goal}${goal ? '' : '<div class="ep-h mute">In this book</div>'}
+    <input type="range" class="ep-range" id="erRange" min="1" max="${RD.total}" value="${RD.page}" aria-label="Page" oninput="erRangeInput(this.value)" onchange="erRangeDone(this.value)" onpointerdown="RD.scrubbing = true" onpointerup="RD.scrubbing = false">
+    <div class="ep-lbl" id="erRangeLbl">Page ${FN(RD.page)} of ${FN(RD.total)} · ${pct}%</div>`;
+  const r = document.getElementById('erRange'); if (r) r.style.setProperty('--p', (RD.page - 1) / Math.max(1, RD.total - 1) * 100 + '%');
+}
+function erRangeInput(v) { v = +v; const l = document.getElementById('erRangeLbl'), r = document.getElementById('erRange'); if (l) l.textContent = `Page ${FN(v)} of ${FN(RD.total)} · ${Math.round(v / RD.total * 100)}%`; if (r) r.style.setProperty('--p', (v - 1) / Math.max(1, RD.total - 1) * 100 + '%'); }
+function erRangeDone(v) { RD.scrubbing = false; erJump(+v); }
+function erMarkComplete() { readDonePending = { id: RD.id, d: RD.d, i: RD.i, from: 'reader' }; confirmReadDone(); }
 function erGestures() {
   const pg = document.getElementById('erPage'); if (!pg) return;
   let last = 0, y0 = null;
@@ -3903,6 +3951,7 @@ function erGestures() {
 let erResizeT = null;
 window.addEventListener('resize', () => { clearTimeout(erResizeT); erResizeT = setTimeout(() => { if (currentScreen === 'ereader' && document.getElementById('erText')) { document.getElementById('erText').innerHTML = erBodyHtml(); erFit(); } }, 120); });
 function erTurn(dir) {
+  if (RD.panel) erPanelSet(false);
   RD.page = clampN(RD.page + dir, 1, RD.total);
   document.getElementById('erText').innerHTML = erBodyHtml();
   rdUpdate(); erFit();
