@@ -1593,6 +1593,13 @@ html, body { height: 100%; margin: 0; }
 .rda-b button { flex: 1; height: 40px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg-card); font: 600 14px var(--font-body); color: var(--fg); cursor: pointer; }
 .rda-b button.p { background: var(--accent); border-color: var(--accent); color: #fff; }
 .rd-count { height: 32px; padding: 0 12px; border-radius: 100px; border: none; background: var(--accent-light); color: var(--accent); font: 600 14px var(--font-body); cursor: pointer; white-space: nowrap; }
+
+/* Reader screens: the toolbar, page count, percentage and goal always stay on screen. Only the text changes.
+   The reader fills the screen by CSS (not by a height measured once), so resizing the window or a phone's address bar can never push the footer away */
+.screen-content { position: relative; }
+#screen-ereader, #screen-player { position: absolute; inset: 0; min-height: 0; }
+#erRoot, #plRoot { height: 100% !important; overflow: hidden !important; }
+.screen-content:has(#screen-ereader.active), .screen-content:has(#screen-player.active) { overflow: hidden; }
 </style>
 
 <div class="phone-frame" id="app">
@@ -3843,8 +3850,18 @@ function renderEreader() {
     <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
     ${rdPlanLinkHtml()}
     <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div></div>`;
-  rdUpdate(); erFit();
+  rdUpdate(); erFit(); erGestures();
 }
+// Scrolling or swiping the text turns the page. Nothing else on the screen moves
+function erGestures() {
+  const pg = document.getElementById('erPage'); if (!pg) return;
+  let last = 0, y0 = null;
+  pg.addEventListener('wheel', e => { e.preventDefault(); const t = Date.now(); if (t - last < 350 || Math.abs(e.deltaY) < 4) return; last = t; erTurn(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  pg.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  pg.addEventListener('touchend', e => { if (y0 === null) return; const dy = y0 - e.changedTouches[0].clientY; y0 = null; if (Math.abs(dy) > 50) erTurn(dy > 0 ? 1 : -1); }, { passive: true });
+}
+let erResizeT = null;
+window.addEventListener('resize', () => { clearTimeout(erResizeT); erResizeT = setTimeout(() => { if (currentScreen === 'ereader' && document.getElementById('erText')) { document.getElementById('erText').innerHTML = erBodyHtml(); erFit(); } }, 120); });
 function erTurn(dir) {
   RD.page = clampN(RD.page + dir, 1, RD.total);
   document.getElementById('erText').innerHTML = erBodyHtml();
