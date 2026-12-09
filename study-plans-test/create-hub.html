@@ -5327,7 +5327,7 @@ function aiIncludeRefresh() {
 const AI_NOTE = '<p class="ai-note">Readings come only from the Bookshelf library. AI can make mistakes, so look over your goal once it is ready.</p>';
 
 /* A. One prompt, then time. The kind of plan is guessed from what you write */
-const A_EXAMPLES = ['Patience with my kids', 'John 1–5', 'A talk on gratitude', 'Feeling lonely'];
+const A_EXAMPLES = ['Patience with my kids', 'John 1–5', 'A talk on gratitude', 'Doubt'];
 function aiInferHtml() {
   const d = aiDraft;
   if (d.text.trim().length < 3) return 'We\'ll pick the right kind of goal from what you write.';
@@ -5355,41 +5355,21 @@ function aiFormAHtml() {
 
 /* C. Search and pick, like the book form. Anything typed can also be used as the topic */
 const AI_SUGG = [
-  ['Gratitude', 'topic'], ['Anxiety', 'topic'], ['Hope in hard times', 'topic'], ['Patience with my kids', 'topic'], ['Forgiving someone', 'topic'], ['Feeling lonely', 'topic'],
-  ['Peace', 'topic'], ['Stress', 'topic'], ['Discouragement', 'topic'], ['Strengthening my marriage', 'topic'], ['Healing after loss', 'topic'],
-  ['John 1–5', 'week'], ['Matthew 3–4', 'week'], ['Alma 32', 'week'], ['3 Nephi 11', 'week'], ['Moroni 7', 'week'],
-  ['The Savior\'s baptism', 'lesson'], ['Faith and doubt', 'lesson'], ['Serving one another', 'lesson'],
-  ['Why prayer matters', 'talk'], ['Gratitude for sacrament meeting', 'talk'],
-  ['The Atonement', 'topic'], ['Forgiveness', 'topic'], ['Jesus\'s miracles', 'topic'], ['Faith in Jesus Christ', 'topic'], ['Repentance', 'topic'], ['The Sacrament', 'topic'], ['Keeping the Sabbath day holy', 'topic']
-];
-// Placeholder groups for the suggested topics (the real list and its order come from the content team)
-const AI_GROUPS = [
-  ['Gospel topics', ['The Atonement', 'Forgiveness', 'Jesus\'s miracles', 'Faith in Jesus Christ', 'Repentance', 'The Sacrament', 'Keeping the Sabbath day holy']],
-  ['Feelings and life', ['Anxiety', 'Gratitude', 'Feeling lonely', 'Hope in hard times', 'Healing after loss', 'Peace', 'Stress', 'Discouragement']],
-  ['Family', ['Patience with my kids', 'Strengthening my marriage']],
-  ['Scripture readings', ['John 1–5', 'Matthew 3–4', 'Alma 32', '3 Nephi 11', 'Moroni 7']],
-  ['Lessons and talks', ['The Savior\'s baptism', 'Faith and doubt', 'Serving one another', 'Why prayer matters', 'Gratitude for sacrament meeting']]
-];
-const GROUP_SHOW = 4; let aiGrpOpen = {};
-// Starting topics: the same themes as the real goals in the library
-const AI_START = ['The Atonement', 'Forgiveness', 'Jesus\'s miracles', 'Faith in Jesus Christ', 'Anxiety', 'Gratitude', 'Hope in hard times', 'Patience with my kids'];
+  ['Atonement', 'topic'], ['Forgiveness', 'topic'], ['Anxiety', 'topic'], ['Gratitude', 'topic'], ['Patience with my kids', 'topic'],
+  ['John 1–5', 'week'], ['Matthew 3–4', 'week'], ['The Savior\'s baptism', 'lesson'], ['Faith', 'topic'], ['Doubt', 'topic']
+]; // a plain list, searched in full; the real list is on its way from the content team
+const TOPIC_SHOW = 6; // the recommended topics: the first six of the list
+const AI_START = AI_SUGG.slice(0, TOPIC_SHOW).map(x => x[0]);
 const C_KIND = { topic: 'Topic', week: 'Reading', lesson: 'Lesson', talk: 'Talk' };
 function aiCResultsHtml() {
   const q = (aiDraft.q || '').trim(), ql = q.toLowerCase();
   const hits = AI_SUGG.map((x, i) => [x, i]).filter(([x]) => !ql || x[0].toLowerCase().includes(ql));
-  const list = hits;
   const row = ([x, i]) => `<button class="bk bk-lib ${aiDraft.text === x[0] ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === x[0]}" onclick="aiCPick(${i})"><div class="bk-cover"><div class="illus">${coverSvg('topic-' + x[0], { source: 'ai', aspect: 1, size: 'tiny' })}</div></div><div class="bk-text"><b>${esc(x[0])}</b></div></button>`;
   const free = q.length >= 3 && !hits.some(([x]) => x[0].toLowerCase() === ql) ? `<button class="bk bk-lib free ${aiDraft.text === q ? 'on' : ''}" role="radio" aria-checked="${aiDraft.text === q}" onclick="aiCFree()"><div class="bk-cover free-ico">${SPARK_SVG}</div><div class="bk-text"><b>Make a goal about “${esc(shortText(q, 40))}”</b><em><span class="bk-kind">${C_KIND[aiInfer(q)]}</span></em></div></button>` : '';
-  if (!ql) {
-    // No search yet: the topics sit in groups, the first few of each, and a group opens up to show the rest
-    const byName = n => { const i = AI_SUGG.findIndex(x => x[0] === n); return i < 0 ? null : [AI_SUGG[i], i]; };
-    return AI_GROUPS.map(([g, names], gi) => { const all = names.map(byName).filter(Boolean), open = aiGrpOpen[gi], shown = open ? all : all.slice(0, GROUP_SHOW);
-      return `<div class="bk-label">${g}</div>${shown.map(row).join('')}${all.length > GROUP_SHOW ? `<button class="bk-more" onclick="aiGroupToggle(${gi})" aria-expanded="${!!open}">${open ? 'Show fewer' : `Show ${all.length - GROUP_SHOW} more`}</button>` : ''}`; }).join('');
-  }
-  const head = !hits.length ? '' : `<div class="bk-label">Suggestions</div>`;
-  return head + list.map(row).join('') + free;
+  const shown = ql ? hits : AI_SUGG.slice(0, TOPIC_SHOW).map((x, i) => [x, i]);
+  const head = !shown.length ? '' : `<div class="bk-label">${ql ? 'Topics' : 'Recommended topics'}</div>`;
+  return head + shown.map(row).join('') + free;
 }
-function aiGroupToggle(gi) { aiGrpOpen[gi] = !aiGrpOpen[gi]; document.getElementById('aiCResults').innerHTML = aiCResultsHtml(); }
 function aiCSearch(v) { aiDraft.q = v; document.getElementById('aiCResults').innerHTML = aiCResultsHtml(); document.getElementById('aiCClear').hidden = !v; }
 function aiCClear() { const i = document.getElementById('aiCQ'); i.value = ''; aiCSearch(''); i.focus(); }
 function aiCPick(i) { aiDraft.text = AI_SUGG[i][0]; aiDraft.kind = AI_SUGG[i][1]; aiDraft.manualKind = true; renderAI(); }
