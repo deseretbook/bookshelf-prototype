@@ -1578,6 +1578,7 @@ html, body { height: 100%; margin: 0; }
 .erd-t b { font: 600 16px/22px var(--font-body); color: var(--fg); }
 .erd-t span { font: 400 14px/20px var(--font-body); color: var(--fg-secondary); }
 .rdm-row { display: flex; width: 100%; align-items: center; gap: 14px; background: none; border: none; border-top: 1px solid var(--border-light); padding: 14px 0; text-align: left; font-family: var(--font-body); color: var(--fg); cursor: pointer; }
+.toc-body { max-height: 52vh; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
 .rdm-row:first-child { border-top: none; }
 .rdm-row svg { width: 24px; height: 24px; flex: 0 0 auto; color: var(--accent); }
 .rdm-row div { display: flex; flex-direction: column; gap: 2px; }
@@ -2074,6 +2075,10 @@ html, body { height: 100%; margin: 0; }
       <button class="btn btn-primary" onclick="confirmReadDone()">I completed my reading today</button>
       <button class="btn btn-outline" onclick="closeSheets()">Not yet</button>
     </div>
+  </div>
+  <div class="sheet" id="erTocSheet" role="dialog" aria-modal="true" aria-label="Contents">
+    <div class="sheet-grip"></div>
+    <div id="erTocBody"></div>
   </div>
   <div class="sheet" id="rdMoreSheet" role="dialog" aria-modal="true" aria-label="More">
     <div class="sheet-grip"></div>
@@ -3636,7 +3641,7 @@ function rdSetup(id, d, i) {
   const plan = PLANS[id], [type, title, sub, min] = getItem(id, d, i), k = id + ':' + d + ':' + i;
   const bk = BOOKS.find(b => b.title === plan.request) || BOOKS.find(b => b.title === sub) || BOOKS.find(b => title.startsWith(b.title)) || null;
   const ch = +((/ch\.\s*(\d+)/.exec(title) || [])[1] || 0);
-  Object.assign(RD, { id, d, i, k, plan, type, title, sub, bk, mode: rdMode(plan), goalMin: min || 10, goalSecs: (min || 10) * 60, reached: doneSet(id).has(d + ':' + i), autoDone: false, scrubbing: false, paused: false, playing: false, rate: 1, bookName: bk ? bk.title : (title.split(', ch.')[0] || plan.title) });
+  Object.assign(RD, { id, d, i, k, plan, type, title, sub, bk, mode: rdMode(plan), goalMin: min || 10, goalSecs: (min || 10) * 60, reached: doneSet(id).has(d + ':' + i), autoDone: false, askedGoal: false, scrubbing: false, paused: false, playing: false, rate: 1, bookName: bk ? bk.title : (title.split(', ch.')[0] || plan.title) });
   RD.outside = rdFrom === 'library'; RD.backTo = rdFrom === 'library' ? 'my-plans-lib' : 'detail';
   currentPlan = id; currentItem = { d, i };
   if (type === EB) {
@@ -3681,7 +3686,7 @@ function rdPlanLinkHtml() {
   return `<button class="rd-plan" onclick="rdToPlan()" aria-label="This content is in your plan ${esc(RD.plan.title)}. Continue plan"><svg class="rpl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg><span class="rpl-t">In your plan · ${esc(RD.plan.title)}</span><span class="rpl-go">Continue plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;
 }
 function rdUpdate() {
-  if (!RD.reached && RD.mode !== 'plain' && rdFrac() >= 1) RD.reached = true;
+  if (!RD.reached && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; if (RD.type === EB) rdAskGoal(); }
   const g = document.getElementById('rdGoal'); if (g) { g.className = 'rd-goal pill' + (RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1) ? ' done' : ''); g.innerHTML = rdGoalHtml(); g.hidden = RD.mode === 'plain'; }
   if (RD.type === EB) {
     const a = document.getElementById('erPg');
@@ -3719,7 +3724,7 @@ function rdTogglePause() { RD.paused = !RD.paused; rdUpdate(); }
 function rdToast(t) { showToast(t); }
 function rdTopHtml(kind) {
   const tools = [['toc', 'Table of contents'], ['hl', 'Highlight'], ['aa', 'Text size'], ['bm', 'Bookmark'], ['search', 'Search'], ['more', 'More']];
-  if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button aria-label="${l}" onclick="${k === 'more' ? 'rdMore()' : `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
+  if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button aria-label="${l}" onclick="${({ more: 'rdMore()', toc: 'erToc()', bm: 'erToc()' })[k] || `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
   return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Back to plan"><svg class="nbv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><span class="pl-sp"></span><button class="glass er-circle share" aria-label="Share" onclick="rdToast('Share')">${RDI.share}</button><div class="glass er-pill pl-pill" role="toolbar" aria-label="Player tools">${[['dl', 'Download'], ['info', 'Details'], ['gear', 'Settings']].map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
 }
 
@@ -3729,15 +3734,7 @@ function rdTopHtml(kind) {
    Audiobook: timed plans finish by themselves when the playing time is up (the timer counts only while audio plays);
    milestone plans finish when the listening position reaches the spot. */
 const rdIsDone = () => doneSet(RD.id).has(RD.d + ':' + RD.i);
-function rdDoneUi() {
-  if (RD.type !== EB) return;
-  const spot = document.getElementById('erSpot'), card = document.getElementById('erDone'); if (!spot || !card) return;
-  const live = isStarted(RD.id) && !isFinished(RD.id) && !rdIsDone() && isPremium();
-  spot.hidden = !live;
-  const reached = live && RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1);
-  card.hidden = !reached;
-  if (reached && !card.innerHTML) card.innerHTML = `<div class="erd-t"><b>You reached today's goal</b><span>Jumping ahead doesn't finish the day. Tell us when you're done.</span></div><button class="btn btn-primary" onclick="askReadDone('reader')">I completed my reading today</button>`;
-}
+function rdDoneUi() {} // no extra button or card in the reader: a popup asks when it matters
 function rdAutoDone() {
   if (RD.autoDone || RD.mode === 'plain' || !(RD.reached || rdFrac() >= 1)) return;
   if (!isStarted(RD.id) || isFinished(RD.id) || rdIsDone()) return;
@@ -3745,7 +3742,7 @@ function rdAutoDone() {
   showToast("Today's listening is done");
 }
 let readDonePending = null;
-function askReadDone(src) {
+function askReadDone(src, jump) {
   const r = src === 'reader' ? { id: RD.id, d: RD.d, i: RD.i, from: 'reader' } : { id: src.id, d: src.d, i: src.i, from: 'plan' };
   readDonePending = r;
   let body = "Reaching the page count doesn't finish the day on its own. Tap the button when you're happy with today's reading. Jumping ahead or skipping around is fine.";
@@ -3753,6 +3750,8 @@ function askReadDone(src) {
     const left = RD.mode === 'milestone' ? Math.max(0, RD.pEnd - RD.page) : 0;
     body = left ? `You have ${left} ${left === 1 ? 'page' : 'pages'} to go to your spot. You can still finish the day if you've read what you wanted.` : "You haven't reached today's goal yet. You can still finish the day if you've read what you wanted.";
   } else if (r.from === 'plan') body = "Tap the button once you've finished today's reading in this ebook. Jumping ahead or skipping around is fine.";
+  if (jump) body = `You went from page ${jump.from} to page ${jump.to}. Jumping around is fine. Tap the button if you've finished today's reading.`;
+  else if (r.from === 'reader' && RD.type === EB && RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1)) body = "You reached today's goal. Reaching the page count doesn't finish the day on its own. Tap the button when you're done.";
   document.getElementById('readDoneBody').textContent = body;
   openSheet('readDoneSheet');
 }
@@ -3760,6 +3759,24 @@ function confirmReadDone() {
   const r = readDonePending; closeSheets(); readDonePending = null; if (!r) return;
   if (r.from === 'reader') { rdStop(); currentPlan = r.id; currentItem = { d: r.d, i: r.i }; finishReaderItem(); }
   else completeItem(r.id, r.d, r.i);
+}
+
+// A popup asks "Did you finish today's reading?" only when it matters: the goal is reached, or the member jumps far (contents, bookmarks, search)
+const rdCanAsk = () => RD.type === EB && isStarted(RD.id) && !isFinished(RD.id) && !rdIsDone() && isPremium() && currentScreen === 'ereader';
+function rdAskGoal() { if (RD.askedGoal || !rdCanAsk()) return; RD.askedGoal = true; setTimeout(() => { if (rdCanAsk() && !document.getElementById('readDoneSheet').classList.contains('active')) askReadDone('reader'); }, 400); }
+const JUMP_PAGES = 10;
+function erJump(page) {
+  const from = RD.page; RD.page = clampN(page, 1, RD.total);
+  document.getElementById('erText').innerHTML = erBodyHtml(); rdUpdate(); erFit();
+  if (Math.abs(RD.page - from) >= JUMP_PAGES && rdCanAsk()) { RD.askedGoal = true; setTimeout(() => askReadDone('reader', { from, to: RD.page }), 350); }
+}
+function erToc() {
+  closeSheets();
+  const n = Math.ceil(RD.total / RD.chSize), bms = [Math.min(RD.total, RD.p0 + RD.chSize * 2), Math.min(RD.total, RD.p0 + RD.chSize * 5)];
+  document.getElementById('erTocBody').innerHTML = `<div class="sheet-title" style="font-size:20px">Contents</div>
+    <div class="toc-body"><div class="bk-label" style="margin-top:12px">Bookmarks</div>${bms.map(pg => `<button class="rdm-row" onclick="closeSheets(); erJump(${pg})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><div><b>Page ${pg}</b></div></button>`).join('')}
+    <div class="bk-label" style="margin-top:12px">Chapters</div>${Array.from({ length: n }, (_, k) => `<button class="rdm-row" onclick="closeSheets(); erJump(${k * RD.chSize + 1})"><div><b>Chapter ${k + 1}</b><span>Page ${k * RD.chSize + 1}</span></div></button>`).join('')}</div>`;
+  openSheet('erTocSheet');
 }
 // "More" in the e-reader: a low-key way to start a reading plan for a book that is not in a plan yet
 function rdMore() {
@@ -3799,10 +3816,9 @@ function renderEreader() {
   document.getElementById('plRoot').innerHTML = ''; // both screens share element ids, so only one is ever filled
   rdFit(document.getElementById('erRoot'));
   document.getElementById('erRoot').innerHTML = `${rdTopHtml('er')}
-    <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><div class="er-done" id="erDone" hidden></div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
+    <div class="er-page" id="erPage"><div id="erText">${erBodyHtml()}</div><button class="er-zone l" onclick="erTurn(-1)" aria-label="Previous page"></button><button class="er-zone r" onclick="erTurn(1)" aria-label="Next page"></button></div>
     ${rdPlanLinkHtml()}
-    <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div></div>
-    <button class="er-mark" id="erSpot" onclick="askReadDone('reader')" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mark today's reading as done</button>`;
+    <div class="er-foot"><span id="erPg"></span><div class="er-right"><div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div></div></div>`;
   rdUpdate(); erFit();
 }
 function erTurn(dir) {
