@@ -999,6 +999,12 @@ html, body { height: 100%; margin: 0; }
   cursor: pointer; box-shadow: 0 6px 20px rgba(28, 27, 25, 0.25);
 }
 .tweak-fab svg { width: 16px; height: 16px; }
+/* On a phone the button would sit on the tab bar, sheets and the reader: shrink it to an icon and tuck it in the top corner (above the status bar area) */
+@media (max-width: 520px) {
+  .tweak-fab { right: 6px; bottom: auto; top: 6px; padding: 7px; font-size: 0; gap: 0; opacity: .75; }
+  .tweak-fab svg { width: 14px; height: 14px; }
+  .tweak-panel { right: 8px; bottom: auto; top: 42px; max-height: calc(100vh - 56px); overflow: auto; }
+}
 .tweak-panel {
   position: fixed; right: 16px; bottom: 64px; z-index: 1000; width: 270px; max-width: calc(100vw - 32px);
   max-height: calc(100vh - 90px); overflow-y: auto;
@@ -1051,6 +1057,7 @@ html, body { height: 100%; margin: 0; }
   transition: all 0.3s ease;
   z-index: 50;
   white-space: nowrap;
+  pointer-events: none; /* a hidden or showing toast never blocks a tap */
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -3689,6 +3696,72 @@ const RDI = {
   flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3"/><path d="M6 4h12l-3 4.5L18 13H6" fill="currentColor"/></svg>'
 };
 // Placeholder text for the reader: an original passage, not from any Deseret Book title
+const BOOK_TEXT = {
+ "believing": [
+  "Most of us know the word grace long before we trust it. We nod at it on Sundays, then spend the week quietly keeping score.",
+  "Think of a young man who has promised to keep every rule and discovers by Wednesday that he cannot. What does he do with that gap?",
+  "The invitation is not to try harder. It is to stop hiding the gap and let the Savior stand in it with us.",
+  "Faith, in this sense, is less like a muscle and more like a hand held out: it receives something it did not make.",
+  "That is why the first step is so small. We ask, we listen, and we are surprised by how near the answer already was.",
+  "Nothing here excuses us from the work. It simply puts the work in its proper place, as a response to love rather than a payment for it."
+ ],
+ "courting": [
+  "Miss Lancaster arrived in the village with three trunks, one hatbox and a firm intention to be entirely forgettable.",
+  "“You are staring at the window again,” her aunt observed. “It will not open for you any faster.”",
+  "The curate’s son had, in fact, noticed her at once, and had spent the whole of the morning pretending he had not.",
+  "Letters were left on the hall table and then moved, as if the house itself were not certain who ought to read them first.",
+  "By the time the lamps were lit she had decided two things: that she disliked him, and that she would very much like to be wrong.",
+  "Somewhere below, a door closed with a care that suggested someone was listening, and someone, of course, was."
+ ],
+ "standing": [
+  "Every generation inherits a world it did not choose and a handful of principles it can choose to keep.",
+  "Courage is rarely loud. More often it is the plain decision, made again each morning, to do what we already know is right.",
+  "A family that eats together, prays together and forgives quickly has built something no storm has yet taken down.",
+  "We are not asked to be perfect today. We are asked to be a little better than we were yesterday, and to say so honestly.",
+  "Integrity means the person in public and the person in private are the same person, and they are easy to recognize.",
+  "Stand for something, and you will find you are not standing alone."
+ ],
+ "happiness": [
+  "Everyone is searching for happiness, though few agree on where it was last seen.",
+  "Some look for it in what they own. Others look in what they achieve, and a few look in what they avoid.",
+  "The simplest truth is also the oldest: joy grows where we serve, where we forgive, and where we keep our covenants.",
+  "A quiet evening with people we love will outlast almost any prize we could win.",
+  "When trouble comes, and it comes to everyone, the peace we need is not the absence of trouble but the presence of Someone.",
+  "So begin where you are, with the person in front of you, and let the search come to an end."
+ ],
+ "willow": [
+  "The willow behind the house had always been there, which is the only reason Nathan had never thought to question it.",
+  "His grandmother used to say that wishes were like seeds: most of them blew away, but a few took root in the least likely places.",
+  "Lena found the first note tied to a low branch, the paper soft as cloth from a season of weather.",
+  "“It could be anyone’s,” she said, but she read it twice, and then she read it aloud, slowly, so he would not miss the end.",
+  "The wind came up from the river and the whole tree answered, every long branch moving like a hand reaching for something.",
+  "By evening they had agreed to keep it secret, which meant that by morning half the street already knew."
+ ],
+ "faith": [
+  "Faith is not the reward for a finished journey. It is the first step, taken when the path ahead is still dark.",
+  "We often wait for the miracle before we act. The pattern in the scriptures is the other way around.",
+  "The farmer plants before the rain, and no one calls him foolish; he is simply trusting the order of things.",
+  "So it is with prayer, with fasting, with the small acts of obedience that no one else will ever notice.",
+  "Look back and you will see that the blessing came after the effort, as surely as harvest follows labor.",
+  "Begin, then, with one thing you know to be right, and do it today."
+ ],
+ "daphne": [
+  "It was generally agreed that Miss Daphne Ashby had no intention of marrying, a conviction she shared with her mother in none of its particulars.",
+  "“Fourteen proposals,” her brother said, counting on his fingers. “And you have declined every one without so much as a second thought.”",
+  "“A first thought is generally sufficient,” she said, and turned a page she had not been reading.",
+  "The man at the garden gate had not been announced, but he stood as one who expected to be let in anyway.",
+  "She would later say that she had known at once; for the present she said only that the weather was unusually fine.",
+  "Tea was ordered, the dog was introduced, and the conversation, against every sensible expectation, went on past dark."
+ ],
+ "atonement": [
+  "Of all the doctrines we teach, none is more tender or more demanding than the Atonement of Jesus Christ.",
+  "It reaches backward to heal what we have done, and forward to strengthen who we are becoming.",
+  "Consider the weight of what was asked: one life, freely given, for every life that has been or will be.",
+  "Yet its purpose is not abstract. It is meant to be felt in a kitchen at midnight, in a hospital hallway, in a quiet chapel.",
+  "The Savior knows our pain not as an observer but as one who carried it, and therefore knows how to carry us.",
+  "What He asks in return is small by comparison: our hearts, our repentance, and our willingness to be changed."
+ ]
+}; // each eBook opens with its own sample text (placeholder, not the real books)
 const RD_TEXT = [
   'The rain had settled in by afternoon, the kind that softens the edges of a town until every street looks the same. Eleanor kept her coat on and her list close, and walked the length of Main Street twice before she let herself go inside.',
   '“You came after all,” Mr. Hale said from behind the counter. He wiped his hands on a faded apron and smiled the careful smile of a man who had practiced what he would say and then forgotten it.',
@@ -3742,7 +3815,7 @@ function rdGoalText(short) {
   const done = RD.reached || rdFrac() >= 1;
   if (done) return 'Goal reached';
   if (RD.mode === 'timed') return `${hmsClock(Math.max(0, RD.goalSecs - (rdSecs[RD.k] || 0)))} ${short ? 'left' : 'left today'}`;
-  return RD.type === EB ? `${Math.max(0, RD.pEnd - RD.page)} ${RD.pEnd - RD.page === 1 ? 'page' : 'pages'} to go` : `${hmsLeft(RD.endPos - RD.pos)} to go`;
+  return RD.type === EB ? `${Math.max(0, RD.pEnd - RD.page + 1)} ${RD.pEnd - RD.page + 1 === 1 ? 'page' : 'pages'} to go` : `${hmsLeft(RD.endPos - RD.pos)} to go`;
 }
 function rdRing(f, done) {
   const C = 2 * Math.PI * 8;
@@ -3890,9 +3963,9 @@ function rdCreatePlan() {
 
 /* ----- e-reader ----- */
 function erBodyHtml() {
-  const p = RD.page, n = RD_TEXT.length, a = (((p - 1) % RD.chSize) * 3) % n;
+  const pool = (RD.bk && BOOK_TEXT[RD.bk.id]) || RD_TEXT, p = RD.page, n = pool.length, a = (((p - 1) % RD.chSize) * 3) % n;
   const chNo = Math.floor((p - 1) / RD.chSize) + 1, first = (p - 1) % RD.chSize === 0; // the chapter title only opens the first page of a chapter; the other pages start with text
-  return (first ? `<h2 class="er-ch">Chapter ${chNo}</h2>` : '') + Array.from({ length: 6 }, (_, j) => `<p>${RD_TEXT[(a + j) % n]}</p>`).join('');
+  return (first ? `<h2 class="er-ch">Chapter ${chNo}</h2>` : '') + Array.from({ length: 6 }, (_, j) => `<p>${pool[(a + j) % n]}</p>`).join('');
 }
 function rdFit(root) { root.style.height = document.getElementById('screenContent').clientHeight + 'px'; root.style.overflow = 'hidden'; }
 function erFit() {
@@ -3925,7 +3998,7 @@ function erPanelGoal() {
   // Only when this reading counts toward a goal (not when the book was opened outside it and not continued)
   if (RD.mode === 'plain' || !RD.plan || (RD.eligible && !RD.counting)) return '';
   const done = RD.reached || rdFrac() >= 1, timed = RD.mode === 'timed';
-  const main = done ? 'Goal reached' : timed ? `${hmsClock(Math.max(0, RD.goalSecs - (rdSecs[RD.k] || 0)))} left` : `${Math.max(0, RD.pEnd - RD.page)} of ${Math.max(1, RD.pEnd - RD.p0)} pages left`;
+  const main = done ? 'Goal reached' : timed ? `${hmsClock(Math.max(0, RD.goalSecs - (rdSecs[RD.k] || 0)))} left` : `${Math.max(0, RD.pEnd - RD.page + 1)} of ${Math.max(1, RD.pEnd - RD.p0 + 1)} pages left`;
   const pause = timed && !done ? `<button class="ep-ib" onclick="rdTogglePause()" aria-label="${RD.paused ? 'Resume timer' : 'Pause timer'}">${RD.paused ? RDI.play : RDI.pause}</button>` : '';
   return `<div class="ep-h">Today</div><div class="ep-g"><b>${main}</b><span>(Day ${RD.d + 1} of ${RD.plan.duration})</span></div>
     <div class="ep-row"><button class="ep-btn" onclick="erMarkComplete()">Mark as Completed</button>${pause}</div><div class="ep-hr"></div><div class="ep-h mute">In this book</div>`;
@@ -3967,7 +4040,7 @@ function renderPlayer() {
     <h1 class="pl-title">${esc(RD.bookName)}</h1><p class="pl-ch" id="plCh"></p>
     <div class="pl-cover">${cv}</div>
     <div class="rd-goal" id="rdGoal" ${RD.mode === 'plain' ? 'hidden' : ''}></div>
-    <div class="pl-pills"><button onclick="rdToast('Bookmarks')">${RDI.bmf}Bookmarks</button><button onclick="rdToast('Table of Content')">${RDI.toc}Table of Content</button></div>
+    <div class="pl-pills"><button onclick="rdToast('Bookmarks')">${RDI.bmf}Bookmarks</button><button onclick="rdToast('Table of Contents')">${RDI.toc}Table of Contents</button></div>
     <div class="pl-scrub"><input class="pl-range" id="plRange" type="range" min="0" value="0" step="1" aria-label="Position in chapter" oninput="plSeek(this.value)"><div class="pl-times"><span id="plEl"></span><span id="plMid"></span><span id="plRem"></span></div></div>
     <div class="pl-ctl"><button onclick="plChapter(-1)" aria-label="Previous chapter">${RDI.prev}</button><button onclick="plSkip(-30)" aria-label="Back 30 seconds">${RDI.back30}</button><button class="pl-play" id="plPlay" onclick="plToggle()" aria-label="Play"></button><button onclick="plSkip(30)" aria-label="Forward 30 seconds">${RDI.fwd30}</button><button onclick="plChapter(1)" aria-label="Next chapter">${RDI.next}</button></div>
     ${rdPlanLinkHtml()}
@@ -4084,7 +4157,8 @@ function renderStats() {
   const planned = rows.reduce((n, r) => n + r.goal, 0);
   // The chart shows 14 days at a time, ending at today or at the last day with reading, whichever is later
   let last = ti; rows.forEach(r => { if (r.v > 0) last = Math.max(last, r.d); });
-  const from = rows.length <= 14 ? 0 : Math.max(0, Math.min(last, rows.length - 1) - 13), win = rows.slice(from, from + 14);
+  const W = rows.length <= 16 ? rows.length : 14; // up to 16 days fit on the chart whole; longer goals scroll in 14-day windows
+  const from = rows.length <= W ? 0 : Math.max(0, Math.min(last, rows.length - 1) - (W - 1)), win = rows.slice(from, from + W);
   const top = Math.max(goal, ...win.map(r => r.v), 1) * 1.15;
   const best = win.reduce((m, r) => r.v > (m ? m.v : 0) ? r : m, null);
   const selD = (statsSel && statsSel.id === id && win.some(r => r.d === statsSel.d)) ? statsSel.d : (best ? best.d : -1);
@@ -4133,7 +4207,7 @@ function renderStats() {
   const unitLbl = pages ? `${goal} ${goal === 1 ? 'page' : 'pages'}` : `${goal} min`;
   const chart = tall => `<div class="st-chart ${tall ? 'tall' : ''}" role="group" aria-label="${pages ? 'Pages' : 'Minutes'} per day against a ${pages ? 'target' : 'goal'} of ${unitLbl}"><div class="sx-plot">${bars}<div class="st-goal" style="bottom:${goal / top * 100}%"></div></div><div class="sx-x">${win.map(r => `<span>${r.d + 1}</span>`).join('')}</div></div>`;
   const chartTitle = pages ? 'Pages per day' : mode === 'listen' ? 'Listening per day' : 'Minutes per day';
-  const chartHead = `<div class="st-h"><h3>${chartTitle}</h3><span>${rows.length > 14 ? `Days ${from + 1} to ${from + win.length} · ` : ''}${pages || mode === 'listen' ? 'Target' : 'Goal'}: ${unitLbl}</span></div>`;
+  const chartHead = `<div class="st-h"><h3>${chartTitle}</h3><span>${rows.length > W ? `Days ${from + 1} to ${from + win.length} of ${rows.length} · ` : ''}${pages || mode === 'listen' ? 'Target' : 'Goal'}: ${unitLbl}</span></div>`;
   const logHead = `<div class="st-h"><h3>Log</h3><span>Newest first</span></div>`;
   // The other explorations, built on the same numbers
   const bigNum = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">${capTop}</div><div class="st-big">${big}</div><p class="st-sub" style="margin-top:10px">${subHtml}</p></div>`;
@@ -5606,7 +5680,15 @@ function schedHtml(k) {
     ${timeRow(k, !sc.remind, sc.time)}
 </div>`;
 }
-function schedUpdate(k) { const e = document.getElementById('schSum'); if (e) e.innerHTML = schedSumHtml(k); }
+// Timed book goal: the End row shows the day the goal really ends (the last study day of the plan), so the date range and the day count always agree
+function bkEffEnd() {
+  const d = bookDraft, sc = d.sched; if (d.book === null) return sc.endT;
+  bkSync(); const ds = schedDates(bookCalc(d).days, sc); return ds.length ? isoD(ds[ds.length - 1]) : sc.endT;
+}
+function schedUpdate(k) {
+  const e = document.getElementById('schSum'); if (e) e.innerHTML = schedSumHtml(k);
+  if (k === 'book' && bookDraft.sched.type === 'timed') { const p = document.getElementById('schEndT'); if (p) { const iso = bkEffEnd(); p.textContent = fmtPillDate(iso); p.setAttribute('aria-label', 'End, ' + fmtPillDate(iso)); } }
+}
 function schedDow(k, i, el) {
   const redo = schedOf(k).type === 'milestone';
   const sc = schedOf(k), now = sc.dows.filter(Boolean).length;
@@ -5676,7 +5758,7 @@ function generateBookPlan(d, id) {
   return {
     id, source: 'book', bookId: b.id, kind: 'book', title: (d.name && d.name.trim()) || b.title, author: b.author, request: b.title,
     tagline: 'A book goal you made',
-    desc: d.goal === 'for' ? `Read ${b.title} by ${b.author} for ${hm(perDay)} a day, ${n} study days.` : `Finish ${b.title} by ${b.author} in ${n} days, about ${perDay} minutes a day.`,
+    desc: d.goal === 'for' ? `${d.format === 'AB' ? 'Listen to' : 'Read'} ${b.title} by ${b.author} for ${hm(perDay)} a day, ${n} study days.` : `Finish ${b.title} by ${b.author} in ${n} days, about ${perDay} minutes a day.`,
     duration: n, timePerDay: perDay, focus: 'Book goal', tags: [], weekTitles: [], people: 0, days, _notes: notes, createdAt: Date.now()
   };
 }
@@ -5764,7 +5846,7 @@ const shBar = (title, ok) => `<div class="sh-bar"><button type="button" class="s
 const DP_CHEV = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 let dp = null;
 function dpOpen(kind, k, id) {
-  const sc = schedOf(k), cur = kind === 'start' ? sc.start : kind === 'endT' ? sc.endT : sc.end;
+  const sc = schedOf(k), cur = kind === 'start' ? sc.start : kind === 'endT' ? (k === 'book' ? bkEffEnd() : sc.endT) : sc.end;
   dp = { kind, k, id, sel: cur, min: kind === 'start' ? isoD(TODAY_DATE) : sc.start, title: kind === 'start' ? 'Start' : kind === 'end' ? 'Finish by' : 'End' };
   dpRender(); openSheet('dpSheet');
 }
@@ -5805,6 +5887,7 @@ function dpDone() {
   ({ start: schedStart, endT: schedEndT, end: schedEnd })[d.kind](d.k, d.sel); closeSheets();
   const sc = schedOf(d.k), set = (id, iso) => { const e = document.getElementById(id); if (e) { e.textContent = fmtPillDate(iso); e.setAttribute('aria-label', e.getAttribute('aria-label').split(',')[0] + ', ' + fmtPillDate(iso)); } };
   set(d.id, d.sel); if (d.kind === 'start') { set('schEndT', sc.endT); set('schEnd', sc.end); }
+  if (d.k === 'book' && sc.type === 'timed') schedUpdate('book'); // the End row shows the real last day
 }
 let tp = null;
 function tpOpen(k) {
@@ -5831,7 +5914,7 @@ let whH = 0, whM = 30, whTimer = {};
 function openDurWheel() {
   whH = Math.floor(bookDraft.minutes / 60); whM = bookDraft.minutes % 60;
   const col = (id, vals, cur, unit) => `<div class="wh-col" id="${id}" tabindex="0" role="listbox" aria-label="${unit}" onscroll="whScroll('${id}')"><div class="wh-pad"></div>${vals.map(v => `<div class="wh-it ${v === cur ? 'on' : ''}" role="option" aria-selected="${v === cur}" data-v="${v}" onclick="whGo('${id}', ${v})">${id === 'whH' ? v : String(v).padStart(2, '0')}<em>${unit}</em></div>`).join('')}<div class="wh-pad"></div></div>`;
-  document.getElementById('durBody').innerHTML = `${shBar('Read for', 'durWheelDone()')}
+  document.getElementById('durBody').innerHTML = `${shBar(bookDraft.format === 'AB' ? 'Listen for' : 'Read for', 'durWheelDone()')}
     <div class="wh"><div class="wh-band" aria-hidden="true"></div>${col('whH', WH_HOURS, whH, 'h')}${col('whM', WH_MINS, whM, 'min')}</div>`;
   openSheet('durSheet');
   requestAnimationFrame(() => { whGo('whH', whH, true); whGo('whM', whM, true); });
@@ -5858,14 +5941,14 @@ function bkPaneHtml() {
   bkSync();
   const h = Math.floor(d.minutes / 60), m = d.minutes % 60;
   const opt = (v, cur, lbl) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${lbl}</option>`;
-  const dur = `<div class="sch-row"><label for="durBtn">Read for</label><button type="button" class="dur-btn" id="durBtn" onclick="openDurWheel()">${hm(d.minutes)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>`;
+  const dur = `<div class="sch-row"><label for="durBtn">${d.format === 'AB' ? 'Listen for' : 'Read for'}</label><button type="button" class="dur-btn" id="durBtn" onclick="openDurWheel()">${hm(d.minutes)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>`;
   return `<div class="pt-tabs" role="tablist" aria-label="Goal type"><button role="tab" aria-selected="${timed}" class="${timed ? 'on' : ''}" onclick="setPlanType('book', 'timed')">Timed</button><button role="tab" aria-selected="${!timed}" class="${!timed ? 'on' : ''}" onclick="setPlanType('book', 'milestone')">Milestone</button></div>
-  <p class="pt-hint">${timed ? 'Read a set amount of time on the days you choose.' : 'Pick a date to finish the book. We work out the time each day.'}</p>
+  <p class="pt-hint">${timed ? (d.format === 'AB' ? 'Listen a set amount of time on the days you choose.' : 'Read a set amount of time on the days you choose.') : (d.format === 'AB' ? 'Pick a date to finish listening. We work out the time each day.' : 'Pick a date to finish the book. We work out the time each day.')}</p>
   <div class="sch" data-kind="book">
     <div class="ai-group"><h3>Study days</h3><div class="sch-dows" role="group" aria-label="Study days">${DOW_L.map((l, i) => `<button type="button" class="${sc.dows[i] ? 'on' : ''}" aria-pressed="${sc.dows[i]}" aria-label="${DOW_N[i]}" onclick="schedDow('book', ${i}, this)">${l}</button>`).join('')}</div></div>
     ${timed ? dur : ''}
     ${dtRow('schStart', 'Start', sc.start, 'start', 'book')}
-    ${timed ? dtRow('schEndT', 'End', sc.endT, 'endT', 'book') : dtRow('schEnd', 'Finish by', sc.end, 'end', 'book')}
+    ${timed ? dtRow('schEndT', 'End', bkEffEnd(), 'endT', 'book') : dtRow('schEnd', 'Finish by', sc.end, 'end', 'book')}
     <div class="sch-row"><label for="schRem">Remind me to study</label><input type="checkbox" id="schRem" ${sc.remind ? 'checked' : ''} onchange="schedRemind('book', this.checked)"></div>
     ${timeRow('book', !sc.remind, sc.time)}
   </div>`;
@@ -5885,7 +5968,7 @@ function bookFormHtml() {
   const d = bookDraft, chosen = d.book !== null;
   if (bkStepN === 2 && chosen) {
     const b = BOOKS[d.book];
-    return `<div class="ai-top"><button class="nb-back" onclick="bkGoStep(1)" aria-label="Back to book">${NB_CHEV}</button><div class="title">Read a book</div><span></span></div>
+    return `<div class="ai-top"><button class="nb-back" onclick="bkGoStep(1)" aria-label="Back to book">${NB_CHEV}</button><div class="title">${d.format === 'AB' ? 'Listen to a book' : 'Read a book'}</div><span></span></div>
     <div class="ai-wrap">
       ${bkStepper()}
       <section class="step">${nameFieldHtml('bkName', d.name || b.title, b.title, 'bkName', 'bkNameClear')}<div class="bk-sel"><div class="bk-cover real">${bookImg(b.id)}</div><div class="bk-text"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><em class="bk-fmtline">${icon(d.format === 'EB' ? EB : AB, 'bk-fmt')}${FMT_NAME[d.format]} · ${hm(bookCalc(d).total)}</em></div><button class="ai-link" onclick="bkGoStep(1)">Change</button></div><div class="step-body">${bkControls()}</div></section>
@@ -6158,6 +6241,12 @@ function switchTab(tab) {
   else showToast(tab.charAt(0).toUpperCase() + tab.slice(1) + ' tab');
 }
 
+/* ---------- Tester link: create-hub.html?test=1 ----------
+   Book goals only (no Gospel Study AI tab), Premium on, no Tweaks button. The normal link is unchanged. */
+if (new URLSearchParams(location.search).get('test') === '1') {
+  document.documentElement.classList.add('test-mode');
+  userType = 'premium'; createTypes = 'book'; createTab = 'book';
+}
 applyPlansHome();
 renderHub();
 updateSaveButton();
