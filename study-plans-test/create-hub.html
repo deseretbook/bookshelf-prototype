@@ -500,6 +500,7 @@ html, body { height: 100%; margin: 0; }
 .ar-wrap { position: relative; width: 300px; max-width: 100%; height: 160px; }
 .ar-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .ar-wrap .trk { stroke: var(--ios-fill-tertiary); }
+.ar-wrap .over { stroke: #123f3c; transition: stroke-dashoffset .6s ease; }
 .ar-wrap .prg { stroke: var(--accent); transition: stroke-dashoffset .6s ease; }
 .ar-c { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .st-sub2 { font-size: 14px; color: var(--fg-secondary); }
@@ -1705,6 +1706,9 @@ html, body { height: 100%; margin: 0; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <div class="pd-actions">
+            <button class="hero-btn" id="detailProgressBtn" onclick="navigateTo('stats')" aria-label="Progress" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>
+            </button>
             <button class="hero-btn" id="detailMenuBtn" onclick="openPlanMenu('menu')" aria-label="More actions" hidden>
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
             </button>
@@ -4009,7 +4013,7 @@ function renderStats() {
   const left = Math.max(0, planned - total), bestV = best ? best.v : 0;
   const hmBig = m => { const h = Math.floor(m / 60), mm = m % 60; return h ? `${h}<i>h</i>${mm}<i>m</i>` : `${mm}<i>min</i>`; };
   // What the ring shows depends on the goal: time, pages or days
-  let pct, capTop, big, capBot, subHtml;
+  let pct, capTop, big, capBot, subHtml, overPct = 0;
   if (mode === 'ai') {
     const itemsTotal = p.days.reduce((n, it) => n + it.length, 0), itemsDone = p.days.reduce((n, it, d) => n + it.filter((_, i) => doneSet(id).has(d + ':' + i)).length, 0);
     pct = rows.length ? Math.round(sessions / rows.length * 100) : 0;
@@ -4020,7 +4024,14 @@ function renderStats() {
     pct = planned ? Math.min(100, Math.round(total / planned * 100)) : 0;
     if (pages) { capTop = 'Pages read'; big = `${total}`; capBot = `of ${planned} pages`; }
     else { capTop = mode === 'listen' ? 'Time listened' : 'Time read'; big = hmBig(total); capBot = `of ${hm(planned)}`; }
-    if (mode === 'timed') subHtml = `<b>${pct}%</b> of your goal${left ? ` · ${hm(left)} to go` : ' · complete'}`;
+    if (mode === 'timed') {
+      // A timed goal's ring is about one day: today's minutes against today's goal. The time left in the whole book sits under it
+      const tr = rows[Math.min(Math.max(ti, 0), rows.length - 1)], tg = Math.max(1, tr.goal);
+      pct = Math.min(100, Math.round(tr.mins / tg * 100)); overPct = Math.min(100, Math.max(0, Math.round((tr.mins - tg) / tg * 100)));
+      capTop = daysBetween(TODAY_DATE, tr.date) === 0 ? 'Today' : `Day ${tr.d + 1}`; big = hmBig(tr.mins); capBot = `of ${hm(tg)} goal`;
+      const bookLeft = Math.max(0, planned - timeTotal);
+      subHtml = (tr.mins > tg ? `<b>+${hm(tr.mins - tg)}</b> over the day's goal<br>` : '') + (bookLeft ? `<b>${hm(bookLeft)}</b> left in the book` : '<b>Book finished</b>');
+    }
     else {
       // Milestone: are you on pace for the finish date?
       const expected = rows.filter(r => r.d <= ti).reduce((n, r) => n + r.goal, 0), diff = total - expected;
@@ -4040,7 +4051,7 @@ function renderStats() {
   const L = statsLayout, logBlock = `${logHead}<div class="st-log">${logHtml}</div>`;
   // F: a half ring like Apple Books' Reading Goals
   const AR = 130, AL = Math.PI * AR;
-  const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/></svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><p class="st-sub" style="margin-top:14px">${subHtml}</p></div>`;
+  const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/>${overPct ? `<path class="over" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - overPct / 100)).toFixed(1)}"/>` : ''}</svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><p class="st-sub" style="margin-top:14px">${subHtml}</p></div>`;
   document.getElementById('statsBody').innerHTML = L === 'f' ? `${arc}${chipsHtml}${chartHead}${chart(false)}${logBlock}` : `${bigNum}${chipsHtml}${chartHead}${chart(false)}${logBlock}`;
 }
 let statsLayout = 'b', statsSel = null; // tweak: 'b' big number | 'f' half ring
@@ -4333,6 +4344,7 @@ function updateSaveButton() {
   const made = isMade(PLANS[currentPlan]) && isPremium();
   btn.hidden = isFinished(currentPlan) || made; // a finished plan can't be saved for later; a plan you made saves itself and has its own menu
   const mb = document.getElementById('detailMenuBtn'); if (mb) mb.hidden = !made;
+  const pb = document.getElementById('detailProgressBtn'); if (pb) pb.hidden = !(statsMode(currentPlan) && isStarted(currentPlan));
   const saved = savedPlans.has(currentPlan);
   btn.classList.toggle('on', saved);
   btn.setAttribute('aria-label', saved ? 'Remove from saved' : 'Save goal');
@@ -4899,7 +4911,6 @@ function renderPlanMenu(view) {
     el.innerHTML = `<div class="sheet-title">Delete this goal?</div><div class="sheet-sub">“${esc(p.title)}” and your progress will be removed from your Library. This can’t be undone.</div><div class="sheet-actions"><button class="btn btn-primary" style="background:#B23A2E" onclick="deletePlan()">Delete goal</button><button class="btn btn-outline" onclick="closeSheets()">Keep goal</button></div>`;
   } else {
     el.innerHTML = `<div class="sheet-title">${esc(p.title)}</div>
-      ${statsMode(id) && isStarted(id) ? `<button class="pm-row" onclick="navigateTo('stats')">${PM_ICON.stats}Progress</button>` : ''}
       <button class="pm-row" onclick="dpOpenPlan()">${PM_ICON.date}Change start date</button>
       ${isStarted(id) ? `<button class="pm-row" onclick="${paused ? 'resumePlan()' : 'pausePlan()'}">${paused ? PM_ICON.play : PM_ICON.pause}${paused ? 'Resume goal' : 'Pause goal'}</button>` : ''}
       <button class="pm-row danger" onclick="openPlanMenu('delete')">${PM_ICON.trash}Delete goal</button>`;
