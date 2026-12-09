@@ -889,7 +889,7 @@ html, body { height: 100%; margin: 0; }
 .notif-prompt .np-text b { display: block; color: var(--fg); font-size: 14px; font-weight: 600; }
 .notif-prompt button { border: none; background: var(--accent); color: var(--hero-fg); font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 
-/* Verse highlight + share card */
+/* Verse highlight */
 .verse-hint { font-family: var(--font-body); font-size: 12px; color: var(--fg-tertiary); margin-bottom: 12px; }
 .verse { margin: 0 -6px 12px; padding: 2px 6px; border-radius: 6px; cursor: pointer; transition: background 0.15s; }
 .verse.selected { background: var(--accent-warm-light); box-shadow: inset 3px 0 0 var(--accent-warm); }
@@ -1767,7 +1767,6 @@ html, body { height: 100%; margin: 0; }
       <div style="padding: 20px; font-family: var(--font-display); font-size: 17px; line-height: 1.8; color: var(--fg); flex: 1;" id="readerContent"></div>
 
       <div class="pd-cta" style="gap: 10px;">
-        <button class="btn btn-outline" id="verseShareBtn" onclick="openShareCard()" hidden>Share verse</button>
         <button class="btn btn-primary" id="readerDoneBtn" onclick="finishReaderItem()">Mark as Read</button>
       </div>
     </div>
@@ -2161,18 +2160,6 @@ html, body { height: 100%; margin: 0; }
     </div>
   </div>
 
-  <div class="sheet share-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-label="Share verse">
-    <div class="sheet-grip"></div>
-    <div class="share-card" id="shareCard"></div>
-    <div class="share-targets">
-      <button onclick="shareTo('Messages')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.2-4.4A8 8 0 1121 12z"/></svg></span>Messages</button>
-      <button onclick="shareTo('Mail')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Mail</button>
-      <button onclick="shareTo('copy')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span>Copy link</button>
-      <button onclick="shareTo('Photos')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span>Save image</button>
-      <button onclick="shareTo('more apps')"><span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>More</button>
-    </div>
-    <button class="btn btn-outline" style="width: 100%;" onclick="closeSheets()">Cancel</button>
-  </div>
 
   <!-- Lock screen: what the daily reminder looks like on the phone -->
   <div class="lock-screen" id="lockScreen" onclick="hideLockScreen()" hidden>
@@ -3563,7 +3550,6 @@ function showReader(id, d, i) {
   const plan = PLANS[id];
   const [type, title, sub, min] = getItem(id, d, i);
   selectedVerse = null;
-  document.getElementById('verseShareBtn').hidden = true;
   document.getElementById('readerDay').textContent = `${plan.title} · Day ${d + 1}`;
   document.getElementById('readerTitle').textContent = title;
   const badge = document.getElementById('readerBadge');
@@ -3576,7 +3562,7 @@ function showReader(id, d, i) {
   if (type === 'scripture') {
     const verses = VERSES[title];
     body = verses
-      ? `<div class="verse-hint">Tap a verse to highlight and share it</div>` + verses.map((v, k) => `<p class="verse" onclick="selectVerse(${k})">${sup(VERSE_START[title] + k)}${v}</p>`).join('') + note('— Continue reading in the app —')
+      ? `<div class="verse-hint">Tap a verse to highlight it</div>` + verses.map((v, k) => `<p class="verse" onclick="selectVerse(${k})">${sup(VERSE_START[title] + k)}${v}</p>`).join('') + note('— Continue reading in the app —')
       : `<p style="margin: 0 0 16px; color: var(--fg-secondary);">${sub}</p>` + note('The full passage opens here from the Bookshelf scriptures.');
   } else if (type === 'ebook') {
     body = `<p style="margin: 0 0 16px; color: var(--fg-secondary);">${sub}</p>` + note(`About ${min} min of reading opens here.`);
@@ -4496,29 +4482,10 @@ let selectedVerse = null;
 function selectVerse(k) {
   selectedVerse = selectedVerse === k ? null : k;
   document.querySelectorAll('#readerContent .verse').forEach((el, j) => el.classList.toggle('selected', j === selectedVerse));
-  document.getElementById('verseShareBtn').hidden = selectedVerse == null;
 }
 function verseRef(title, k) {
   return `${title.split(':')[0]}:${VERSE_START[title] + k}`;
 }
-function openShareCard() {
-  const title = getItem(currentPlan, currentItem.d, currentItem.i)[1];
-  const text = VERSES[title][selectedVerse];
-  const bom = BOOK_OF_MORMON.some(b => title.startsWith(b + ' '));
-  document.getElementById('shareCard').innerHTML = `
-    <div class="sc-quote">${text}</div>
-    <div class="sc-ref">${verseRef(title, selectedVerse)} <span>· ${bom ? (title.startsWith('D&C') ? 'Doctrine and Covenants' : 'Book of Mormon') : 'King James Bible'}</span></div>
-    <div class="sc-foot">
-      <span class="sc-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h5v17H6a2 2 0 00-2 1.5z"/><path d="M20 5a2 2 0 00-2-2h-5v17h5a2 2 0 012 1.5z"/></svg></span>
-      <span><b>Deseret Bookshelf</b><span>Read the full chapter in the app</span></span>
-    </div>`;
-  openSheet('shareSheet');
-}
-function shareTo(target) {
-  closeSheets();
-  showToast(target === 'copy' ? 'Link to this verse copied' : `Shared to ${target}`);
-}
-
 /* ---------- Daily reminder notification ---------- */
 function reminderPlan() {
   return Object.keys(reminders).find(id => startedPlans.has(id) && !finishedPlans.has(id)) || 'anxiety';
