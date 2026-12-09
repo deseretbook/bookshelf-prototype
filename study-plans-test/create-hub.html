@@ -6020,7 +6020,7 @@ function openCreateTab() {
 function setCreateTab(t) { createTab = t; aiStep = t === 'ai' ? 'form' : 'bookform'; bkStepN = 1; aiStepN = 1; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
 function createTabHeader() {
   const both = createTypes === 'choose';
-  const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Create with Gospel Study AI</button></div>` : '';
+  const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Gospel Study AI</button></div>` : '';
   const beta = createTab === 'ai' ? '<span class="beta-pill ct-beta">Beta</span>' : '';
 const gp = globalProg === 'hub' ? `<button class="gp-btn" onclick="openGlobalProgress('hub')" aria-label="Progress">${GP_ICON}</button>` : '';
   return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Goals</div>${beta}${gp}</div>${seg}</div>`;
