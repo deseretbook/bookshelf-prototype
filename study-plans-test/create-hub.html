@@ -503,6 +503,15 @@ html, body { height: 100%; margin: 0; }
 .ar-wrap .over { stroke: #123f3c; transition: stroke-dashoffset .6s ease; }
 .ar-wrap .prg { stroke: var(--accent); transition: stroke-dashoffset .6s ease; }
 .ar-c { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.gp-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: none; background: var(--ios-fill-quaternary); color: var(--accent); font: 600 14px/1 var(--ios-font); padding: 10px 14px; border-radius: 100px; cursor: pointer; }
+.gp-btn svg { width: 18px; height: 18px; }
+.gp-btn.ic { width: 40px; height: 40px; padding: 0; justify-content: center; }
+.gp-goal { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; border: none; background: var(--ios-fill-quaternary); border-radius: 18px; padding: 12px; margin-bottom: 10px; cursor: pointer; font-family: inherit; color: inherit; }
+.gp-goal .gp-cover { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; flex: none; }
+.gp-goal .gp-t { font: 600 16px/20px var(--ios-font); }
+.gp-goal .gp-s { font-size: 13px; color: var(--fg-secondary); }
+.gp-goal .gp-bar { height: 6px; border-radius: 6px; background: var(--ios-fill-tertiary); overflow: hidden; margin-top: 8px; }
+.gp-goal .gp-bar b { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
 .st-sub2 { font-size: 14px; color: var(--fg-secondary); }
 .st-big { font: 700 64px/1 var(--ios-font); letter-spacing: -1.5px; color: var(--ios-label); font-variant-numeric: tabular-nums; }
 .st-big.sm { font-size: 44px; letter-spacing: -1px; }
@@ -1785,6 +1794,18 @@ html, body { height: 100%; margin: 0; }
     <div class="screen" id="screen-ereader"><div class="er" id="erRoot"></div></div>
     <div class="screen" id="screen-player"><div class="pl" id="plRoot"></div></div>
 
+    <!-- ============ GLOBAL PROGRESS (all goals; Tweaks: Global progress) ============ -->
+    <div class="screen" id="screen-gstats">
+      <div style="padding: 8px 20px;">
+        <button class="back-btn" onclick="navigateTo(gReturn || 'hub')">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>
+          <span id="gstatsBack">My Goals</span>
+        </button>
+      </div>
+      <div class="screen-header" style="border-bottom: 1px solid var(--border);"><div class="screen-title" style="font-size: 28px;">Progress</div></div>
+      <div id="gstatsBody" class="st"></div>
+    </div>
+
     <!-- ============ PROGRESS (timed, milestone and AI goals) ============ -->
     <div class="screen" id="screen-stats">
       <div style="padding: 8px 20px;">
@@ -1835,6 +1856,7 @@ html, body { height: 100%; margin: 0; }
       <div class="home-header">
         <svg class="home-logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 29v-8a15 15 0 0130 0v8"/><path d="M14 33V20M20 33V15M26 33V20"/></svg>
         <h1 class="home-title">Home</h1>
+        <button class="home-avatar" id="homeProg" onclick="openGlobalProgress('home')" aria-label="Progress" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></button>
         <button class="home-avatar" id="homeAvatar" onclick="showToast('Account')" aria-label="Account">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
         </button>
@@ -2219,6 +2241,14 @@ html, body { height: 100%; margin: 0; }
   Tweaks
 </button>
 <div class="tweak-panel" id="tweakPanel" hidden>
+  <div class="tweak-group">
+    <h4>Global progress (all goals)</h4>
+    <div class="tweak-seg row" id="tweakGP">
+      <button data-v="off" onclick="setGlobalProg(false)">Off</button>
+      <button data-v="on" onclick="setGlobalProg(true)">On</button>
+    </div>
+    <div class="tweak-seg row"><button onclick="gpSample()">Add sample history to all goals</button></div>
+  </div>
   <div class="tweak-group">
     <h4>Where my plans live</h4>
     <div class="tweak-seg" id="tweakHome">
@@ -3006,6 +3036,7 @@ function navigateTo(screen, planId) {
     case 'discover': renderDiscover(); break;
     case 'ai': renderAI(); break;
     case 'stats': renderStats(); break;
+    case 'gstats': renderGStats(); break;
     case 'ereader': renderEreader(); break;
     case 'player': renderPlayer(); break;
   }
@@ -4050,6 +4081,44 @@ function renderStats() {
   const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/>${overPct ? `<path class="over" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - overPct / 100)).toFixed(1)}"/>` : ''}</svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><p class="st-sub" style="margin-top:14px">${subHtml}</p></div>`;
   document.getElementById('statsBody').innerHTML = L === 'f' ? `${arc}${chipsHtml}${chartHead}${chart(false)}${logBlock}` : `${bigNum}${chipsHtml}${chartHead}${chart(false)}${logBlock}`;
 }
+/* ---------- Global progress: every goal together ---------- */
+const GP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>';
+let globalProg = false, gReturn = 'hub';
+function setGlobalProg(v) { globalProg = v; renderTweaks(); document.getElementById('homeProg').hidden = !v; if (currentScreen === 'hub' || currentScreen === 'ai') navigateTo('hub'); }
+function openGlobalProgress(from) { gReturn = from === 'home' ? 'home' : 'hub'; document.getElementById('gstatsBack').textContent = from === 'home' ? 'Home' : 'My Goals'; navigateTo('gstats'); }
+function gpGoals() { return [...startedPlans].filter(id => PLANS[id] && !finishedPlans.has(id)); }
+function renderGStats() {
+  const ids = gpGoals(), allIds = [...new Set([...ids, ...[...finishedPlans].filter(id => PLANS[id])])];
+  const byDate = {}; // iso date -> minutes read across all goals
+  [...startedPlans].filter(id => PLANS[id]).forEach(id => {
+    const p = PLANS[id], ds = schedDates(p.days.length, p.sched || newSched());
+    p.days.forEach((_, d) => { const m = Math.round((studySecs[id + ':' + d] || 0) / 60); if (m) byDate[isoD(ds[d])] = (byDate[isoD(ds[d])] || 0) + m; });
+  });
+  const todayIso = isoD(TODAY_DATE), todayMins = byDate[todayIso] || 0;
+  const target = ids.reduce((n, id) => { const p = PLANS[id], r = p.days[todayIndex(id)]; return n + r.reduce((a, it) => a + (it[3] || 0), 0); }, 0);
+  const pct = target ? Math.min(100, Math.round(todayMins / target * 100)) : 0, overPct = target ? Math.min(100, Math.max(0, Math.round((todayMins - target) / target * 100))) : 0;
+  // global streak: days in a row with any reading, counting back from today (or yesterday if today is still empty)
+  let streak = 0, best = 0, run = 0; const dd = new Date(TODAY_DATE); if (!byDate[todayIso]) dd.setDate(dd.getDate() - 1);
+  while (byDate[isoD(dd)]) { streak++; dd.setDate(dd.getDate() - 1); }
+  Object.keys(byDate).sort().forEach((k, i, a) => { run = i && daysBetween(new Date(a[i - 1] + 'T12:00:00'), new Date(k + 'T12:00:00')) === 1 ? run + 1 : 1; best = Math.max(best, run); });
+  const total = Object.values(byDate).reduce((n, m) => n + m, 0), days = Object.keys(byDate).length;
+  const hmB = m => { const h = Math.floor(m / 60), mm = m % 60; return h ? `${h}<i>h</i>${mm}<i>m</i>` : `${mm}<i>min</i>`; };
+  const AL = Math.PI * 130;
+  const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="Today ${todayMins} minutes of ${target}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/>${overPct ? `<path class="over" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - overPct / 100)).toFixed(1)}"/>` : ''}</svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">Today</div><div class="st-big sm">${hmB(todayMins)}</div><div class="st-cap">${target ? `of ${hm(target)} across ${ids.length} ${ids.length === 1 ? 'goal' : 'goals'}` : 'No goals today'}</div></div></div><p class="st-sub" style="margin-top:14px"><b>${streak} ${streak === 1 ? 'day' : 'days'}</b> in a row${best > streak ? ` · record ${best} days` : ''}</p></div>`;
+  const chips = `<div class="st-chips"><div class="st-chip"><b>${hm(total)}</b><span>Time read</span></div><div class="st-chip"><b>${days}</b><span>Days read</span></div><div class="st-chip"><b>${finishedPlans.size}</b><span>Goals finished</span></div></div>`;
+  const goalsHtml = ids.length ? ids.map(id => { const p = PLANS[id], n = p.days.length, di = Math.min(n, doneDayCount(id) + 1);
+    return `<button class="gp-goal" onclick="${statsMode(id) ? `currentPlan='${id}'; navigateTo('stats')` : `navigateTo('detail', '${id}')`}"><div class="gp-cover">${coverSvg(id, { source: p.source, aspect: 1, size: 'tiny' })}</div><div style="flex:1;min-width:0"><div class="gp-t">${esc(p.title)}</div><div class="gp-s">Day ${di} of ${n}</div><div class="gp-bar"><b style="width:${Math.round(doneDayCount(id) / n * 100)}%"></b></div></div><svg width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"><path d="M1 1l7 7-7 7"/></svg></button>`; }).join('') : `<div class="st-empty">Goals you start show up here.</div>`;
+  // minutes per day, last 14 days
+  const win = Array.from({ length: 14 }, (_, i) => { const d = new Date(TODAY_DATE); d.setDate(d.getDate() - (13 - i)); return { d, m: byDate[isoD(d)] || 0 }; });
+  const top = Math.max(target, ...win.map(r => r.m), 1) * 1.15;
+  const bars = win.map(r => `<div class="sx-col"><span class="sx-bar ${r.m ? (target && r.m < target ? 'under' : '') : 'empty'}" style="height:${r.m ? Math.max(8, r.m / top * 100) : 0}%"></span></div>`).join('');
+  const chart = `<div class="st-chart" role="img" aria-label="Minutes per day, last 14 days"><div class="sx-plot">${bars}${target ? `<div class="st-goal" style="bottom:${target / top * 100}%"></div>` : ''}</div><div class="sx-x">${win.map(r => `<span>${r.d.getDate()}</span>`).join('')}</div></div>`;
+  const fin = [...finishedPlans].filter(id => PLANS[id]);
+  const finHtml = fin.length ? fin.map(id => `<div class="gp-goal" style="cursor:default"><div class="gp-cover">${coverSvg(id, { source: PLANS[id].source, aspect: 1, size: 'tiny' })}</div><div style="flex:1;min-width:0"><div class="gp-t">${esc(PLANS[id].title)}</div><div class="gp-s">${PLANS[id].days.length} days</div></div></div>`).join('') : `<div class="st-empty">Finished goals show here.</div>`;
+  document.getElementById('gstatsBody').innerHTML = `${arc}${chips}<div class="st-h"><h3>Active goals</h3><span>${ids.length}</span></div>${goalsHtml}<div class="st-h"><h3>Minutes per day</h3><span>Last 14 days</span></div>${chart}<div class="st-h"><h3>Finished</h3><span>${fin.length}</span></div>${finHtml}`;
+}
+// Tweaks helper: sample history for every started goal at once
+function gpSample() { const keep = currentPlan; gpGoals().filter(id => statsMode(id)).forEach(id => { currentPlan = id; fillSampleStats(); }); currentPlan = keep; if (currentScreen === 'gstats') renderGStats(); }
 let statsLayout = 'b', statsSel = null; // tweak: 'b' big number | 'f' half ring
 function setStatsLayout(v) { statsLayout = v; renderTweaks(); if (currentScreen === 'stats') renderStats(); }
 function statsPick(d) { statsSel = { id: currentPlan, d }; renderStats(); }
@@ -4797,6 +4866,7 @@ function toggleTweaks(force) {
 }
 function renderTweaks() {
   document.querySelectorAll('#tweakUser button').forEach(b => b.classList.toggle('selected', b.dataset.v === userType));
+  document.querySelectorAll('#tweakGP button').forEach(b => b.classList.toggle('selected', (b.dataset.v === 'on') === globalProg));
   document.querySelectorAll('#tweakHome button').forEach(b => b.classList.toggle('selected', b.dataset.v === plansHome));
   document.querySelectorAll('#tweakBasicSave button').forEach(b => b.classList.toggle('selected', (b.dataset.v === 'on') === basicCanSave));
   document.querySelectorAll('#tweakStarted button').forEach(b => b.classList.toggle('selected', (b.dataset.v === 'on') === memberStarted));
@@ -5950,7 +6020,8 @@ function createTabHeader() {
   const both = createTypes === 'choose';
   const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Create with AI</button></div>` : '';
   const beta = createTab === 'ai' ? '<span class="beta-pill ct-beta">Beta</span>' : '';
-  return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Goals</div>${beta}</div>${seg}</div>`;
+  const gp = globalProg ? `<button class="gp-btn ${createTab === 'ai' ? 'ic' : ''}" onclick="openGlobalProgress('hub')" aria-label="Progress">${GP_ICON}${createTab === 'ai' ? '' : 'Progress'}</button>` : '';
+  return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Goals</div>${beta}${gp}</div>${seg}</div>`;
 }
 
 /* ---------- Entry points: iOS top-bar button, Android floating action button ---------- */
