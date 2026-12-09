@@ -2258,6 +2258,16 @@ html, body { height: 100%; margin: 0; }
     </div>
   </div>
   <div class="tweak-group">
+    <h4>Progress layout</h4>
+    <div class="tweak-seg row" id="tweakStats">
+      <button data-v="a" onclick="setStatsLayout('a')">A · Ring</button>
+      <button data-v="b" onclick="setStatsLayout('b')">B · Big number</button>
+      <button data-v="c" onclick="setStatsLayout('c')">C · Chart first</button>
+      <button data-v="d" onclick="setStatsLayout('d')">D · Ring + big chart</button>
+      <button data-v="e" onclick="setStatsLayout('e')">E · Value in the ring + big chart</button>
+    </div>
+  </div>
+  <div class="tweak-group">
     <h4>Progress</h4>
     <div class="tweak-seg row"><button onclick="fillSampleStats()">Add sample reading history</button></div>
   </div>
@@ -4037,13 +4047,24 @@ function renderStats() {
   const C = 2 * Math.PI * 96;
   const ring = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-cap" style="margin:0 0 6px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><p class="st-sub">${subHtml}</p></div>`;
   const unitLbl = pages ? `${goal} ${goal === 1 ? 'page' : 'pages'}` : `${goal} min`;
-  const chart = `<div class="st-chart tall" role="group" aria-label="${pages ? 'Pages' : 'Minutes'} per day against a ${pages ? 'target' : 'goal'} of ${unitLbl}"><div class="sx-plot">${bars}<div class="st-goal" style="bottom:${goal / top * 100}%"></div></div><div class="sx-x">${win.map(r => `<span>${r.d + 1}</span>`).join('')}</div></div>`;
+  const chart = tall => `<div class="st-chart ${tall ? 'tall' : ''}" role="group" aria-label="${pages ? 'Pages' : 'Minutes'} per day against a ${pages ? 'target' : 'goal'} of ${unitLbl}"><div class="sx-plot">${bars}<div class="st-goal" style="bottom:${goal / top * 100}%"></div></div><div class="sx-x">${win.map(r => `<span>${r.d + 1}</span>`).join('')}</div></div>`;
   const chartTitle = pages ? 'Pages per day' : mode === 'listen' ? 'Listening per day' : 'Minutes per day';
   const chartHead = `<div class="st-h"><h3>${chartTitle}</h3><span>${rows.length > 14 ? `Days ${from + 1} to ${from + win.length} · ` : ''}${pages || mode === 'listen' ? 'Target' : 'Goal'}: ${unitLbl}</span></div>`;
   const logHead = `<div class="st-h"><h3>Log</h3><span>Newest first</span></div>`;
-  document.getElementById('statsBody').innerHTML = `${ring}${chipsHtml}${chartHead}${chart}${logHead}<div class="st-log">${logHtml}</div>`;
+  // The other explorations, built on the same numbers
+  const ringA = `<div class="st-hero"><div class="st-ring" role="img" aria-label="${pct}% of the goal"><svg viewBox="0 0 224 224"><circle class="trk" cx="112" cy="112" r="96" fill="none" stroke-width="18"/><circle class="prg" cx="112" cy="112" r="96" fill="none" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><div class="st-ring-c"><div class="st-pct">${pct}<small>%</small></div><div class="st-cap">${mode === 'ai' ? 'of your days finished' : 'of your goal'}</div></div></div><p class="st-sub">${subHtml}</p></div>`;
+  const bigNum = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">${capTop}</div><div class="st-big">${big}</div><p class="st-sub" style="margin-top:10px">${subHtml}</p></div>`;
+  const active = rows.filter(r => r.v > 0), avg = active.length ? Math.round(active.reduce((n, r) => n + r.v, 0) / active.length) : 0;
+  const chartFirst = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">Average per day</div><div class="st-big">${pages ? `${avg}<i>${avg === 1 ? 'page' : 'pages'}</i>` : hmBig(avg)}</div><p class="st-sub" style="margin-top:10px">${goal ? (avg >= goal ? `<b>On target</b> · ${unitLbl} a day` : `Target is ${unitLbl} a day`) : ''}</p></div>`;
+  const L = statsLayout, logBlock = `${logHead}<div class="st-log">${logHtml}</div>`;
+  document.getElementById('statsBody').innerHTML = L === 'a' ? `${ringA}${chipsHtml}${chartHead}${chart(false)}${logBlock}`
+    : L === 'b' ? `${bigNum}${chipsHtml}${chartHead}${chart(false)}${logBlock}`
+    : L === 'c' ? `${chartFirst}${chart(true)}${chipsHtml}${logBlock}`
+    : L === 'd' ? `${ringA}${chartHead}${chart(true)}${chipsHtml}${logBlock}`
+    : `${ring}${chipsHtml}${chartHead}${chart(true)}${logBlock}`;
 }
-let statsLayout = 'e', statsSel = null; // the layout is fixed: the ring on top, the numbers, then a big chart
+let statsLayout = 'e', statsSel = null; // tweak: 'a' ring | 'b' big number | 'c' chart first | 'd' ring + big chart | 'e' value inside the ring + big chart (default)
+function setStatsLayout(v) { statsLayout = v; renderTweaks(); if (currentScreen === 'stats') renderStats(); }
 function statsPick(d) { statsSel = { id: currentPlan, d }; renderStats(); }
 // Tweaks helper: fills the current goal with believable history so the screen can be reviewed full
 function fillSampleStats() {
