@@ -4120,7 +4120,15 @@ function renderGStats() {
   document.getElementById('gstatsBody').innerHTML = `${arc}${chips}<div class="st-h"><h3>Active goals</h3><span>${ids.length}</span></div>${goalsHtml}<div class="st-h"><h3>Minutes per day</h3><span>Last 14 days</span></div>${chart}<div class="st-h"><h3>Finished</h3><span>${fin.length}</span></div>${finHtml}`;
 }
 // Tweaks helper: sample history for every started goal at once
-function gpSample() { const keep = currentPlan; gpGoals().filter(id => statsMode(id)).forEach(id => { currentPlan = id; fillSampleStats(); }); currentPlan = keep; if (currentScreen === 'gstats') renderGStats(); }
+function gpSample() {
+  // With no goal started yet there is nothing to fill, so start a few sample goals first
+  let ids = gpGoals().filter(id => statsMode(id));
+  if (!ids.length) { ids = Object.keys(PLANS).filter(id => statsMode(id) && !finishedPlans.has(id)).slice(0, 3); ids.forEach(id => { startedPlans.add(id); startDates[id] = TODAY_DATE; }); }
+  if (!ids.length) { showToast('No goals to fill yet'); return; }
+  const keep = currentPlan; fillSampleStats.quiet = true; ids.forEach(id => { currentPlan = id; fillSampleStats(); }); fillSampleStats.quiet = false; currentPlan = keep;
+  showToast(`Sample history added to ${ids.length} goal${ids.length === 1 ? '' : 's'}`);
+  if (currentScreen === 'gstats') renderGStats(); else if (currentScreen === 'home') renderHome(); else if (currentScreen === 'hub') renderHub();
+}
 let statsLayout = 'b', statsSel = null; // tweak: 'b' big number | 'f' half ring
 function setStatsLayout(v) { statsLayout = v; renderTweaks(); if (currentScreen === 'stats') renderStats(); }
 function statsPick(d) { statsSel = { id: currentPlan, d }; renderStats(); }
@@ -4138,7 +4146,7 @@ function fillSampleStats() {
     if (mode === 'pages' || mode === 'listen') { const r = dayRange(items[0]); rdFar[id + ':' + d + ':0'] = Math.round(r.a + (r.b - r.a) * pat[d]); }
     items.forEach((_, i) => doneSet(id).add(d + ':' + i));
   });
-  showToast('Sample history added'); if (currentScreen === 'stats') renderStats(); else if (currentScreen === 'detail') renderDetail();
+  if (!fillSampleStats.quiet) showToast('Sample history added'); if (currentScreen === 'stats') renderStats(); else if (currentScreen === 'detail') renderDetail();
 }
 
 function finishReaderItem() {
