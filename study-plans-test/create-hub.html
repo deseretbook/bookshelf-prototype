@@ -503,9 +503,8 @@ html, body { height: 100%; margin: 0; }
 .ar-wrap .over { stroke: #123f3c; transition: stroke-dashoffset .6s ease; }
 .ar-wrap .prg { stroke: var(--accent); transition: stroke-dashoffset .6s ease; }
 .ar-c { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.gp-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: none; background: var(--ios-fill-quaternary); color: var(--accent); font: 600 14px/1 var(--ios-font); padding: 10px 14px; border-radius: 100px; cursor: pointer; }
-.gp-btn svg { width: 18px; height: 18px; }
-.gp-btn.ic { width: 40px; height: 40px; padding: 0; justify-content: center; }
+.gp-btn { margin-left: auto; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 100px; background: var(--ios-fill-quaternary); color: var(--fg-secondary); cursor: pointer; padding: 0; }
+.gp-btn svg { width: 20px; height: 20px; }
 .gp-goal { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; border: none; background: var(--ios-fill-quaternary); border-radius: 18px; padding: 12px; margin-bottom: 10px; cursor: pointer; font-family: inherit; color: inherit; }
 .gp-goal .gp-cover { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; flex: none; }
 .gp-goal .gp-t { font: 600 16px/20px var(--ios-font); }
@@ -2246,8 +2245,9 @@ html, body { height: 100%; margin: 0; }
   <div class="tweak-group">
     <h4>Global progress (all goals)</h4>
     <div class="tweak-seg row" id="tweakGP">
-      <button data-v="off" onclick="setGlobalProg(false)">Off</button>
-      <button data-v="on" onclick="setGlobalProg(true)">On</button>
+      <button data-v="off" onclick="setGlobalProg('off')">Off</button>
+      <button data-v="home" onclick="setGlobalProg('home')">On Home</button>
+      <button data-v="hub" onclick="setGlobalProg('hub')">On My Goals</button>
     </div>
     <div class="tweak-seg row"><button onclick="gpSample()">Add sample history to all goals</button></div>
   </div>
@@ -4085,8 +4085,8 @@ function renderStats() {
 }
 /* ---------- Global progress: every goal together ---------- */
 const GP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>';
-let globalProg = false, gReturn = 'hub';
-function setGlobalProg(v) { globalProg = v; renderTweaks(); document.getElementById('homeProg').hidden = !v; if (currentScreen === 'hub' || currentScreen === 'ai') navigateTo('hub'); }
+let globalProg = 'off', gReturn = 'hub'; // 'off' | 'home' (button next to the Account avatar) | 'hub' (button on the My Goals title row)
+function setGlobalProg(v) { globalProg = v; renderTweaks(); document.getElementById('homeProg').hidden = v !== 'home'; if (currentScreen === 'hub' || currentScreen === 'ai') navigateTo('hub'); }
 function openGlobalProgress(from) { gReturn = from === 'home' ? 'home' : 'hub'; document.getElementById('gstatsBack').textContent = from === 'home' ? 'Home' : 'My Goals'; navigateTo('gstats'); }
 function gpGoals() { return [...startedPlans].filter(id => PLANS[id] && !finishedPlans.has(id)); }
 function renderGStats() {
@@ -4868,7 +4868,7 @@ function toggleTweaks(force) {
 }
 function renderTweaks() {
   document.querySelectorAll('#tweakUser button').forEach(b => b.classList.toggle('selected', b.dataset.v === userType));
-  document.querySelectorAll('#tweakGP button').forEach(b => b.classList.toggle('selected', (b.dataset.v === 'on') === globalProg));
+  document.querySelectorAll('#tweakGP button').forEach(b => b.classList.toggle('selected', b.dataset.v === globalProg));
   document.querySelectorAll('#tweakHome button').forEach(b => b.classList.toggle('selected', b.dataset.v === plansHome));
   document.querySelectorAll('#tweakBasicSave button').forEach(b => b.classList.toggle('selected', (b.dataset.v === 'on') === basicCanSave));
   document.querySelectorAll('#tweakStarted button').forEach(b => b.classList.toggle('selected', (b.dataset.v === 'on') === memberStarted));
@@ -6022,7 +6022,7 @@ function createTabHeader() {
   const both = createTypes === 'choose';
   const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Create with Gospel Study AI</button></div>` : '';
   const beta = createTab === 'ai' ? '<span class="beta-pill ct-beta">Beta</span>' : '';
-  const gp = globalProg ? `<button class="gp-btn ${createTab === 'ai' ? 'ic' : ''}" onclick="openGlobalProgress('hub')" aria-label="Progress">${GP_ICON}${createTab === 'ai' ? '' : 'Progress'}</button>` : '';
+const gp = globalProg === 'hub' ? `<button class="gp-btn" onclick="openGlobalProgress('hub')" aria-label="Progress">${GP_ICON}</button>` : '';
   return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Goals</div>${beta}${gp}</div>${seg}</div>`;
 }
 
