@@ -1504,6 +1504,8 @@ html, body { height: 100%; margin: 0; }
 .ct-tabs, .pt-tabs { display: flex; gap: 4px; box-sizing: border-box; height: 32px; padding: 2px; border-radius: 100px; background: var(--ios-fill-tertiary); overflow: hidden; }
 .ct-tabs button, .pt-tabs button { flex: 1 0 0; min-width: 1px; border: none; background: transparent; border-radius: 20px; padding: 3px 6px; font-family: var(--ios-font); font-size: 13.333px; line-height: 18px; letter-spacing: -0.08px; font-weight: 510; color: var(--ios-label); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .ct-tabs button.on, .pt-tabs button.on { background: #fff; font-weight: 590; }
+.ct-tabs { height: auto; min-height: 32px; border-radius: 22px; }
+.ct-tabs button { white-space: normal; text-overflow: clip; line-height: 15px; padding: 6px 8px; display: flex; align-items: center; justify-content: center; }
 .ct-beta { align-self: center; }
 
 /* ============ E-reader and audio player ============ */
@@ -5320,7 +5322,7 @@ function aiFormCurrentHtml() {
   const d = aiDraft, hint = AI_HINT[d.kind];
   const kinds = AI_KINDS.map(o => `<button class="ai-kind ${o.k === d.kind ? 'on' : ''}" role="radio" aria-checked="${o.k === d.kind}" onclick="aiPick('${o.k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${o.icon}</svg><b>${o.label}</b><span>${o.sub}</span></button>`).join('');
   const mixRow = (k, label, icn) => `<label class="fs-check"><input type="checkbox" ${d.mix[k] ? 'checked' : ''} onchange="aiMix('${k}', this.checked)"><i></i>${icon(icn, 'item-icon')}<span>${label}</span></label>`;
-  return `${aiTop('Create with AI', createTypes === 'choose' ? "aiToChoose()" : '', true, 'Back')}
+  return `${aiTop('Create with Gospel Study AI', createTypes === 'choose' ? "aiToChoose()" : '', true, 'Back')}
   <div class="ai-wrap">
     ${progBars(1)}
     <div class="ai-beta"><b>Beta</b><span>Goal creation is new and still being tested. Tell us what works and what doesn't.</span></div>
@@ -5335,7 +5337,7 @@ function aiFormCurrentHtml() {
   ${aiNextBtn(d.text.trim().length >= 3)}`;
 }
 
-/* ---------- Create with AI is two screens, like Read a book: 1 say what it is about, 2 set up the plan ---------- */
+/* ---------- Create with Gospel Study AI is two screens, like Read a book: 1 say what it is about, 2 set up the plan ---------- */
 let aiStepN = 1;
 const progBars = n => !barsOn() ? '' : `<div class="bk-prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="${n}" aria-label="Step ${n} of 2"><i class="on"></i><i class="${n >= 2 ? 'on' : ''}"></i></div>`;
 function aiGoStep(n) { if (n === 2 && aiDraft.text.trim().length < 3) return; aiStepN = n; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
@@ -5343,7 +5345,7 @@ const aiStep1Head = (t, sub) => `${progBars(1)}<div><h2 class="ai-h">${t}</h2><p
 const aiNextBtn = chosen => `<div class="pd-cta"><button class="btn btn-primary" id="aiCreateBtn" onclick="aiGoStep(2)" ${chosen ? '' : 'disabled'}>Continue</button></div>`;
 function aiStep2Html(createCall) {
   const d = aiDraft, k = aiFormVersion === 'a' && !d.manualKind ? aiInfer(d.text) : d.kind;
-  return `<div class="ai-top"><button class="nb-back" onclick="aiGoStep(1)" aria-label="Back to topic">${NB_CHEV}</button><div class="title">Create with AI<span class="beta-pill">Beta</span></div><span></span></div>
+  return `<div class="ai-top"><button class="nb-back" onclick="aiGoStep(1)" aria-label="Back to topic">${NB_CHEV}</button><div class="title">Create with Gospel Study AI<span class="beta-pill">Beta</span></div><span></span></div>
   <div class="ai-wrap">
     ${progBars(2)}
     <section class="step">${nameFieldHtml('aiName', aiNameVal(d), aiDefaultTitle(d), 'aiName', 'aiNameClear')}<div class="bk-sel">${AI_SUGG.some(x => x[0] === d.text) ? `<div class="bk-cover"><div class="illus">${coverSvg('topic-' + d.text, { source: 'ai', aspect: 1, size: 'tiny' })}</div></div>` : `<div class="bk-cover free-ico">${SPARK_SVG}</div>`}<div class="bk-text"><b>${esc(shortText(d.text, 60))}</b></div><button class="ai-link" onclick="aiGoStep(1)">Change</button></div><div class="step-body">${paceHtml('ai')}${schedHtml('ai')}${aiIncludeHtml()}</div></section>
@@ -5399,7 +5401,7 @@ function aiTryA(i) { const t = A_EXAMPLES[i]; document.getElementById('aiText').
 function aiFormAHtml() {
   const d = aiDraft;
   if (aiStepN === 2 && d.text.trim().length >= 3) return aiStep2Html('aiGo()');
-  return `${aiTop('Create with AI', createTypes === 'choose' ? 'aiToChoose()' : '', true, 'Back')}
+  return `${aiTop('Create with Gospel Study AI', createTypes === 'choose' ? 'aiToChoose()' : '', true, 'Back')}
   <div class="ai-wrap">
     ${aiStep1Head('What do you want to study?', 'A topic, a feeling, a talk or a reading. Write it your way.')}
     <div class="ai-field">
@@ -5435,7 +5437,7 @@ function aiCFree() { aiDraft.text = aiDraft.q.trim(); aiDraft.kind = aiInfer(aiD
 function aiFormCHtml() {
   const d = aiDraft, chosen = d.text.trim().length >= 3;
   if (aiStepN === 2 && chosen) return aiStep2Html('aiGo()');
-  return `${aiTop('Create with AI', createTypes === 'choose' ? 'aiToChoose()' : '', true, 'Back')}
+  return `${aiTop('Create with Gospel Study AI', createTypes === 'choose' ? 'aiToChoose()' : '', true, 'Back')}
   <div class="ai-wrap">
     ${progBars(1)}
     <div class="ps-box bk-search" role="search"><svg class="ps-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="aiCQ" placeholder="Search or type a topic" aria-label="Search or type a topic" autocomplete="off" enterkeyhint="search" value="${esc(d.q || '')}" oninput="aiCSearch(this.value)"><button class="ps-clear" id="aiCClear" ${d.q ? '' : 'hidden'} onclick="aiCClear()" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -5618,7 +5620,7 @@ function aiChooseHtml() {
     <div><h2 class="ai-h">What kind of goal?</h2><p class="ai-sub">Pick how you want to build it.</p></div>
     <div class="ai-choices">
       <button class="ai-choice" onclick="bookStart()">${BOOK_ICON}<div><b>Read a book</b><span>Pick a book from your library and choose how much time to give it.</span></div></button>
-      <button class="ai-choice" onclick="aiStartAI()">${SPARK_SVG}<div><b>Create with AI <em class="beta-pill">Beta</em></b><span>Tell us what you need, like a lesson, a talk or a feeling, and we build the days.</span></div></button>
+      <button class="ai-choice" onclick="aiStartAI()">${SPARK_SVG}<div><b>Create with Gospel Study AI <em class="beta-pill">Beta</em></b><span>Tell us what you need, like a lesson, a talk or a feeling, and we build the days.</span></div></button>
     </div>
   </div>`;
 }
@@ -5988,11 +5990,11 @@ function createHubHtml() {
   // Under the two cards: plans you made and are in the middle of, then quick starts (a topic or a book)
   const mine = plansInProgress().filter(id => isMade(PLANS[id])).slice(0, 3);
   const mineHtml = mine.length ? `<div class="ch-label">Pick up where you left off</div><div class="ch-examples">${mine.map(id => { const p = PLANS[id]; return `<button class="ch-ex" onclick="openPlanFromHome('${id}')"><div class="ch-ex-cover">${illus(id, 'tiny')}</div><div class="ch-ex-text"><b>${esc(p.title)}</b><span>${pausedPlans.has(id) ? 'Paused' : `Day ${todayIndex(id) + 1} of ${p.duration}`}</span></div></button>`; }).join('')}</div>` : '';
-  const topics = AI_START.slice(0, 3).map(t => [t, AI_SUGG.findIndex(x => x[0] === t)]).map(([t, i]) => `<button class="ch-ex" onclick="topicStart(${i})"><div class="ch-ex-cover">${coverSvg('topic-' + t, { source: 'ai', aspect: 1, size: 'tiny' })}</div><div class="ch-ex-text"><b>${esc(t)}</b><span>Topic · Create with AI</span></div></button>`).join('');
+  const topics = AI_START.slice(0, 3).map(t => [t, AI_SUGG.findIndex(x => x[0] === t)]).map(([t, i]) => `<button class="ch-ex" onclick="topicStart(${i})"><div class="ch-ex-cover">${coverSvg('topic-' + t, { source: 'ai', aspect: 1, size: 'tiny' })}</div><div class="ch-ex-text"><b>${esc(t)}</b><span>Topic · Create with Gospel Study AI</span></div></button>`).join('');
   const books = [0, 2].map(i => `<button class="ch-ex" onclick="bookQuick(${i})"><div class="ch-ex-cover">${bookImg(BOOKS[i].id)}</div><div class="ch-ex-text"><b>${esc(BOOKS[i].title)}</b><span>${esc(BOOKS[i].author)} · Read a book</span></div></button>`).join('');
   return `<div class="ch-cards">
     ${card('bookStartFromHub()', BOOK_ICON, 'Read a book', false, 'Pick a book from your library, then set the days or the minutes a day.')}
-    ${card('aiStartFromHub()', SPARK_SVG, 'Create with AI', true, 'Pick a suggested topic or type your own, and we build the days.')}
+    ${card('aiStartFromHub()', SPARK_SVG, 'Create with Gospel Study AI', true, 'Pick a suggested topic or type your own, and we build the days.')}
   </div>
   ${mineHtml}
   <div class="ch-label">Ideas to start with</div><div class="ch-examples">${topics}${books}</div>`;
@@ -6018,7 +6020,7 @@ function openCreateTab() {
 function setCreateTab(t) { createTab = t; aiStep = t === 'ai' ? 'form' : 'bookform'; bkStepN = 1; aiStepN = 1; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
 function createTabHeader() {
   const both = createTypes === 'choose';
-  const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Create with AI</button></div>` : '';
+  const seg = both ? `<div class="ct-tabs" role="tablist"><button role="tab" aria-selected="${createTab === 'book'}" class="${createTab === 'book' ? 'on' : ''}" onclick="setCreateTab('book')">Read a book</button><button role="tab" aria-selected="${createTab === 'ai'}" class="${createTab === 'ai' ? 'on' : ''}" onclick="setCreateTab('ai')">Create with Gospel Study AI</button></div>` : '';
   const beta = createTab === 'ai' ? '<span class="beta-pill ct-beta">Beta</span>' : '';
   const gp = globalProg ? `<button class="gp-btn ${createTab === 'ai' ? 'ic' : ''}" onclick="openGlobalProgress('hub')" aria-label="Progress">${GP_ICON}${createTab === 'ai' ? '' : 'Progress'}</button>` : '';
   return `<div class="ct-head"><div class="hub-title-row"><div class="screen-title">My Goals</div>${beta}${gp}</div>${seg}</div>`;
