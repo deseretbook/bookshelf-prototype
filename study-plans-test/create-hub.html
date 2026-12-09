@@ -502,11 +502,6 @@ html, body { height: 100%; margin: 0; }
 .ar-wrap .trk { stroke: var(--ios-fill-tertiary); }
 .ar-wrap .prg { stroke: var(--accent); transition: stroke-dashoffset .6s ease; }
 .ar-c { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.ar-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 9px; margin-top: 22px; max-width: 240px; }
-.ar-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--ios-font); color: var(--fg-secondary); border: 1.5px solid var(--ios-fill-tertiary); box-sizing: border-box; }
-.ar-dot.done { background: var(--accent); border-color: var(--accent); }
-.ar-dot.now { border: 2px solid var(--ios-label); color: var(--ios-label); }
-.ar-dot.missed { background: var(--ios-fill-quaternary); }
 .st-sub2 { font-size: 14px; color: var(--fg-secondary); }
 .st-big { font: 700 64px/1 var(--ios-font); letter-spacing: -1.5px; color: var(--ios-label); font-variant-numeric: tabular-nums; }
 .st-big.sm { font-size: 44px; letter-spacing: -1px; }
@@ -2256,7 +2251,7 @@ html, body { height: 100%; margin: 0; }
     <h4>Progress layout</h4>
     <div class="tweak-seg row" id="tweakStats">
       <button data-v="b" onclick="setStatsLayout('b')">B · Big number</button>
-      <button data-v="f" onclick="setStatsLayout('f')">F · Half ring + day dots</button>
+      <button data-v="f" onclick="setStatsLayout('f')">F · Half ring</button>
     </div>
   </div>
   <div class="tweak-group">
@@ -4043,12 +4038,12 @@ function renderStats() {
   // The other explorations, built on the same numbers
   const bigNum = `<div class="st-hero" style="align-items:flex-start;text-align:left;padding-top:4px"><div class="st-cap" style="margin:0 0 6px">${capTop}</div><div class="st-big">${big}</div><p class="st-sub" style="margin-top:10px">${subHtml}</p></div>`;
   const L = statsLayout, logBlock = `${logHead}<div class="st-log">${logHtml}</div>`;
-  // F: a half ring like Apple Books' Reading Goals, with a dot for every day under it
-  const AR = 130, AL = Math.PI * AR, dots = win.map(r => { const st = r.done ? 'done' : r.d === ti ? 'now' : r.d < ti ? 'missed' : 'next'; return `<span class="ar-dot ${st}" aria-label="Day ${r.d + 1}, ${r.done ? 'finished' : r.d === ti ? 'today' : r.d < ti ? 'not finished' : 'coming up'}">${r.done ? '' : r.d + 1}</span>`; }).join('');
-  const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/></svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><div class="ar-dots">${dots}</div><p class="st-sub" style="margin-top:14px">${subHtml}</p></div>`;
+  // F: a half ring like Apple Books' Reading Goals
+  const AR = 130, AL = Math.PI * AR;
+  const arc = `<div class="st-hero ar"><div class="ar-wrap" role="img" aria-label="${capTop}: ${big.replace(/<[^>]+>/g, ' ')} ${capBot}"><svg viewBox="0 0 300 160"><path class="trk" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round"/><path class="prg" d="M20 150 A130 130 0 0 1 280 150" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${AL.toFixed(1)}" stroke-dashoffset="${(AL * (1 - pct / 100)).toFixed(1)}"/></svg><div class="ar-c"><div class="st-cap" style="margin:0 0 4px">${capTop}</div><div class="st-big sm">${big}</div><div class="st-cap">${capBot}</div></div></div><p class="st-sub" style="margin-top:14px">${subHtml}</p></div>`;
   document.getElementById('statsBody').innerHTML = L === 'f' ? `${arc}${chipsHtml}${chartHead}${chart(false)}${logBlock}` : `${bigNum}${chipsHtml}${chartHead}${chart(false)}${logBlock}`;
 }
-let statsLayout = 'b', statsSel = null; // tweak: 'b' big number | 'f' half ring with day dots
+let statsLayout = 'b', statsSel = null; // tweak: 'b' big number | 'f' half ring
 function setStatsLayout(v) { statsLayout = v; renderTweaks(); if (currentScreen === 'stats') renderStats(); }
 function statsPick(d) { statsSel = { id: currentPlan, d }; renderStats(); }
 // Tweaks helper: fills the current goal with believable history so the screen can be reviewed full
