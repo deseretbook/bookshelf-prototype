@@ -4919,7 +4919,7 @@ function renderPlanMenu(view) {
   } else {
     el.innerHTML = `<div class="sheet-title">${esc(p.title)}</div>
       ${statsMode(id) && isStarted(id) ? `<button class="pm-row" onclick="navigateTo('stats')">${PM_ICON.stats}Progress</button>` : ''}
-      <button class="pm-row" onclick="openPlanMenu('date')">${PM_ICON.date}Change start date</button>
+      <button class="pm-row" onclick="dpOpenPlan()">${PM_ICON.date}Change start date</button>
       ${isStarted(id) ? `<button class="pm-row" onclick="${paused ? 'resumePlan()' : 'pausePlan()'}">${paused ? PM_ICON.play : PM_ICON.pause}${paused ? 'Resume goal' : 'Pause goal'}</button>` : ''}
       <button class="pm-row danger" onclick="openPlanMenu('delete')">${PM_ICON.trash}Delete goal</button>`;
   }
@@ -5636,25 +5636,44 @@ const DP_CHEV = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none
 let dp = null;
 function dpOpen(kind, k, id) {
   const sc = schedOf(k), cur = kind === 'start' ? sc.start : kind === 'endT' ? sc.endT : sc.end;
-  dp = { kind, k, id, sel: cur, min: kind === 'start' ? isoD(TODAY_DATE) : sc.start, view: cur.slice(0, 7) + '-01', title: kind === 'start' ? 'Start' : kind === 'end' ? 'Finish by' : 'End' };
+  dp = { kind, k, id, sel: cur, min: kind === 'start' ? isoD(TODAY_DATE) : sc.start, title: kind === 'start' ? 'Start' : kind === 'end' ? 'Finish by' : 'End' };
   dpRender(); openSheet('dpSheet');
 }
-function dpRender() {
-  const d = dp, first = new Date(d.view + 'T12:00:00'), y = first.getFullYear(), m = first.getMonth(), n = new Date(y, m + 1, 0).getDate(), today = isoD(TODAY_DATE);
-  let cells = ''; for (let i = 0; i < first.getDay(); i++) cells += '<span></span>';
-  for (let day = 1; day <= n; day++) {
-    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    cells += `<button type="button" class="dp-d${iso === d.sel ? ' sel' : ''}${iso === today ? ' now' : ''}" ${iso < d.min ? 'disabled' : ''} aria-label="${fmtDay(new Date(iso + 'T12:00:00'))}" aria-pressed="${iso === d.sel}" onclick="dpPick('${iso}')">${day}</button>`;
-  }
-  document.getElementById('dpBody').innerHTML = `${shBar(d.title, 'dpDone()')}
-    <div class="dp-head"><b>${first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><span class="dp-arrows"><button type="button" onclick="dpMonth(-1)" aria-label="Previous month">${DP_CHEV('M15 5l-7 7 7 7')}</button><button type="button" onclick="dpMonth(1)" aria-label="Next month">${DP_CHEV('M9 5l7 7-7 7')}</button></span></div>
-    <div class="dp-wk" aria-hidden="true">${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(w => `<span>${w}</span>`).join('')}</div>
-    <div class="dp-grid">${cells}</div>`;
+// Same picker for a goal's own start date (Change start date in the goal menu)
+function dpOpenPlan() {
+  const p = PLANS[currentPlan], cur = (p.sched && p.sched.start) || isoD(TODAY_DATE);
+  dp = { kind: 'plan', sel: cur, min: '1900-01-01', title: 'Start date' };
+  closeSheets(); dpRender(); openSheet('dpSheet');
 }
-function dpMonth(n) { const v = new Date(dp.view + 'T12:00:00'); v.setMonth(v.getMonth() + n); dp.view = isoD(v).slice(0, 7) + '-01'; dpRender(); }
-function dpPick(iso) { dp.sel = iso; dpRender(); }
+// iOS wheel date picker: month, day and year columns that snap, with the selected row in the band
+const DP_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function dpYears() { const y = TODAY_DATE.getFullYear(); return Array.from({ length: 12 }, (_, i) => y - 1 + i); }
+function dpRender() {
+  const d = dp, [y, m, day] = d.sel.split('-').map(Number), n = new Date(y, m, 0).getDate(), yrs = dpYears();
+  const col = (id, labels, cur, name) => `<div class="wh-col" id="${id}" tabindex="0" role="listbox" aria-label="${name}" onscroll="dpScroll('${id}')"><div class="wh-pad"></div>${labels.map((l, i) => `<div class="wh-it ${i === cur ? 'on' : ''}" role="option" aria-selected="${i === cur}" onclick="dpGo('${id}', ${i})">${l}</div>`).join('')}<div class="wh-pad"></div></div>`;
+  document.getElementById('dpBody').innerHTML = `${shBar(d.title, 'dpDone()')}<div class="wh wh-date"><div class="wh-band" aria-hidden="true"></div>${col('dpM', DP_MONTHS, m - 1, 'Month')}${col('dpD', Array.from({ length: n }, (_, i) => String(i + 1)), day - 1, 'Day')}${col('dpY', yrs.map(String), Math.max(0, yrs.indexOf(y)), 'Year')}</div>`;
+  requestAnimationFrame(() => { tpGo('dpM', m - 1, true); tpGo('dpD', day - 1, true); tpGo('dpY', Math.max(0, yrs.indexOf(y)), true); });
+}
+function dpGo(id, i) { tpGo(id, i); }
+function dpScroll(id) {
+  const el = document.getElementById(id), items = el.querySelectorAll('.wh-it'), i = Math.max(0, Math.min(items.length - 1, Math.round(el.scrollTop / WH_ITEM)));
+  items.forEach((nd, k) => { nd.classList.toggle('on', k === i); nd.setAttribute('aria-selected', k === i); });
+  clearTimeout(dpScroll.t); dpScroll.t = setTimeout(dpSettle, 140);
+}
+// Read the three wheels, keep the day inside the month, and never go before the earliest allowed date
+function dpSettle() {
+  const idx = id => Math.round(document.getElementById(id).scrollTop / WH_ITEM);
+  const yrs = dpYears(), y = yrs[Math.min(yrs.length - 1, idx('dpY'))], m = Math.min(11, idx('dpM')) + 1, n = new Date(y, m, 0).getDate();
+  let day = Math.min(n, idx('dpD') + 1), iso = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const monthChanged = n !== document.querySelectorAll('#dpD .wh-it').length, raw = iso;
+  if (iso < dp.min) iso = dp.min;
+  dp.sel = iso;
+  if (monthChanged || iso !== raw) dpRender();
+}
 function dpDone() {
-  const d = dp; ({ start: schedStart, endT: schedEndT, end: schedEnd })[d.kind](d.k, d.sel); closeSheets();
+  dpSettle(); const d = dp;
+  if (d.kind === 'plan') { changeStart(d.sel); return; }
+  ({ start: schedStart, endT: schedEndT, end: schedEnd })[d.kind](d.k, d.sel); closeSheets();
   const sc = schedOf(d.k), set = (id, iso) => { const e = document.getElementById(id); if (e) { e.textContent = fmtPillDate(iso); e.setAttribute('aria-label', e.getAttribute('aria-label').split(',')[0] + ', ' + fmtPillDate(iso)); } };
   set(d.id, d.sel); if (d.kind === 'start') { set('schEndT', sc.endT); set('schEnd', sc.end); }
 }
