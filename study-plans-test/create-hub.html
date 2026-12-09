@@ -1604,6 +1604,14 @@ html, body { height: 100%; margin: 0; }
 .rdm-row span { font-size: 13px; color: var(--fg-secondary); }
 .bk-more { border: none; background: none; color: var(--accent); font: 600 14px var(--font-body); padding: 6px 2px 10px; text-align: left; cursor: pointer; }
 
+.dlg-back { position: absolute; inset: 0; z-index: 120; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; padding: 0 28px; }
+.dlg-back[hidden] { display: none; }
+.dlg { width: 100%; max-width: 300px; background: var(--bg-card); border-radius: 20px; padding: 22px 20px 16px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.dlg-t { font: 600 18px/24px var(--font-body); color: var(--fg); }
+.dlg-b { font: 400 14px/20px var(--font-body); color: var(--fg-secondary); margin-top: 8px; }
+.dlg-a { display: flex; gap: 8px; margin-top: 18px; }
+.dlg-a button { flex: 1; height: 44px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg-card); font: 600 15px var(--font-body); color: var(--fg); cursor: pointer; }
+.dlg-a button.p { background: var(--accent); border-color: var(--accent); color: #fff; }
 .rd-ask { margin: 0 16px 8px; padding: 12px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.08); position: relative; z-index: 4; }
 .rda-t b { display: block; font: 600 15px/20px var(--font-body); color: var(--fg); }
 .rda-t span { font: 400 14px/20px var(--font-body); color: var(--fg-secondary); }
@@ -2112,13 +2120,14 @@ html, body { height: 100%; margin: 0; }
     <div class="sheet-grip"></div>
     <div id="bookFormatBody"></div>
   </div>
-  <div class="sheet" id="readDoneSheet" role="dialog" aria-modal="true" aria-labelledby="readDoneTitle">
-    <div class="sheet-grip"></div>
-    <div class="sheet-title" id="readDoneTitle">Did you finish today's reading?</div>
-    <div class="sheet-sub" id="readDoneBody"></div>
-    <div class="sheet-actions">
-      <button class="btn btn-primary" onclick="confirmReadDone()">I completed my reading today</button>
-      <button class="btn btn-outline" onclick="closeSheets()">Not yet</button>
+  <div class="dlg-back" id="readDoneDlg" hidden>
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="readDoneTitle" aria-describedby="readDoneBody">
+      <div class="dlg-t" id="readDoneTitle">Did you finish today's reading?</div>
+      <div class="dlg-b" id="readDoneBody"></div>
+      <div class="dlg-a">
+        <button type="button" onclick="closeReadDlg()">Not yet</button>
+        <button type="button" class="p" onclick="confirmReadDone()">Yes, I finished</button>
+      </div>
     </div>
   </div>
   <div class="sheet" id="erTocSheet" role="dialog" aria-modal="true" aria-label="Contents">
@@ -3731,7 +3740,7 @@ function rdGoalHtml() {
 // A quiet reminder, only when the content is opened outside the plan: it says the content is in a plan and offers a way back to it
 function rdAskHtml() {
   if (!RD.ask) return '';
-  return `<div class="rd-ask" id="rdAsk" role="group" aria-label="This book is in your goal"><div class="rda-t"><b>This book is in your goal</b><span>${esc(RD.plan.title)}. Count today's reading toward it?</span></div><div class="rda-b"><button class="p" onclick="rdCount(true)">Continue my goal</button><button onclick="rdCount(false)">Just read</button></div></div>`;
+  return `<div class="rd-ask" id="rdAsk" role="group" aria-label="This book is in your goal"><div class="rda-t"><b>You have a goal set with this book</b><span>Would you like to continue?</span></div><div class="rda-b"><button class="p" onclick="rdCount(true)">Continue</button><button onclick="rdCount(false)">Not now</button></div></div>`;
 }
 function rdCount(yes) {
   rdAskSeen[RD.k + '@' + isoD(TODAY_DATE)] = yes ? 'yes' : 'no';
@@ -3744,7 +3753,7 @@ function rdPlanLinkHtml() {
   return `<button class="rd-plan" onclick="rdToPlan()" aria-label="This content is in your goal ${esc(RD.plan.title)}. Continue goal"><svg class="rpl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg><span class="rpl-t">In your goal · ${esc(RD.plan.title)}</span><span class="rpl-go">Continue goal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;
 }
 function rdUpdate() {
-  if (!RD.reached && RD.counting && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; if (RD.type === EB) rdAskGoal(); }
+  if (!RD.reached && RD.counting && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; }
   const g = document.getElementById('rdGoal'); if (g) { g.className = 'rd-goal pill' + (RD.mode !== 'plain' && RD.counting && (RD.reached || rdFrac() >= 1) ? ' done' : ''); g.innerHTML = rdGoalHtml(); g.hidden = RD.mode === 'plain' || (RD.eligible && !RD.counting && RD.ask); }
   if (RD.type === EB) {
     const a = document.getElementById('erPg');
@@ -3809,14 +3818,15 @@ function askReadDone(src, jump) {
   if (r.from === 'reader' && RD.mode !== 'plain' && !(RD.reached || rdFrac() >= 1)) {
     const left = RD.mode === 'milestone' ? Math.max(0, RD.pEnd - RD.page) : 0;
     body = left ? `You have ${left} ${left === 1 ? 'page' : 'pages'} to go to your spot. You can still finish the day if you've read what you wanted.` : "You haven't reached today's goal yet. You can still finish the day if you've read what you wanted.";
-  } else if (r.from === 'plan') body = "Tap the button once you've finished today's reading in this ebook. Jumping ahead or skipping around is fine.";
-  if (jump) body = `You went from page ${jump.from} to page ${jump.to}. Jumping around is fine. Tap the button if you've finished today's reading.`;
+  } else if (r.from === 'plan') body = "Mark today's reading in this ebook as done?";
+  if (jump) body = `You went to page ${jump.to}, outside today's pages (${RD.p0}–${RD.pEnd}). Have you finished today's goal?`;
   else if (r.from === 'reader' && RD.type === EB && RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1)) body = "You reached today's goal. Reaching the page count doesn't finish the day on its own. Tap the button when you're done.";
   document.getElementById('readDoneBody').textContent = body;
-  openSheet('readDoneSheet');
+  document.getElementById('readDoneDlg').hidden = false;
 }
+function closeReadDlg() { const d = document.getElementById('readDoneDlg'); if (d) d.hidden = true; readDonePending = null; }
 function confirmReadDone() {
-  const r = readDonePending; closeSheets(); readDonePending = null; if (!r) return;
+  const r = readDonePending; closeSheets(); closeReadDlg(); if (!r) return;
   if (r.from === 'reader') { rdStop(); currentPlan = r.id; currentItem = { d: r.d, i: r.i }; finishReaderItem(); }
   else completeItem(r.id, r.d, r.i);
 }
@@ -3828,7 +3838,8 @@ const JUMP_PAGES = 10;
 function erJump(page) {
   const from = RD.page; RD.page = clampN(page, 1, RD.total);
   document.getElementById('erText').innerHTML = erBodyHtml(); rdUpdate(); erFit();
-  if (Math.abs(RD.page - from) >= JUMP_PAGES && rdCanAsk()) { RD.askedGoal = true; setTimeout(() => askReadDone('reader', { from, to: RD.page }), 350); }
+  // Only a goal with a page range (milestone) asks, and only when a jump (contents, bookmark, search) lands outside today's pages. Once per session
+  if (RD.mode === 'milestone' && RD.type === EB && (RD.page < RD.p0 || RD.page > RD.pEnd) && !RD.askedGoal && rdCanAsk()) { RD.askedGoal = true; setTimeout(() => { if (rdCanAsk()) askReadDone('reader', { from, to: RD.page }); }, 350); }
 }
 function erToc() {
   closeSheets();
@@ -4311,6 +4322,7 @@ function openSheet(id) {
   document.getElementById(id).classList.add('active');
 }
 function closeSheets() {
+  { const d = document.getElementById('readDoneDlg'); if (d) d.hidden = true; }
   document.getElementById('sheetBackdrop').classList.remove('active');
   document.querySelectorAll('.sheet').forEach(s => s.classList.remove('active'));
 }
