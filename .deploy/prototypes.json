@@ -52,5 +52,25 @@
       "#app-store",
       "#google-play"
     ]
+  },
+  "dbd-45-version-a": {
+    "artifact": "https://claude.ai/artifact/N58JfycipUfdapQTV2FxgQ",
+    "title": "DBD-45 Bookshelf gifting ad, version A",
+    "entry": "index.html",
+    "plain": true,
+    "qa_routes": [
+      "#",
+      "#/info/gift-a-subscription"
+    ]
+  },
+  "dbd-45-version-b": {
+    "artifact": "https://claude.ai/artifact/8wxbo48nMWs8GQpjWGUAvh",
+    "title": "DBD-45 Bookshelf gifting ad, version B",
+    "entry": "index.html",
+    "plain": true,
+    "qa_routes": [
+      "#",
+      "#/info/gift-a-subscription"
+    ]
   }
 }
