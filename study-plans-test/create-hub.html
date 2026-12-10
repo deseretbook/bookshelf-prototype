@@ -1060,6 +1060,13 @@ html, body { height: 100%; margin: 0; }
   pointer-events: none; /* a hidden or showing toast never blocks a tap */
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* Reader goal banner: same look as the bookmark banner, with the My Goals clipboard in Bookshelf+ orange */
+.goal-toast { position: absolute; left: 16px; right: 16px; bottom: 112px; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 28px; background: rgba(244,244,244,0.88); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: 0 8px 40px rgba(0,0,0,0.16), inset 0 0 0 0.5px rgba(255,255,255,0.7); color: #1a1a1a; opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; z-index: 60; pointer-events: none; }
+.goal-toast.show { opacity: 1; transform: translateY(0); }
+.goal-toast svg { width: 30px; height: 30px; flex: none; color: #E8832A; }
+.goal-toast b { display: block; font: 600 17px/22px var(--ios-font); letter-spacing: -0.4px; }
+.goal-toast span { display: block; font: 400 15px/20px var(--ios-font); letter-spacing: -0.24px; color: #3c3c43; }
+.er-pill button.rd-goal-ico { color: #E8832A; }
 
 /* Empty state */
 .empty-state {
@@ -2241,6 +2248,7 @@ html, body { height: 100%; margin: 0; }
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
+  <div class="goal-toast" id="goalToast" role="status" aria-live="polite"></div>
 
   <!-- Android: floating action button on the My Goals tab -->
   <button class="ai-fab" id="aiFab" hidden onclick="startCreate()" aria-label="Create a goal with AI, beta"><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Create<span class="beta-chip">Beta</span></button>
@@ -3678,6 +3686,7 @@ const RDI = {
   hl: rdIco('<path d="M14.5 4.5l5 5L10 19l-5 1 1-5z"/><path d="M4 22h8"/>'),
   aa: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="1" y="19" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="17" fill="currentColor">A</text><text x="13" y="19" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="12" fill="currentColor">A</text></svg>',
   bm: rdIco('<path d="M7 4h10v16l-5-4-5 4z"/>'),
+  goal: rdIco(PLAN_PATH),
   bmf: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>',
   search: rdIco('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', 2),
   more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
@@ -3844,7 +3853,7 @@ function rdPlanLinkHtml() {
   return `<button class="rd-plan" onclick="rdToPlan()" aria-label="This content is in your goal ${esc(RD.plan.title)}. Continue goal"><svg class="rpl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg><span class="rpl-t">In your goal · ${esc(RD.plan.title)}</span><span class="rpl-go">Continue goal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>`;
 }
 function rdUpdate() {
-  if (!RD.reached && RD.counting && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; }
+  if (!RD.reached && RD.counting && RD.mode !== 'plain' && rdFrac() >= 1) { RD.reached = true; if (RD.type === EB && isPremium() && currentScreen === 'ereader') rdGoalToast(); }
   const g = document.getElementById('rdGoal'); if (g) { g.className = 'rd-goal pill' + (RD.mode !== 'plain' && RD.counting && (RD.reached || rdFrac() >= 1) ? ' done' : ''); g.innerHTML = rdGoalHtml(); g.hidden = RD.mode === 'plain' || (RD.eligible && !RD.counting && RD.ask); }
   if (RD.type === EB) {
     const a = document.getElementById('erPg');
@@ -3884,9 +3893,18 @@ function rdToPlan() {
 }
 function rdTogglePause() { RD.paused = !RD.paused; rdUpdate(); }
 function rdToast(t) { showToast(t); }
+let goalToastTimer;
+function rdGoalToast(tap) {
+  const el = document.getElementById('goalToast'); if (!el || RD.mode === 'plain') return;
+  const done = RD.reached || rdFrac() >= 1, span = RD.type === EB ? (RD.mode === 'timed' ? `${RD.goalMin} min today` : RD.pEnd > RD.p0 ? `Pages ${RD.p0}–${RD.pEnd}` : `Page ${RD.p0}`) : '';
+  const head = done ? 'Goal completed' : "Today's goal", sub = done ? `${span} · you completed today's goal` : `${span} · ${rdGoalText(false)}`;
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg><div><b>${head}</b><span>${sub}</span></div>`;
+  el.classList.add('show'); clearTimeout(goalToastTimer); goalToastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
 function rdTopHtml(kind) {
   const tools = [['toc', 'Table of contents'], ['hl', 'Highlight'], ['aa', 'Text size'], ['bm', 'Bookmark'], ['search', 'Search'], ['more', 'More']];
-  if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button aria-label="${l}" onclick="${({ more: 'rdMore()', toc: 'erToc()', bm: 'erToc()' })[k] || `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
+  if (kind === 'er' && RD.mode !== 'plain' && isPremium()) tools.splice(4, 0, ['goal', 'Reading goal']); // Bookshelf+ only, next to the bookmark
+  if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button${k === 'goal' ? ' class="rd-goal-ico"' : ''} aria-label="${l}" onclick="${({ more: 'rdMore()', toc: 'erToc()', bm: 'erToc()', goal: 'rdGoalToast(true)' })[k] || `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
   return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Back to goal"><svg class="nbv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><span class="pl-sp"></span><button class="glass er-circle share" aria-label="Share" onclick="rdToast('Share')">${RDI.share}</button><div class="glass er-pill pl-pill" role="toolbar" aria-label="Player tools">${[['dl', 'Download'], ['info', 'Details'], ['gear', 'Settings']].map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
 }
 
