@@ -50,9 +50,9 @@
         h("div", { className: "tp-copy" },
           h(Logo),
           
-          h("h1", { className: "tp-h" }, b ? "Gift a whole library" : "Can’t pick one book? Gift them all."),
-          b ? h("p", { className: "tp-sub" }, "Endless stories with unlimited access to our entire library of gospel and clean fiction audiobooks and eBooks. ", h("strong", null, h("span", { style: { whiteSpace: "nowrap" } }, "3-12 months"), " gift subscriptions of Bookshelf Plus now available.")) : null,
-          h(Button, { size: b ? "lg" : "md", variant: b ? "inverse" : undefined, onClick: function (e) { e.stopPropagation(); open(); } }, b ? "Gift Now" : "Shop Now")),
+          h("h1", { className: "tp-h" }, b ? "Give 4000+ Gospel & Clean Fiction Audiobooks and eBooks" : "Can’t pick one book? Gift them all."),
+          h(Button, { size: "md", className: b ? "tp-gift-cta" : undefined, onClick: function (e) { e.stopPropagation(); open(); } }, b ? "Gift Now" : "Shop Now"),
+          b ? h("p", { className: "tp-sub tp-sub-after" }, "3, 6, 12 months gift subscriptions now available.") : null),
         b
           ? null
           : h("div", { className: "tp-art tp-art-a", "aria-hidden": "true" }, giftCard("6 months", 0), giftCard("12 months", 1))));

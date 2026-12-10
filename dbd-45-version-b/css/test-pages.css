@@ -134,7 +134,7 @@ html:not(#_):not(#_) .gg .db-sc,html:not(#_):not(#_) .gg [class*="subcategory"]{
 .gg-eb{font:600 12px/1.2 var(--db-font-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--db-teal-700)}
 
 /* Gifting ad, version B: a full-width main hero over the supplied imagery (cards at the corners, open space in the middle for the copy) */
-.tp-gift-b{margin:0;border-radius:0;box-shadow:none;background:#6f9a74 linear-gradient(rgba(64,100,72,.28),rgba(64,100,72,.28)),url(../assets/bookshelf-gift/hero-mobile.jpg) center/cover no-repeat;background-image:linear-gradient(rgba(64,100,72,.28),rgba(64,100,72,.28)),url(../assets/bookshelf-gift/hero-mobile.jpg);background-size:auto,175% auto;background-position:center,center 52%;background-repeat:no-repeat;min-height:min(132vw,700px);display:flex;align-items:center;color:var(--db-white)}
+.tp-gift-b{margin:0;border-radius:0;box-shadow:none;background:#6f9a74 url(../assets/bookshelf-gift/hero-mobile.jpg) center/cover no-repeat;background-image:url(../assets/bookshelf-gift/hero-mobile.jpg);background-size:160% auto;background-position:center 50%;background-repeat:no-repeat;min-height:min(138vw,740px);display:flex;align-items:center;color:var(--db-white)}
 .tp-gift-b .tp-in{width:100%;justify-content:center;padding:28px 16px;min-height:0}
 .tp-gift-b .tp-copy{align-items:center;text-align:center;max-width:none;gap:12px;flex:0 0 auto;margin:0 auto}
 .tp-gift-b .tp-h,.tp-gift-b .tp-sub,.tp-gift-b .tp-kick{color:var(--db-white);text-shadow:0 1px 14px rgba(40,70,48,.35)}
@@ -142,12 +142,14 @@ html:not(#_):not(#_) .gg .db-sc,html:not(#_):not(#_) .gg [class*="subcategory"]{
 .tp-gift-b .tp-logo{background-color:var(--db-white);width:clamp(150px,42vw,200px)}
 .tp-gift-b .tp-copy{gap:8px}
 .tp-gift-b .tp-sub{font-size:clamp(16px,4.6vw,20px);line-height:1.4;max-width:none}
-.tp-gift-b .tp-h{font-size:clamp(30px,9.8vw,52px)}
+.tp-gift-b .tp-h{font-size:clamp(28px,8vw,42px);white-space:normal;text-wrap:balance;line-height:1.1}
+.tp-gift-b .tp-sub.tp-sub-after{font-weight:700;font-size:clamp(13px,3.6vw,15px);margin-top:4px}
 @media (min-width:900px){
 .tp-gift-b{background-image:url(../assets/bookshelf-gift/hero-desktop.jpg);background-size:cover;background-repeat:no-repeat;background-position:center;align-items:center;aspect-ratio:auto;height:clamp(460px,36vw,640px);max-height:none;min-height:0;margin:0}
 .tp-gift-b .tp-in{flex-direction:column;justify-content:center;align-items:center;padding:32px 56px;min-height:0}
-.tp-gift-b .tp-copy{max-width:760px;gap:18px}
-.tp-gift-b .tp-h{font-size:clamp(50px,5.4vw,76px)}
+.tp-gift-b .tp-copy{max-width:900px;gap:18px}
+.tp-gift-b .tp-h{font-size:clamp(40px,4vw,56px);white-space:normal;text-wrap:balance;max-width:640px;margin-inline:auto}
+.tp-gift-b .tp-sub.tp-sub-after{font-weight:700;font-size:clamp(15px,1.4vw,18px)}
 .tp-gift-b .tp-logo{width:clamp(200px,19vw,260px)}
 .tp-gift-b .tp-sub{display:block;max-width:650px;font-size:clamp(19px,1.9vw,26px);font-weight:500;line-height:1.45;text-wrap:pretty}
 .tp-gift-b .tp-sub strong{font-weight:700}
@@ -162,3 +164,6 @@ html:not(#_):not(#_) .gg .db-sc,html:not(#_):not(#_) .gg [class*="subcategory"]{
 /* Gifting ad (A and B): the Bookshelf+ band under the main hero is hidden */
 html.db-test-ad section.band:has([aria-label="Subscribe now to Bookshelf Plus"]){display:none}
 
+
+/* Gifting ad B: the Gift Now button is the Bookshelf page's orange primary button */
+.tp-gift-b .tp-gift-cta{background:var(--db-orange-400)!important;color:var(--db-white)!important;border:0!important;height:48px!important;padding:0 32px!important;font-size:calc(var(--db-text-label) + 2px)!important;min-width:0!important;width:fit-content!important}
