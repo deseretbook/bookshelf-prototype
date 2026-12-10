@@ -5823,7 +5823,7 @@ function bkRenderFormats() {
 }
 const EB_K = 'EB';
 function bkSheetPick(f) { bkSheetFmt = f; bkRenderFormats(); }
-function bkPickFormat() { bookDraft.book = bkPending; bookDraft.format = bkSheetFmt; closeSheets(); bkRefresh(); }
+function bkPickFormat() { bookDraft.book = bkPending; bookDraft.format = bkSheetFmt; closeSheets(); bkRefresh(); bkGoStep(2); } // the sheet's Continue goes straight to the form: a book in both formats takes one tap, not two
 
 /* Time: a stepper for minutes a day and a slider for days to finish. They are tied together */
 const FLD_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
