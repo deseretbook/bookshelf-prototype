@@ -6330,12 +6330,18 @@ if (libLike()) { setTabActive('home'); navigateTo('home'); }
   else navigateTo('home');
 })();
 window.addEventListener('hashchange', () => location.reload());
-/* progress-full.html: opens on the Progress page of a book goal that already has 12 days of reading history */
+/* progress-full.html: opens on Home with the two goals from the test tasks already made and started, each with reading history:
+   Q4  Believing Christ, eBook, Milestone      Q15  You Had Me at Bigfoot, audiobook, Timed */
 if (window.TEST_PROGRESS) {
-  resetCreate(); bookDraft.book = 1; bookDraft.format = 'EB'; bookDraft.goal = 'for'; bookDraft.minutes = 30; bookDraft.sched = newSched(); bookDraft.sched.endT = isoD(addDays(TODAY_DATE, 90));
-  bkSync(); aiPlan = generateBookPlan(bookDraft, 'bk-sample-' + BOOKS[1].id);
-  aiSave(true); // creates and starts the goal
-  fillSampleStats.quiet = true; fillSampleStats(); fillSampleStats.quiet = false;
-  navigateTo('stats', currentPlan);
+  const make = (bi, fmt, type, minutes) => {
+    resetCreate(); const d = bookDraft; d.book = bi; d.format = fmt; d.minutes = minutes; d.sched = newSched(); d.sched.type = type;
+    if (type === 'milestone') d.sched.end = isoD(addDays(TODAY_DATE, 14)); else d.sched.endT = isoD(addDays(TODAY_DATE, 90));
+    bkSync(); aiPlan = generateBookPlan(d, 'bk-sample-' + BOOKS[bi].id); aiSave(true); // creates and starts the goal
+    fillSampleStats.quiet = true; fillSampleStats(); fillSampleStats.quiet = false;
+  };
+  make(0, 'EB', 'milestone', 30);
+  make(3, 'AB', 'timed', 20);
+  lastCreatedId = null; resetCreate(); aiDraft = null; bookDraft = null;
+  setTabActive('home'); navigateTo('home'); document.getElementById('toast').classList.remove('show');
 }
 </script></body></html>
