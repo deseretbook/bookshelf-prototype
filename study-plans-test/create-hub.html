@@ -5958,7 +5958,7 @@ function bkControls() {
   const d = bookDraft, c = bookCalc(d), b = c.b;
   return bkPaneHtml();
 }
-const barsOn = () => hubLayout === 'cards' || createTypes !== 'choose'; // Option 1 (tabs) has no progress bars
+const barsOn = () => false; // the two-step progress bar was removed from the creation pages
 function bkStepper() {
   if (!barsOn()) return '';
   const n = bkStepN;
