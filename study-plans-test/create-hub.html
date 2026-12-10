@@ -5106,6 +5106,7 @@ function homePlanCard(id) {
 /* ---------- More actions for a plan you made: change start date, pause, delete ---------- */
 const pausedPlans = new Set(), pausedAt = {};
 const PM_ICON = {
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 000-3l-1-1a2.1 2.1 0 00-3 0L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
   date: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>',
@@ -5122,7 +5123,7 @@ function renderPlanMenu(view) {
     el.innerHTML = `<div class="sheet-title">Delete this goal?</div><div class="sheet-sub">“${esc(p.title)}” and your progress will be removed from your Library. This can’t be undone.</div><div class="sheet-actions"><button class="btn btn-primary" style="background:#B23A2E" onclick="deletePlan()">Delete goal</button><button class="btn btn-outline" onclick="closeSheets()">Keep goal</button></div>`;
   } else {
     el.innerHTML = `<div class="sheet-title">${esc(p.title)}</div>
-      <button class="pm-row" onclick="dpOpenPlan()">${PM_ICON.date}Change start date</button>
+      ${p.source === 'book' ? `<button class="pm-row" onclick="bkEditGoal()">${PM_ICON.edit}Edit goal</button>` : `<button class="pm-row" onclick="dpOpenPlan()">${PM_ICON.date}Change start date</button>`}
       ${isStarted(id) ? `<button class="pm-row" onclick="${paused ? 'resumePlan()' : 'pausePlan()'}">${paused ? PM_ICON.play : PM_ICON.pause}${paused ? 'Resume goal' : 'Pause goal'}</button>` : ''}
       <button class="pm-row danger" onclick="openPlanMenu('delete')">${PM_ICON.trash}Delete goal</button>`;
   }
@@ -5963,17 +5964,38 @@ function bkStepper() {
   const n = bkStepN;
   return `<div class="bk-prog" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="${n}" aria-label="Step ${n} of 2"><i class="on"></i><i class="${n >= 2 ? 'on' : ''}"></i></div>`;
 }
+/* Edit goal (book goals): the same form you made the goal with, filled in. Saving rebuilds the days and keeps your progress */
+let bkEdit = null; // id of the goal being edited, or null when making a new one
+function bkEditGoal() {
+  const id = currentPlan, p = PLANS[id]; if (!p || p.source !== 'book') return;
+  const i = BOOKS.findIndex(b => b.id === p.bookId); if (i < 0) return;
+  closeSheets(); resetCreate();
+  const sc = JSON.parse(JSON.stringify(p.sched || newSched())), timed = sc.type === 'timed';
+  bookDraft = { book: i, format: p.days[0][0][0] === EB ? 'EB' : 'AB', goal: timed ? 'for' : 'in', days: p.duration, minutes: p.timePerDay || 30, name: p.title !== BOOKS[i].title ? p.title : '', q: '', sched: sc };
+  bkEdit = id; aiStep = 'bookform'; bkStepN = 2; navigateTo('ai');
+}
+function bkEditCancel() { const id = bkEdit; bkEdit = null; aiDraft = null; bookDraft = null; navigateTo('detail', id); }
+function bkSaveEdit() {
+  const id = bkEdit, old = PLANS[id]; if (!old) return;
+  bkSync(); const np = generateBookPlan(bookDraft, id);
+  np.createdAt = old.createdAt; np.sched = JSON.parse(JSON.stringify(bookDraft.sched));
+  PLANS[id] = np; DAY_NOTES[id] = np._notes;
+  if (np.sched.remind) reminders[id] = fmt12(np.sched.time); else delete reminders[id];
+  if (isStarted(id)) startDates[id] = new Date(np.sched.start + 'T12:00:00');
+  bkEdit = null; aiDraft = null; bookDraft = null;
+  navigateTo('detail', id); showToast('Goal updated');
+}
 function bkGoStep(n) { if (n === 2 && bookDraft.book === null) return; bkStepN = n; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
 function bookFormHtml() {
   const d = bookDraft, chosen = d.book !== null;
   if (bkStepN === 2 && chosen) {
     const b = BOOKS[d.book];
-    return `<div class="ai-top"><button class="nb-back" onclick="bkGoStep(1)" aria-label="Back to book">${NB_CHEV}</button><div class="title">${d.format === 'AB' ? 'Listen to a book' : 'Read a book'}</div><span></span></div>
+    return `<div class="ai-top"><button class="nb-back" onclick="${bkEdit ? 'bkEditCancel()' : 'bkGoStep(1)'}" aria-label="${bkEdit ? 'Back to goal' : 'Back to book'}">${NB_CHEV}</button><div class="title">${bkEdit ? 'Edit goal' : d.format === 'AB' ? 'Listen to a book' : 'Read a book'}</div><span></span></div>
     <div class="ai-wrap">
-      ${bkStepper()}
-      <section class="step">${nameFieldHtml('bkName', d.name || b.title, b.title, 'bkName', 'bkNameClear')}<div class="bk-sel"><div class="bk-cover real">${bookImg(b.id)}</div><div class="bk-text"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><em class="bk-fmtline">${icon(d.format === 'EB' ? EB : AB, 'bk-fmt')}${FMT_NAME[d.format]} · ${hm(bookCalc(d).total)}</em></div><button class="ai-link" onclick="bkGoStep(1)">Change</button></div><div class="step-body">${bkControls()}</div></section>
+      ${bkEdit ? '' : bkStepper()}
+      <section class="step">${nameFieldHtml('bkName', d.name || b.title, b.title, 'bkName', 'bkNameClear')}<div class="bk-sel"><div class="bk-cover real">${bookImg(b.id)}</div><div class="bk-text"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><em class="bk-fmtline">${icon(d.format === 'EB' ? EB : AB, 'bk-fmt')}${FMT_NAME[d.format]} · ${hm(bookCalc(d).total)}</em></div>${bkEdit ? '' : '<button class="ai-link" onclick="bkGoStep(1)">Change</button>'}</div><div class="step-body">${bkControls()}</div></section>
     </div>
-    <div class="pd-cta"><button class="btn btn-primary" onclick="bkBuild()">Create goal</button></div>`;
+    <div class="pd-cta"><button class="btn btn-primary" onclick="${bkEdit ? 'bkSaveEdit()' : 'bkBuild()'}">${bkEdit ? 'Save changes' : 'Create goal'}</button></div>`;
   }
   return `${aiTop('Read a book', createTypes === 'choose' ? 'aiToChoose()' : '', false, 'Back')}
   <div class="ai-wrap">
@@ -6135,7 +6157,7 @@ const aiEmbedded = () => hubLayout === 'tabs' || createTypes !== 'choose'; // on
 function resetCreate() {
   aiDraft = { kind: 'lesson', text: '', days: 7, minutes: 10, mix: { AB: true, EB: true, M: true }, q: '', manualKind: false, kindOpen: false, mixOpen: false, sched: newSched() };
   bookDraft = { book: null, format: null, goal: 'for', days: 14, minutes: 30, name: '', q: '', sched: newSched() };
-  aiPlan = null; bookAll = false; bkStepN = 1; aiStepN = 1;
+  aiPlan = null; bookAll = false; bkStepN = 1; aiStepN = 1; bkEdit = null;
 }
 function createHubHtml() {
   const card = (fn, ico, title, beta, desc) => `<button class="ch-card" onclick="${fn}"><div class="ch-ico">${ico}</div><div class="ch-body"><b>${title}${beta ? ' <em class="beta-pill">Beta</em>' : ''}</b><span>${desc}</span></div><svg class="ch-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
