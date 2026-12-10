@@ -1067,6 +1067,9 @@ html, body { height: 100%; margin: 0; }
 .goal-toast b { display: block; font: 600 17px/22px var(--ios-font); letter-spacing: -0.4px; }
 .goal-toast span { display: block; font: 400 15px/20px var(--ios-font); letter-spacing: -0.24px; color: #3c3c43; }
 .er-pill button.rd-goal-ico { color: #E8832A; }
+.er-page p { position: relative; }
+.er-goalmark { position: absolute; left: -22px; top: 3px; width: 20px; height: 20px; color: #E8832A; z-index: 3; cursor: pointer; text-indent: 0; }
+.er-goalmark svg { width: 20px; height: 20px; display: block; }
 
 /* Empty state */
 .empty-state {
@@ -2304,6 +2307,13 @@ html, body { height: 100%; margin: 0; }
     <div class="tweak-seg row" id="tweakRdFrom">
       <button data-v="plan" onclick="setRdFrom('plan')">The plan page</button>
       <button data-v="library" onclick="setRdFrom('library')">Library (outside the plan)</button>
+    </div>
+  </div>
+  <div class="tweak-group">
+    <h4>E-reader goal marker</h4>
+    <div class="tweak-seg row" id="tweakGoalMark">
+      <button data-v="page" onclick="setGoalMark('page')">On the page</button>
+      <button data-v="bar" onclick="setGoalMark('bar')">In the toolbar</button>
     </div>
   </div>
   <div class="tweak-group">
@@ -3676,6 +3686,8 @@ function showReader(id, d, i) {
 const RD = {}; const rdPage = {}, rdPosMap = {}, rdSecs = {}, rdAskSeen = {};
 let rdFrom = 'plan'; // tweak: 'plan' (opened from the plan page) | 'library' (opened from the Library or Home, outside the plan)
 function setRdFrom(v) { rdFrom = v; renderTweaks(); }
+let goalMark = 'page'; // tweak: 'page' = a small clipboard in the margin of the page | 'bar' = an orange clipboard in the reader toolbar
+function setGoalMark(v) { goalMark = v; renderTweaks(); if (currentScreen === 'ereader') renderEreader(); }
 let rdHandle = null;
 const FN = n => Number(n).toLocaleString('en-US');
 const rdMode = p => p.source === 'book' ? (p.sched && p.sched.type === 'milestone' ? 'milestone' : 'timed') : p.source === 'ai' ? 'timed' : 'plain';
@@ -3903,7 +3915,7 @@ function rdGoalToast(tap) {
 }
 function rdTopHtml(kind) {
   const tools = [['toc', 'Table of contents'], ['hl', 'Highlight'], ['aa', 'Text size'], ['bm', 'Bookmark'], ['search', 'Search'], ['more', 'More']];
-  if (kind === 'er' && RD.mode !== 'plain' && isPremium()) tools.splice(4, 0, ['goal', 'Reading goal']); // Bookshelf+ only, next to the bookmark
+  if (kind === 'er' && goalMark === 'bar' && RD.mode !== 'plain' && isPremium()) tools.splice(4, 0, ['goal', 'Reading goal']); // Bookshelf+ only, next to the bookmark
   if (kind === 'er') return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Close book">${RDI.down}</button><div class="glass er-pill" role="toolbar" aria-label="Reader tools">${tools.map(([k, l]) => `<button${k === 'goal' ? ' class="rd-goal-ico"' : ''} aria-label="${l}" onclick="${({ more: 'rdMore()', toc: 'erToc()', bm: 'erToc()', goal: 'rdGoalToast(true)' })[k] || `rdToast('${l}')`}">${RDI[k]}</button>`).join('')}</div></div>`;
   return `<div class="er-top"><button class="glass er-circle" onclick="rdClose()" aria-label="Back to goal"><svg class="nbv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg></button><span class="pl-sp"></span><button class="glass er-circle share" aria-label="Share" onclick="rdToast('Share')">${RDI.share}</button><div class="glass er-pill pl-pill" role="toolbar" aria-label="Player tools">${[['dl', 'Download'], ['info', 'Details'], ['gear', 'Settings']].map(([k, l]) => `<button aria-label="${l}" onclick="rdToast('${l}')">${RDI[k]}</button>`).join('')}</div></div>`;
 }
@@ -3980,10 +3992,15 @@ function rdCreatePlan() {
 ['pointerup', 'pointercancel', 'touchend', 'mouseup', 'change'].forEach(ev => document.addEventListener(ev, () => { RD.scrubbing = false; }, true));
 
 /* ----- e-reader ----- */
+// A small clipboard in the left margin next to the text, once today's goal is reached (Bookshelf+ only). Tap it to see the goal again
+function erGoalMark() {
+  if (goalMark !== 'page' || !isPremium() || RD.type !== EB || RD.mode === 'plain' || !RD.counting || !(RD.reached || rdFrac() >= 1) || RD.page < RD.pEnd) return '';
+  return `<span class="er-goalmark" role="button" tabindex="0" aria-label="Goal reached" onclick="event.stopPropagation(); rdGoalToast(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg></span>`;
+}
 function erBodyHtml() {
   const pool = (RD.bk && BOOK_TEXT[RD.bk.id]) || RD_TEXT, p = RD.page, n = pool.length, a = (((p - 1) % RD.chSize) * 3) % n;
   const chNo = Math.floor((p - 1) / RD.chSize) + 1, first = (p - 1) % RD.chSize === 0; // the chapter title only opens the first page of a chapter; the other pages start with text
-  return (first ? `<h2 class="er-ch">Chapter ${chNo}</h2>` : '') + Array.from({ length: 6 }, (_, j) => `<p>${pool[(a + j) % n]}</p>`).join('');
+  return (first ? `<h2 class="er-ch">Chapter ${chNo}</h2>` : '') + Array.from({ length: 6 }, (_, j) => `<p>${j === 0 ? erGoalMark() : ''}${pool[(a + j) % n]}</p>`).join('');
 }
 function rdFit(root) { root.style.height = document.getElementById('screenContent').clientHeight + 'px'; root.style.overflow = 'hidden'; }
 function erFit() {
@@ -5041,6 +5058,7 @@ function renderTweaks() {
   document.querySelectorAll('#tweakTypes button').forEach(b => b.classList.toggle('selected', b.dataset.v === createTypes));
   document.querySelectorAll('#tweakTimer button').forEach(b => b.classList.toggle('selected', +b.dataset.v === timerSpeed));
   document.querySelectorAll('#tweakStats button').forEach(b => b.classList.toggle('selected', b.dataset.v === statsLayout));
+  document.querySelectorAll('#tweakGoalMark button').forEach(b => b.classList.toggle('selected', b.dataset.v === goalMark));
   document.querySelectorAll('#tweakRdFrom button').forEach(b => b.classList.toggle('selected', b.dataset.v === rdFrom));
   document.querySelectorAll('#tweakHubLayout button').forEach(b => b.classList.toggle('selected', b.dataset.v === hubLayout));
   document.querySelectorAll('#tweakAiForm button').forEach(b => b.classList.toggle('selected', b.dataset.v === aiFormVersion));
