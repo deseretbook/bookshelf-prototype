@@ -1685,7 +1685,7 @@ html, body { height: 100%; margin: 0; }
 .dlg-a.col { flex-direction: column; }
 .dlg-a.col button { flex: none; }
 .dlg-a.col #readDoneYes { order: -1; }
-.dlg-a.col button.q { border: none; background: none; color: var(--fg-secondary); font-weight: 500; }
+.dlg-a.col button.q { border: 1.5px solid var(--border); background: var(--bg-card); color: var(--fg); font-weight: 600; }
 .gt-add { }
 .bkd { padding: 8px 20px 24px; }
 .bkd-bar { display: flex; justify-content: space-between; margin-bottom: 8px; }
@@ -3925,7 +3925,7 @@ function askReadDone(src, jump) {
   if (jump) body = jump.to > RD.pEnd ? `You jumped to page ${jump.to}, past today's pages (${RD.p0}–${RD.pEnd}). If you read everything up to here, we'll mark the days you covered as done.` : `You went to page ${jump.to}, outside today's pages (${RD.p0}–${RD.pEnd}). Did you finish today's reading?`;
   else if (r.from === 'reader' && RD.type === EB && RD.mode !== 'plain' && (RD.reached || rdFrac() >= 1)) body = "You reached today's goal. Reaching the page count doesn't finish the day on its own. Tap the button when you're done.";
   document.getElementById('readDoneBody').textContent = body;
-  document.getElementById('readDoneYes').textContent = jump ? 'Yes' : 'Yes, I finished'; document.getElementById('readDoneNo').textContent = jump ? 'No' : 'Not yet';
+  document.getElementById('readDoneYes').textContent = jump ? 'Yes, I finished' : 'Yes, I finished'; document.getElementById('readDoneNo').textContent = 'Not yet'; document.getElementById('readDoneNo').hidden = !!jump; // a jump asks Yes or "No, take me back" (two Nos was confusing)
   document.getElementById('readDoneBack').hidden = !jump; document.getElementById('readDoneActions').classList.toggle('col', !!jump);
   document.getElementById('readDoneDlg').hidden = false;
 }
