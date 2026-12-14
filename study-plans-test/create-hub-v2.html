@@ -1474,6 +1474,7 @@ html, body { height: 100%; margin: 0; }
 .bkf-radio { width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #c6c6c8; flex: 0 0 auto; position: relative; }
 .bkf-row.on .bkf-radio { border-color: var(--accent); }
 .bkf-row.on .bkf-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+.bkf-act { font-style: normal; flex: 0 0 auto; min-width: 76px; text-align: center; padding: 8px 16px; border-radius: 100px; background: var(--accent); color: #fff; font: 600 15px/20px var(--ios-font); }
 .ai-infer { font-size: 13px; color: var(--fg-secondary); margin-top: 10px; line-height: 1.5; min-height: 20px; }
 .ai-infer b { color: var(--fg); }
 .ai-kchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -5956,8 +5957,8 @@ function bkRenderFormats() {
   // Same sheet as the format picker in the Library: glass close button, title and author, then one row per format. Here the trailing control is a radio button
   document.getElementById('bookFormatBody').innerHTML = `
     <div class="sh-bar"><button type="button" class="sh-x" onclick="closeSheets()" aria-label="Close">${SH_X}</button><div class="sh-t">${esc(b.title)}<span class="sh-s">${esc(b.author)}</span></div><span></span></div>
-    <p class="sheet-sub bkf-note">You have both formats. Pick the one for this goal.</p>
-    <div role="radiogroup" aria-label="Format">${b.fmts.map(f => `<button type="button" class="bkf-row ${f === bkSheetFmt ? 'on' : ''}" role="radio" aria-checked="${f === bkSheetFmt}" onclick="bkSheetPick('${f}'); bkPickFormat()"><div class="bkf-cover">${bookImg(b.id)}</div><div class="bkf-body"><div class="bkf-text"><b>${FMT_NAME[f]}</b><span><i class="fmt-c ${f === 'EB' ? 'eb' : 'ab'}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</i> · ${bkProg(b, f)}</span></div><i class="bkf-radio" aria-hidden="true"></i></div></button>`).join('')}</div>
+    <p class="sheet-sub bkf-note">Which format is this goal for?</p>
+    <div role="group" aria-label="Format">${b.fmts.map(f => `<button type="button" class="bkf-row" aria-label="${f === 'EB' ? 'Read' : 'Listen'}: ${FMT_NAME[f]}" onclick="bkSheetPick('${f}'); bkPickFormat()"><div class="bkf-cover">${bookImg(b.id)}</div><div class="bkf-body"><div class="bkf-text"><b>${FMT_NAME[f]}</b><span><i class="fmt-c ${f === 'EB' ? 'eb' : 'ab'}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</i> · ${bkProg(b, f)}</span></div><em class="bkf-act">${f === 'EB' ? 'Read' : 'Listen'}</em></div></button>`).join('')}</div>
 `;
 }
 const EB_K = 'EB';
