@@ -18,6 +18,8 @@
     "entry": "index.html",
     "plain": true,
     "qa_routes": [
+      "#gifting-banner-mobile",
+      "#gifting-banner-rerun",
       "#cart-drawer-mobile",
       "#bookshelf-cancellation",
       "#bookshelf-ab-mobile",

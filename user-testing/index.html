@@ -33,6 +33,11 @@
     .ut-pt-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 16px; padding: 18px 20px 20px !important; }
   }
 
+  .ut-qrow + .ut-qrow { border-top: 1px solid #e3e3e8; }
+  @media (max-width: 640px) {
+    .ut-qrow { grid-template-columns: minmax(0, 1fr) !important; padding: 14px 16px !important; }
+  }
+
   /* Tablet: stack the overview so the title has the full width */
   @media (max-width: 1100px) {
     .ut-overview { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; padding: 56px 0 48px !important; }
@@ -274,20 +279,18 @@
       <div style="display: grid; gap: 28px">
         <sc-for list="{{ shown }}" as="f" hint-placeholder-count="4">
           <div id="{{ f.anchor }}" class="ut-finding" style="scroll-margin-top: 80px; background: #ffffff; border-radius: 24px; padding: 36px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.04)">
-            <div class="ut-fhead" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap">
-              <div style="min-width: 0; flex: 1">
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0071e3">{{ f.theme }}</div>
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #8e8e93; margin-top: 18px">Asked</div>
-                <h3 class="ut-fq" style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.3; letter-spacing: -0.025em; margin: 8px 0 0; color: #1d1d1f; max-width: 62ch; text-wrap: pretty">{{ f.question }}</h3>
-                <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 14px; max-width: 74ch">
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8e8e93; white-space: nowrap">{{ f.id }}</span>
-                  <p style="font-size: 15px; line-height: 1.55; margin: 0; color: #6e6e73; text-wrap: pretty">{{ f.statement }}</p>
-                </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0071e3">{{ f.task }}</div>
+            <div class="ut-fhead" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 18px">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; max-width: 74ch">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #8e8e93">{{ f.idLabel }}</span>
+                <p style="font-size: 15px; font-weight: 500; line-height: 1.55; margin: 0; color: #3a3a3c; text-wrap: pretty">{{ f.statement }}</p>
               </div>
-              <div style="padding-top: 2px">
+              <div style="flex: none">
                 <span style="{{ f.badgeStyle }}">{{ f.verdictLabel }}</span>
               </div>
             </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #8e8e93; margin-top: 20px">Question</div>
+            <h3 class="ut-fq" style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.3; letter-spacing: -0.025em; margin: 8px 0 0; color: #1d1d1f; max-width: 62ch; text-wrap: pretty">{{ f.question }}</h3>
 
             <sc-if value="{{ f.hasDesign }}" hint-placeholder-val="{{ true }}">
             <div style="margin-top: 24px; border: 1px solid #e8e8ed; border-radius: 16px">
@@ -326,16 +329,30 @@
             </sc-if>
 
             <sc-if value="{{ showQuotes }}" hint-placeholder-val="{{ true }}">
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin-top: 28px">
+              <sc-if value="{{ f.splitVersions }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 28px">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #8e8e93">Answers for</div>
+                  <div role="group" aria-label="Show answers for" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 280px); padding: 4px; border-radius: 999px; background: #f0f0f3">
+                    <span aria-hidden="true" style="{{ f.answerIndicatorStyle }}"></span>
+                    <sc-for list="{{ f.answerTabs }}" as="at" hint-placeholder-count="2">
+                      <button type="button" onClick="{{ at.onClick }}" aria-pressed="{{ at.pressed }}" style="{{ at.style }}">{{ at.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+              <div class="ut-qlist" style="{{ f.quotesGridStyle }}">
                 <sc-for list="{{ f.quotes }}" as="q" hint-placeholder-count="3">
-                  <div style="background: #f5f5f7; border-radius: 16px; padding: 22px">
-                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap">
-                      <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: #6e6e73; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ q.who }}</div>
+                  <div class="ut-qrow" style="display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px 24px; padding: 16px 22px; align-items: start">
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding-top: 2px">
+                      <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: #6e6e73; white-space: nowrap">{{ q.who }}</div>
                       <sc-if value="{{ q.hasOrder }}" hint-placeholder-val="{{ false }}">
-                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #1d1d1f; background: #ffffff; border: 1px solid #e0e0e5; border-radius: 999px; padding: 4px 9px; white-space: nowrap; flex: none">{{ q.order }}</div>
+                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: #1d1d1f; background: #ffffff; border: 1px solid #e0e0e5; border-radius: 999px; padding: 3px 8px; white-space: nowrap; flex: none">{{ q.order }}</div>
+                      </sc-if>
+                      <sc-if value="{{ q.hasVersion }}" hint-placeholder-val="{{ false }}">
+                        <span style="display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #0058b0; background: rgba(0, 113, 227, 0.1); border-radius: 6px; padding: 3px 7px; white-space: nowrap">{{ q.version }}</span>
                       </sc-if>
                     </div>
-                    <p style="font-size: 16px; line-height: 1.55; color: #1d1d1f; margin: 14px 0 0; text-wrap: pretty">{{ q.text }}</p>
+                    <p style="font-size: 16px; line-height: 1.55; color: #1d1d1f; margin: 0; text-wrap: pretty">{{ q.text }}</p>
                   </div>
                 </sc-for>
               </div>
@@ -381,6 +398,9 @@
                             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; border-radius: 999px; padding: 4px 9px; white-space: nowrap; color: #1d1d1f; background: #ffffff; border: 1px solid #e0e0e5; flex: none">{{ q.order }}</div>
                           </sc-if>
                         </div>
+                        <sc-if value="{{ q.hasVersion }}" hint-placeholder-val="{{ false }}">
+                          <div style="margin: -2px 0 10px"><span style="display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #0058b0; background: rgba(0, 113, 227, 0.1); border-radius: 6px; padding: 4px 8px; white-space: nowrap">{{ q.version }}</span></div>
+                        </sc-if>
                         <p style="font-size: 15px; line-height: 1.5; color: #1d1d1f; margin: 0; text-wrap: pretty">{{ q.text }}</p>
                       </div>
                     </sc-for>
@@ -970,28 +990,28 @@ const AB_P = { 1: 'Matthew, 45 M', 2: 'Brooke, 37 F', 3: 'Danielle, 37 F', 4: 'R
 const AB_PARTICIPANTS = [
   { name: 'Matthew', line: '45, Male \u00b7 P1 \u00b7 Test 6180069A \u00b7 Order AB', facts: [
     { label: 'Household', value: 'Married \u00b7 3 children (17, 16, 10)' },
-    { label: 'Faith affiliation', value: 'Christian \u2014 screener requirement, not restated on camera' },
+    { label: 'Faith affiliation', value: 'Christian (screener requirement)' },
     { label: 'Work', value: 'Law Practice \u00b7 Legal \u00b7 Senior \u00b7 Employed full-time' },
     { label: 'Household income', value: '$150,000\u2013$174,999' },
     { label: 'Test setup', value: 'Android \u00b7 Samsung SM-S928U \u00b7 Average web expertise' }
   ] },
   { name: 'Brooke', line: '37, Female \u00b7 P2 \u00b7 Test 6180069B \u00b7 Order BA', facts: [
     { label: 'Household', value: 'Married \u00b7 2 children (8, 6)' },
-    { label: 'Faith affiliation', value: 'Christian \u2014 screener requirement, not restated on camera' },
+    { label: 'Faith affiliation', value: 'Christian (screener requirement)' },
     { label: 'Work', value: 'Education Management \u00b7 Homemaker / stay-at-home parent' },
     { label: 'Household income', value: '$80,000\u2013$99,999' },
     { label: 'Test setup', value: 'iOS \u00b7 iPhone 16 \u00b7 Advanced web expertise' }
   ] },
   { name: 'Danielle', line: '37, Female \u00b7 P3 \u00b7 Test 6180069E \u00b7 Order AB', facts: [
     { label: 'Household', value: 'Married \u00b7 3 children (5, 4, 2)' },
-    { label: 'Faith affiliation', value: 'Christian \u2014 screener requirement, not restated on camera' },
+    { label: 'Faith affiliation', value: 'Christian (screener requirement)' },
     { label: 'Work', value: 'Writing and Editing \u00b7 Marketing \u00b7 Manager \u00b7 Employed part-time' },
     { label: 'Household income', value: '$150,000\u2013$174,999' },
     { label: 'Test setup', value: 'iOS \u00b7 iPhone 17 \u00b7 Average web expertise' }
   ] },
   { name: 'Renee', line: '41, Female \u00b7 P4 \u00b7 Test 6180069F \u00b7 Order BA', facts: [
     { label: 'Household', value: 'Married \u00b7 1 child (9)' },
-    { label: 'Faith affiliation', value: 'Christian \u2014 screener requirement, not restated on camera' },
+    { label: 'Faith affiliation', value: 'Christian (screener requirement)' },
     { label: 'Work', value: 'Health, Wellness and Fitness \u00b7 Consulting \u00b7 Owner \u00b7 Self-employed' },
     { label: 'Household income', value: '$20,000\u2013$39,999' },
     { label: 'Test setup', value: 'Android \u00b7 Motorola Edge Plus (2022) \u00b7 Average web expertise' }
@@ -1132,21 +1152,21 @@ const HT_P = { 1: 'Jessica, 35 F', 2: 'Krista, 34 F', 3: 'Janine, 44 F' };
 const HT_PARTICIPANTS = [
   { name: 'Jessica', line: '35, Female \u00b7 P1 \u00b7 Test 6189921A', facts: [
     { label: 'Household', value: 'Married four years \u00b7 2 children' },
-    { label: 'Faith affiliation', value: 'Christian, stated on camera' },
+    { label: 'Faith affiliation', value: 'Christian' },
     { label: 'Work', value: 'Retail \u00b7 Self-employed \u00b7 1 employee' },
     { label: 'Household income', value: '$40,000\u2013$59,999' },
     { label: 'Test setup', value: 'Android 16 \u00b7 Samsung SM-S938U \u00b7 Advanced web expertise' }
   ] },
   { name: 'Krista', line: '34, Female \u00b7 P2 \u00b7 Test 6189921C', facts: [
     { label: 'Household', value: 'Married \u00b7 has children, ages not given' },
-    { label: 'Faith affiliation', value: 'RLDS, stated on camera' },
+    { label: 'Faith affiliation', value: 'RLDS' },
     { label: 'Work', value: 'Market Research \u00b7 Entry-level \u00b7 Employed part-time' },
     { label: 'Household income', value: '$60,000\u2013$79,999' },
     { label: 'Test setup', value: 'iOS 26.6.1 \u00b7 iPhone 16 \u00b7 Average web expertise' }
   ] },
   { name: 'Janine', line: '44, Female \u00b7 P3 \u00b7 Test 6189921E', facts: [
     { label: 'Household', value: 'Married \u00b7 2 children (8 F, 5 M)' },
-    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints, stated on camera' },
+    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints' },
     { label: 'Work', value: 'Entertainment \u00b7 Education \u00b7 Manager \u00b7 Self-employed' },
     { label: 'Household income', value: '$60,000\u2013$79,999' },
     { label: 'Test setup', value: 'iOS 26.6.1 \u00b7 iPhone 16 \u00b7 Average web expertise' }
@@ -1226,28 +1246,28 @@ const PENDING_CARD = (n, test) => ({ name: 'P' + n + ' \u00b7 Pending', line: 'T
 const BM_PARTICIPANTS = [
   { name: 'Jason', line: '47, Male · P1 · Test 6206238A · Order AB', facts: [
     { label: 'Household', value: 'Married · 4 sons (17, 15, 12, 6)' },
-    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints, stated on camera' },
+    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Libby, Deseret Book' },
     { label: 'Work', value: 'Computer software · Support' },
     { label: 'Test setup', value: 'iOS 26.6.2 · iPhone 13 · Average web expertise' }
   ] },
   { name: 'Robert', line: '57, Male · P2 · Test 6209072B · Order AB', facts: [
     { label: 'Household', value: 'Married · 2 children (panel lists a son, 14, and a daughter, 10)' },
-    { label: 'Faith affiliation', value: 'Catholic, stated on camera' },
+    { label: 'Faith affiliation', value: 'Catholic' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Libby, Scribd' },
     { label: 'Work', value: 'Program development · Self-employed consultant' },
     { label: 'Test setup', value: 'iOS · iPhone 13 · Average web expertise' }
   ] },
   { name: 'Richard', line: '49, Male · P3 · Test 6209072H · Order BA', facts: [
     { label: 'Household', value: 'Married · 2 daughters (panel lists 14 and 10)' },
-    { label: 'Faith affiliation', value: 'Protestant, stated on camera' },
+    { label: 'Faith affiliation', value: 'Protestant' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Libby, Scribd' },
     { label: 'Work', value: 'Construction · Purchasing manager' },
     { label: 'Test setup', value: 'iOS · iPhone XS Max · Advanced web expertise' }
   ] },
   { name: 'Josh', line: '41, Male · P4 · Test 6209072I · Order BA', facts: [
     { label: 'Household', value: 'Married · 2 daughters (panel lists 17 and 11)' },
-    { label: 'Faith affiliation', value: 'Christian, stated on camera' },
+    { label: 'Faith affiliation', value: 'Christian' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Libby, Scribd, Bookshelf+' },
     { label: 'Work', value: 'Education management · Operations director' },
     { label: 'Test setup', value: 'Android · Pixel 10 Pro XL · Advanced web expertise' }
@@ -1257,28 +1277,28 @@ const BM_PARTICIPANTS = [
 const BD_PARTICIPANTS = [
   { name: 'Christie', line: '46, Female \u00b7 P1 \u00b7 Test 6206550B \u00b7 Order AB', facts: [
     { label: 'Household', value: 'Married \u00b7 1 daughter (13)' },
-    { label: 'Faith affiliation', value: 'None, stated on camera \u00b7 Mother-in-law is a Latter-day Saint' },
+    { label: 'Faith affiliation', value: 'None \u00b7 Mother-in-law is a Latter-day Saint' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Scribd' },
     { label: 'Work', value: 'Accounting \u00b7 Senior' },
     { label: 'Test setup', value: 'Windows 10 \u00b7 Chrome \u00b7 1368\u00d7912 \u00b7 Average web expertise' }
   ] },
   { name: 'Gina', line: '50, Female \u00b7 P2 \u00b7 Test 6206550F \u00b7 Order BA', facts: [
     { label: 'Household', value: 'Married \u00b7 3 children (panel lists a son, 16)' },
-    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints, stated on camera' },
+    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Libby, Scribd, Deseret Book, Bookshelf+' },
     { label: 'Work', value: 'Automotive \u00b7 Administrative, entry-level' },
     { label: 'Test setup', value: 'Windows 10 \u00b7 Chrome \u00b7 1536\u00d7864 \u00b7 Average web expertise' }
   ] },
   { name: 'Elena', line: '46, Female \u00b7 P3 \u00b7 Test 6208510D \u00b7 Order AB', facts: [
     { label: 'Household', value: 'Married 21 years \u00b7 2 children (20 and 12)' },
-    { label: 'Faith affiliation', value: 'Catholic, stated on camera' },
+    { label: 'Faith affiliation', value: 'Catholic' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited \u00b7 Subscribes to Audible' },
     { label: 'Work', value: 'Information technology \u00b7 Manager' },
     { label: 'Test setup', value: 'Windows 10 \u00b7 Chrome \u00b7 1920\u00d71080 \u00b7 Advanced web expertise' }
   ] },
   { name: 'Matt', line: '44, Male \u00b7 P4 \u00b7 Test 6208510E \u00b7 Order BA', facts: [
     { label: 'Household', value: 'Married \u00b7 Has children' },
-    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints, stated on camera' },
+    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints' },
     { label: 'Services known', value: 'Audible, Kindle Unlimited, Libby, Scribd, Deseret Book, Bookshelf+' },
     { label: 'Work', value: 'Warehousing \u00b7 Operations manager' },
     { label: 'Test setup', value: 'Windows 10 \u00b7 Chrome \u00b7 1366\u00d7768 \u00b7 Average web expertise' }
@@ -1459,28 +1479,28 @@ const CX_P = { 1: 'Brad, 51 M', 2: 'Mindy, 48 F', 3: 'Victor, 47 M', 4: 'Megan, 
 const CX_PARTICIPANTS = [
   { name: 'Brad', line: '51, Male · P1 · Test 6260525A', facts: [
     { label: 'Household', value: 'Married · 4 children (panel lists a daughter, 15)' },
-    { label: 'Faith affiliation', value: 'Protestant, stated on camera' },
+    { label: 'Faith affiliation', value: 'Protestant' },
     { label: 'Household income', value: '$200,000+' },
     { label: 'Work', value: 'Education management · Education' },
     { label: 'Test setup', value: 'iOS 27.2 · iPhone · Average web expertise' }
   ] },
   { name: 'Mindy', line: '48, Female · P2 · Test 6260525B', facts: [
     { label: 'Household', value: 'Married · 2 children (panel lists a daughter, 15)' },
-    { label: 'Faith affiliation', value: 'Lutheran, stated on camera' },
+    { label: 'Faith affiliation', value: 'Lutheran' },
     { label: 'Household income', value: '$150,000 – $174,999' },
     { label: 'Work', value: 'Retail · Arts and design, manager' },
     { label: 'Test setup', value: 'iOS 26.5.2 · iPhone 16 Pro · Average web expertise' }
   ] },
   { name: 'Victor', line: '47, Male · P3 · Test 6260525C', facts: [
     { label: 'Household', value: 'Married · 3 children (panel lists two sons, 10 and 14)' },
-    { label: 'Faith affiliation', value: 'Christian, stated on camera' },
+    { label: 'Faith affiliation', value: 'Christian' },
     { label: 'Household income', value: '$200,000+' },
     { label: 'Work', value: 'Computer software · IT director' },
     { label: 'Test setup', value: 'iOS 18.3.2 · iPhone 13 · Advanced web expertise' }
   ] },
   { name: 'Megan', line: '45, Female · P4 · Test 6260525D', facts: [
     { label: 'Household', value: 'Married · 3 children (18, 16, 15)' },
-    { label: 'Faith affiliation', value: 'Catholic, stated on camera' },
+    { label: 'Faith affiliation', value: 'Catholic' },
     { label: 'Household income', value: '$200,000+' },
     { label: 'Work', value: 'Government administration · IT, senior' },
     { label: 'Test setup', value: 'iOS 26.5 · iPhone 15 Pro · Advanced web expertise' }
@@ -1613,33 +1633,555 @@ const CX_NEXT_STEPS = [
     body: 'Add 1–5 ease and confidence scales, a “would you come back?” question and a refund question, so H-05, H-09, H-11 and H-12 can be scored against their thresholds.', refs: 'H-09, H-10' }
 ];
 
+// Which version a quote is about, shown on its card (A/B studies that tag quotes with v).
+const QUOTE_VERSION = { A: 'Version A', B: 'Version B', AB: 'Both versions' };
+
+const GR_P = { 1: 'Molly, 61 F', 2: 'Ra, 41 F', 3: 'Jennifer, 44 F', 4: 'Joseph, 46 M', 5: 'Anik, 41 M', 6: 'Dustin, 47 M', 7: 'Mandy, 49 F' };
+
+const GR_PARTICIPANTS = [
+  { name: 'Molly', line: '61, Female · P1 · Test 6294929B · Order BA', facts: [
+    { label: 'Household', value: 'Married 35 years' },
+    { label: 'Faith affiliation', value: 'Presbyterian' },
+    { label: 'Household income', value: '$175,000 – $199,999' },
+    { label: 'Work', value: 'Arts and crafts · Arts and design, entry-level · Employed part-time' },
+    { label: 'Test setup', value: 'Android 16 · Motorola razr 2023 · Advanced web expertise' }
+  ] },
+  { name: 'Ra', line: '41, Female · P2 · Test 6294929C · Order AB', facts: [
+    { label: 'Household', value: 'Married' },
+    { label: 'Faith affiliation', value: 'Catholic' },
+    { label: 'Household income', value: '$60,000 – $79,999' },
+    { label: 'Work', value: 'Professional training & coaching · Research, senior · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 14 Pro · Advanced web expertise' }
+  ] },
+  { name: 'Jennifer', line: '44, Female · P3 · Test 6294929E · Order BA', facts: [
+    { label: 'Household', value: 'Married · two grown daughters' },
+    { label: 'Faith affiliation', value: 'Christian, not attending a church' },
+    { label: 'Household income', value: '$100,000 – $124,999' },
+    { label: 'Work', value: 'Hospital & health care · Quality assurance, manager · Employed full-time' },
+    { label: 'Test setup', value: 'Android 12 · OnePlus GN2200 · Average web expertise' }
+  ] },
+  { name: 'Joseph', line: '46, Male · P4 · Test 6294929G · Order AB', facts: [
+    { label: 'Household', value: 'Married · 4 sons, 16, 14, 10 and 7' },
+    { label: 'Faith affiliation', value: 'Christian' },
+    { label: 'Household income', value: '$200,000+' },
+    { label: 'Work', value: 'Legal services · Legal, director · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 26.5 · iPhone 15 Pro · Advanced web expertise' }
+  ] },
+  { name: 'Anik', line: '41, Male · P5 · Test 6294929I · Order AB', facts: [
+    { label: 'Household', value: 'Married · son, 8' },
+    { label: 'Faith affiliation', value: 'Primarily Hindu, also attends a church' },
+    { label: 'Household income', value: '$200,000+' },
+    { label: 'Work', value: 'Computer software · Sales, director · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 16e · Advanced web expertise' }
+  ] },
+  { name: 'Dustin', line: '47, Male · P6 · Test 6294929N · Order AB', facts: [
+    { label: 'Household', value: 'Married · 3 children, 15, 13 and 13' },
+    { label: 'Faith affiliation', value: 'Catholic' },
+    { label: 'Household income', value: '$125,000 – $149,999' },
+    { label: 'Work', value: 'IT & services · Program management, senior · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 16 · Average web expertise' }
+  ] },
+  { name: 'Mandy', line: '49, Female · P7 · Test 6294929O · Order BA', facts: [
+    { label: 'Household', value: 'Married · a daughter' },
+    { label: 'Faith affiliation', value: 'Christian' },
+    { label: 'Household income', value: '$100,000 – $124,999' },
+    { label: 'Work', value: 'Individual & family services · Education, owner · Self-employed' },
+    { label: 'Test setup', value: 'Android 16 · Samsung SM-G990U2 · Average web expertise' }
+  ] }
+];
+
+const GR_FINDINGS = [
+  { id: 'H-02', theme: 'Tasks 3 and 12 · Looking for a gift, unprompted', task: 'Tasks 3 and 12', verdict: 'mixed',
+    statement: 'People looking for a gift tap the ad more often when it says what the gift is (B) than when it’s vague (A).',
+    question: 'Look around for something for the person on your list. Explore however you normally would, and tell us when you’ve found something you’d seriously consider.',
+    quotes: [
+      { p: 1, v: 'A', text: '“It didn’t pull up a different site. I’m still on the same site… I’m shopping for a 9-year-old and 11-year-old girl, so I’m looking at the kids’ books.”' },
+      { p: 1, v: 'B', text: '“I was originally looking for a children’s Bible… I’m just going to search children’s Bibles. I’m looking for two of them for my nieces.”' },
+      { p: 2, v: 'A', text: '“I see that it says if you can’t pick one book, gift them all. So it appears to be some type of audio service for digital books, audiobooks, which I’m all for.”' },
+      { p: 2, v: 'B', text: '“It looks like the same website as before… it looks different. It says give 4,000+ gospel and clean fiction audiobooks and eBooks. This is very transparent.”' },
+      { p: 3, v: 'A', text: '“I think this site is about actual physical gifts. The ebook, audiobook gift option was not as obvious on here.”' },
+      { p: 3, v: 'B', text: '“Give 4,000 gospel and clean fiction audiobooks and eBooks. Three, six, 12-month gifts or subscription. Oh, cool. Oh, she would love that tote.”' },
+      { p: 4, v: 'A', text: '“A scripture tote. I really love that… Old Testament journal. That’s something I would definitely give to one of my sons who reads his Bible and journals every night.”' },
+      { p: 4, v: 'B', text: '“Maybe I can find an ornament or something for my mother-in-law. You know what? My wife would love this tote. That’s what I would add.”' },
+      { p: 5, v: 'A', text: '“I’m more into art, so… this framed canvas is one that I liked. I like the statue as well.”' },
+      { p: 5, v: 'B', text: '“It calls out give, the same subscription page… Now I looked at the website. It’s the same website that I’ve gone through.”' },
+      { p: 6, v: 'A', text: '“Here’s a nice little nativity scene that would be really nice for her room… This would be the one that I would actually choose here for her.”' },
+      { p: 6, v: 'B', text: '“Now it’s taken me straight to the Bookshelf+ here. I could gift my daughter… I’d probably start with a three-month subscription.”' },
+      { p: 7, v: 'A', text: '“It does look different at the top now… I think I liked the other one better, ’cause it was clear that it was like a gift.”' },
+      { p: 7, v: 'B', text: '“Give 4,000+ gospel and clean fiction audiobooks and eBooks. That’s actually a good idea. Like, I would get this for my daughter. She loves to read even more than I do.”' }
+    ],
+    saw: 'Unresolved, for the second round running: nobody tapped either ad while shopping. Counting first versions only, A got no taps from four and B none from three. The difference is in noticing. On A, only Ra mentioned the ad, and she worked it out from the headphones icon; Joseph, Dustin and Anik went to a tote and journal, a nativity set and art. On B, Mandy read the ad aloud and said she would get it for her daughter, and Jennifer read it as soon as she was asked about the site, but Molly searched for children’s Bibles without mentioning it.',
+    rec: 'Two rounds and twelve testers produced no taps while shopping, so the hero may work better as the place that explains the gift than as where people find it. It would also help to give the gift subscription an entry point where people went: the menu, Christmas and product pages.' },
+  { id: 'F-01', theme: 'Tasks 4 and 13 · About the site', task: 'Tasks 4 and 13', verdict: 'validated',
+    statement: 'People can tell what kind of store this is.',
+    question: 'What do you think this site is about?',
+    quotes: [
+      { p: 1, v: 'A', text: '“It’s about religious-inspired gifts.”' },
+      { p: 1, v: 'B', text: '“Shopping for gifts or things for yourself with a religious point of view… these books look like modern spiritual books.”' },
+      { p: 2, v: 'A', text: '“It feels very accessible… The site is about spreading the word through literature and art.”' },
+      { p: 2, v: 'B', text: '“This banner lets you know that there is a Bookshelf+ that has audiobooks and eBooks, and you can also see hard copies of books… So this site is to sell gifts for those of faith.”' },
+      { p: 3, v: 'A', text: '“I think this site is about actual physical gifts. The ebook, audiobook gift option was not as obvious on here.”' },
+      { p: 3, v: 'B', text: '“My daughter, she loves to read… Give 4,000 gospel and clean fiction audiobooks and eBooks. Three, six, 12-month gifts or subscription. Oh, cool.”' },
+      { p: 4, v: 'A', text: '“I think this site is about Christian gifts… Christianity-themed books, gifts, pictures, things of that nature.”' },
+      { p: 4, v: 'B', text: '“It’s a website where you are able to purchase books and gifts for people that you care about.”' },
+      { p: 5, v: 'A', text: '“Some very thoughtful gifts tied to Christianity.”' },
+      { p: 5, v: 'B', text: '“That is a book website. Very thoughtful gifts, and easy to understand and navigate.”' },
+      { p: 6, v: 'A', text: '“It’s almost like a Christian bookstore, but it’s all online.”' },
+      { p: 6, v: 'B', text: '“A Christian bookstore that’s going to offer all different kinds of products, but also Christian books and digital Christian books.”' },
+      { p: 7, v: 'A', text: '“I think it’s a Mormon bookstore that also sells other things, like gifts and pictures.”' },
+      { p: 7, v: 'B', text: '“It kind of reminds me of the old Christian bookstore that we used to have… It’s like a bookstore, but they also sell gifts and things like that.”' }
+    ],
+    saw: 'Validated for both. Everyone read the site as a Christian book and gift store. The difference is whether digital books came up: on B, Ra named the audiobooks and eBooks and Dustin called it a store for “digital Christian books”; on A, nobody mentioned digital books, and Jennifer said the page looks like it’s “about physical gifts”. Mandy took it for a Latter-day Saint store on both.',
+    rec: 'No change needed in how the store presents itself; B’s ad already adds digital books to people’s picture of it.' },
+  { id: 'H-04', theme: 'Tasks 5 and 14 · A gift subscription, not a book', task: 'Tasks 5 and 14', verdict: 'validated', verdictByVersion: { A: 'risk', B: 'validated' },
+    statement: 'People understand the offer is a gift subscription, not a single book or a bundle of physical books, more often with B.',
+    question: 'Going back to the home: what is being offered here, and what would you do with it?',
+    quotes: [
+      { p: 1, v: 'A', text: '“This one’s more confusing, because gift them all, Bookshelf+, the little image with the earphones makes it look like it’s audio, but it’s not as clear.”' },
+      { p: 1, v: 'B', text: '“Give 4,000+ gospel and clean fiction audiobooks and eBooks. Gift now. I think it’s an audiobook offer… for buying someone a gift subscription for audiobooks.”' },
+      { p: 2, v: 'A', text: '“Materials that include books, primarily books, but also digital format, audio format of books… When I’m thinking of also getting this Bookshelf+ audio version.”' },
+      { p: 2, v: 'B', text: '“The ability to purchase a subscription for audiobooks, eBooks, digital formats, for a fairly large library of 4,000+ religious-related content.”' },
+      { p: 3, v: 'A', text: '“It’s just not obvious. It kind of blends in. It’s almost something I would just stroll right by.”' },
+      { p: 3, v: 'B', text: '“The very first offer that I see is a subscription to like an audiobook, ebook site.”' },
+      { p: 4, v: 'A', text: '“It’s a Christianity-themed website where you can get Christian, biblical material… journals, cards, images.”' },
+      { p: 4, v: 'B', text: '“It says 4,000+ gospel and clean fiction audiobooks and eBooks. So it’s a particular type of book… wholesome material that doesn’t have anything controversial in it.”' },
+      { p: 5, v: 'A', text: '“What is being offered are various forms of arts and gifts, ideas that I can give to people.”' },
+      { p: 5, v: 'B', text: '“It offers a Bookshelf subscription that I can easily decide. The instructions are easily called out here.”' },
+      { p: 6, v: 'A', text: '“It looks like it’s trying to promote a Bookshelf gift… I’m not exactly sure what Bookshelf+ is.”' },
+      { p: 6, v: 'B', text: '“This is much more clear now at the top here in this hero shot… I can say Gift now and give somebody a subscription to it.”' },
+      { p: 7, v: 'A', text: '“Just looking at that, I don’t think I would think it was a subscription to audiobooks. Just by that banner at the top, I wouldn’t know that.”' },
+      { p: 7, v: 'B', text: '“I guess there’s a subscription for audiobooks and eBooks. I would probably look at it, but I don’t think I would get it.”' }
+    ],
+    saw: 'Risk confirmed for A, validated for B. On B, all six who saw the homepage ad described a subscription to audiobooks and eBooks, three of them on their first look (Molly, Jennifer and Mandy). On A, only Ra, who had worked it out from the headphones icon, mentioned digital or audio books; Joseph and Anik didn’t mention the ad, and Dustin wasn’t sure what Bookshelf+ was. Even the three who already knew the answer called A unclear, and Jennifer said she would “stroll right by” it.',
+    rec: 'B’s line seems like the one to keep. Naming the format (“Audiobooks and eBooks”) and the size of the catalog (“4,000+”) is what made the gift clear before the tap.' },
+  { id: 'F-02', theme: 'Tasks 6 and 15 · The button', task: 'Tasks 6 and 15', verdict: 'risk', verdictByVersion: { A: 'risk', B: 'validated' },
+    statement: 'The button tells people what tapping it will do.',
+    question: 'What do you expect to happen if you click “Save Now”? (Version B: “Gift Now”)',
+    quotes: [
+      { p: 1, v: 'A', text: '“I expect to see the details of the offer, and the specifics of what I can buy.”' },
+      { p: 1, v: 'B', text: '“I think if I click Gift Now, I would get more information… it would tell me how much it costs, and then if I decide to purchase it, I would go on with the email of the gift person.”' },
+      { p: 2, v: 'A', text: '“The action button for me… I was expecting it to say like add. What does it mean to save now? Maybe you would save this version of purchase… I’m not entirely sure.”' },
+      { p: 2, v: 'B', text: '“I think it would take me to the product page for those different selections of the 3, 6, 12 months, with the associated prices.”' },
+      { p: 3, v: 'A', text: '“It’s a Save Now, not a Gift Now or a Buy Now or a Subscribe Now. Save Now, is it gonna give me promo codes or coupon codes?”' },
+      { p: 3, v: 'B', text: '“I expect to have to enter… payment information coming from me, and who I’m giving it to and their information, probably their email.”' },
+      { p: 4, v: 'A', text: '“I think that maybe I would be signed up for their rewards program, and that would give me a discount on my purchase.”' },
+      { p: 4, v: 'B', text: '“Unlike the last page where it said Save Now… I expected that I would be giving a gift of Deseret Book, and to me that was much more clear.”' },
+      { p: 5, v: 'A', text: '“Save Now, I’m expecting some offers related to the purchase. Some deals and offers.”' },
+      { p: 5, v: 'B', text: '“I’m looking for the Gift Now button. I don’t think I’m seeing it.”' },
+      { p: 6, v: 'A', text: '“I would expect to see what kind of a deal they’re gonna give me, what the program is about.”' },
+      { p: 6, v: 'B', text: '“Expect it to take me to a page where I can look at the different options to give someone a gift of this Bookshelf+.”' },
+      { p: 7, v: 'A', text: '“I wouldn’t have known… I would’ve thought, oh, we’re just looking at different gift ideas, and you can save if you click here, and they’ll show you different products.”' },
+      { p: 7, v: 'B', text: '“It would take you to a page where it might tell you more info about it.”' }
+    ],
+    saw: 'Risk confirmed for A’s “Save Now”, validated for B’s “Gift Now”. Five of seven read it as a discount or sign-up: a rewards program (Joseph), deals and offers (Anik and Dustin), promo or coupon codes (Jennifer), or products to save on (Mandy). Ra didn’t know what it meant and suggested “Start now” or “Get now”. With “Gift Now”, everyone expected a page with the gift’s options or details, which is what they got.',
+    rec: 'A button that names the action, like B’s “Gift Now”, worked better. Any discount could live in the copy rather than on the button.' },
+  { id: 'H-03', theme: 'Tasks 7 and 16 · After the tap', task: 'Tasks 7 and 16', verdict: 'validated', verdictByVersion: { A: 'risk', B: 'validated' },
+    statement: 'After tapping, the gifting page matches what people expected more often from B than from A.',
+    question: 'Click “Save Now” (Version B: “Gift Now”). Is this what you expected would happen? Why or why not?',
+    quotes: [
+      { p: 1, v: 'A', text: '“So we’re back to the subscription. I feel like the first one explained it better. This second one, I wasn’t sure if it was gonna be physical books or digital.”' },
+      { p: 1, v: 'B', text: '“$20 is a good price… I thought it was gonna be just for a year, but it looks like I can get a deal on the three months. It is what I expected, to show me the details of the deal.”' },
+      { p: 2, v: 'A', text: '“This is different from what I thought, because it said Save Now… but it’s the right page to go to after clicking an action button that is indicating interest.”' },
+      { p: 2, v: 'B', text: '“It does send me to the product page, and it tells me more detail… So it is what I expected; now that, to me, made sense for sure.”' },
+      { p: 3, v: 'A', text: '“It is what I expected only because of the previous test. But without having done that previous test, no, this is not what I expected to happen.”' },
+      { p: 3, v: 'B', text: '“Choose a length, get a gift code, then redeem it. Okay, cool. Yes, this is what I expected to happen.”' },
+      { p: 4, v: 'A', text: '“So perhaps this is a subscription-based eBooks and audiobook app. I did not expect this… but it makes a hundred percent sense now that I’m here.”' },
+      { p: 4, v: 'B', text: '“Absolutely. Gift Now versus Save Now.”' },
+      { p: 5, v: 'A', text: '“So it’s a subscription offering for eBooks and audiobooks, different than what I expected.”' },
+      { p: 5, v: 'B', text: '“Yeah. The page I saw was pretty… straight and simple.”' },
+      { p: 6, v: 'A', text: '“It looks like it’s 50% off a three-month gift certificate. So, show me how I can save on this subscription… Yeah, that’s what I expected.”' },
+      { p: 6, v: 'B', text: '“Give the gift of Bookshelf+. Yeah, that’s exactly what I expected to happen. It’s got the savings at the top, it’s got the different plans that I can choose.”' },
+      { p: 7, v: 'A', text: '“I did expect it only because of my previous experience… I would’ve thought it would have different products on there.”' },
+      { p: 7, v: 'B', text: '“It has it all on one page, and I appreciate that. I think it was good to get straight to the point.”' }
+    ],
+    saw: 'Risk confirmed for A, validated for B. A wasn’t clear enough, so people expected a different page; only those who saw B first knew what to expect. Counting first versions only, B matched what Molly, Jennifer and Mandy expected, while A matched for one of four: Dustin, who had already opened the gifting page in the task before. Joseph and Anik said outright it wasn’t what they expected, and Ra said the page was right but “Save Now” wasn’t. On their second version, the three who saw A after B said it only matched because they already knew, and Ra, Joseph and Dustin all said B matched.',
+    rec: 'B’s ad sets up the page people land on, which points to B. The gifting page itself wouldn’t need to change for this.' },
+  { id: 'F-03', theme: 'Tasks 8 and 17 · What the gifting page taught them', task: 'Tasks 8 and 17', verdict: 'validated',
+    statement: 'The gifting page explains the product.',
+    question: 'What additional information did you learn on this page about what’s being offered?',
+    quotes: [
+      { p: 1, v: 'A', text: '“I did learn now that it’s definitely digital, and that I can give three months, six months or a year, and the three months I get a good discount.”' },
+      { p: 1, v: 'B', text: '“I learned that you can do three months, six months or one year. The discount, it looks like, is on the three months.”' },
+      { p: 2, v: 'A', text: '“I learned that it is under discount for new customers… there are thousands of eBooks and audiobooks… It says in the Bookshelf+ app, so that’s the name of it.”' },
+      { p: 2, v: 'B', text: '“What the steps are, the 1, 2, 3 for how it works… it’s a code that you can send to an email, and that individual can access that library through the Bookshelf+ app.”' },
+      { p: 3, v: 'A', text: '“Now I realize that it’s audiobooks, and you’re gifting a subscription to an audiobook service.”' },
+      { p: 3, v: 'B', text: '“The three-month subscription’s on sale right now, but I didn’t see a code or how that would be added to the cart… They will email it to me, and I can either forward it or print it out.”' },
+      { p: 4, v: 'A', text: '“I learned what this is. I learned that I can gift subscriptions to people that I love… three months, six months or a year. And I learned that the gift automatically renews unless I cancel it.”' },
+      { p: 4, v: 'B', text: '“I can gift a subscription based off a length of time, and then I would just send a gift code by email, or print it and send it to the person that I care about.”' },
+      { p: 5, v: 'A', text: '“The page really calls out what’s in there, what’s expected, what is the cost and everything. So the details were pretty clear and easy to understand.”' },
+      { p: 5, v: 'B', text: '“Yeah. Um, it was pretty clear based on the page. I saw that this was a gift.”' },
+      { p: 6, v: 'A', text: '“Exactly what this is offering: the gift of giving someone a subscription to an online Christian bookstore… I would call it like a Christian Audible.”' },
+      { p: 6, v: 'B', text: '“It just gives me more information about unlimited reading and listening… So then it’s gonna email me a code to give for the subscription.”' },
+      { p: 7, v: 'A', text: '“Definitely that it is a subscription, and that you can choose different lengths to gift, like three months or one year.”' },
+      { p: 7, v: 'B', text: '“That there are different lengths. I wasn’t really expecting that… I thought it was just gonna basically be one subscription price.”' }
+    ],
+    saw: 'Validated for both: the gifting page did the explaining. On A, it is where people pinned down what the gift was: Molly said she now knew it was “definitely digital”, Jennifer that it’s audiobooks, Joseph “what this is”, and Dustin settled on “a Christian Audible”. On B, people already knew what it was and picked up details instead: the lengths, the emailed code and the three-month discount. Joseph was the only one to mention that it renews automatically.',
+    rec: 'The gifting page can stay as it is: with A it has to do the work the ad didn’t, and with B it only confirms it.' },
+  { id: 'F-04', theme: 'Tasks 9 and 18 · On the gifting page', task: 'Tasks 9 and 18', verdict: 'partial',
+    statement: 'Nothing is unclear once people reach the gifting page.',
+    question: 'Is anything unclear about what you’ve experienced so far?',
+    quotes: [
+      { p: 1, v: 'A', text: '“Just the first page. It wasn’t completely clear to me that it was digital books. I thought it could have been physical.”' },
+      { p: 1, v: 'B', text: '“The ad at the very front… said a 12-month sub, so I thought it would be 12 months. But that’s fine. Now it’s showing me the different options.”' },
+      { p: 2, v: 'A', text: '“I don’t find that to be unclear… So it’s an email link, so I guess not a physical gift card.”' },
+      { p: 2, v: 'B', text: '“No, this was very clear… It seemed more transparent in the initial offering on the homepage.”' },
+      { p: 3, v: 'A', text: '“On this page it’s clear, but the first page, the Save Now, the hero section or whatnot, that was not clear at all.”' },
+      { p: 3, v: 'B', text: '“This 50% off three-month gift subscription, I’m wondering why it’s not reflected down here in this section. How do I get the 50% off?”' },
+      { p: 4, v: 'A', text: '“Nothing seems unclear so far.”' },
+      { p: 4, v: 'B', text: '“Nothing unclear.”' },
+      { p: 5, v: 'A', text: '“No, everything seems clear so far.”' },
+      { p: 5, v: 'B', text: '“Can’t comment. The page I saw was pretty straight and simple, easy to follow.”' },
+      { p: 6, v: 'A', text: '“No, nothing so far is unclear. It’s all very clear.”' },
+      { p: 6, v: 'B', text: '“No… In fact, this one is even much more clear, especially given that initial screen on the homepage.”' },
+      { p: 7, v: 'A', text: '“It’s very clear now that if I got to this page, I’d be like, oh, it’s a subscription that you can gift someone, or yourself, I guess.”' },
+      { p: 7, v: 'B', text: '“No, I think this is set up really well.” Earlier: “I would probably want to see how it works before I chose a plan.”' }
+    ],
+    saw: 'Partly validated. Once on the gifting page, everyone said it was clear, and the only confusion on A was about the ad that got them there (Molly and Jennifer). Two gaps came up on the page itself after B: Jennifer couldn’t see how the 50% off three-month offer applied to the prices below, and Molly read B’s “3, 6, 12 months” as a 12-month gift until she saw the options. Mandy wanted “How it works” above the plans.',
+    rec: 'It might help to show the 50% discount in the three-month option itself, and to move “How it works” above the length choices.' },
+  { id: 'H-01', theme: 'Tasks 10 and 19 · Looking back', task: 'Tasks 10 and 19', verdict: 'risk', verdictByVersion: { A: 'risk', B: 'validated' },
+    statement: 'From the ad alone, people can tell what they’d be giving. (Marketing’s assumption, tested on A.)',
+    question: 'Did you know this was a gift, and what it was? Tell us what you thought it was when you first arrived.',
+    quotes: [
+      { p: 1, v: 'A', text: '“Yes… I thought it might be physical books that are sent in the mail.”' },
+      { p: 1, v: 'B', text: '“Yes. So I know it’s a gift. I’m giving a subscription to someone else, but I feel like I could also buy it for myself.”' },
+      { p: 2, v: 'A', text: '“I did understand that it was a gift, and I also understood that it was a subscription when I first arrived at the homepage, because of the little sound icons.”' },
+      { p: 2, v: 'B', text: '“I knew it was a gift because it’s Gift Now… I thought exactly what it was: an audiobook service that was subscription-based.”' },
+      { p: 3, v: 'A', text: '“Not really… Without that prior knowledge, I would not have had a clue what it was, number one. Number two, I would’ve probably scrolled right by it.”' },
+      { p: 3, v: 'B', text: '“Yes, it was very clear that it was a gift… It says it all throughout.”' },
+      { p: 4, v: 'A', text: '“I didn’t initially know that it was a gift… I thought maybe a subscription, but I didn’t really know.”' },
+      { p: 4, v: 'B', text: '“I immediately knew, for this one, that I’m giving a gift.”' },
+      { p: 5, v: 'A', text: '“I was trying to understand whether it’s a common book or an ebook. I think it got clearer as I read through it.”' },
+      { p: 5, v: 'B', text: '“Yeah, it was pretty clear based on the page. I saw that this was a gift.”' },
+      { p: 6, v: 'A', text: '“No, I didn’t know it was a gift.”' },
+      { p: 6, v: 'B', text: '“Yeah, this one made it more clear that it was a gift that I was gonna be giving.”' },
+      { p: 7, v: 'A', text: '“If I had come here first, I would’ve thought it was just, oh, we’re just looking at different gift ideas for people, and you can save if you click here.”' },
+      { p: 7, v: 'B', text: '“Yes, ’cause it kept saying gift… I definitely thought it was like a subscription for eBooks or audiobooks that you could give to someone.”' }
+    ],
+    saw: 'Risk confirmed for A, validated for B. Looking back, only Ra of the four who saw A first said she knew it was a gift subscription from the start, thanks to the headphones in the logo. Joseph and Dustin said they didn’t know it was a gift, and Anik wasn’t sure whether it was a printed book or an ebook until he read the gifting page. Molly, Jennifer and Mandy saw A second and already knew, yet all three said A on its own would read as physical books or products. On B, everyone said they knew it was a gift.',
+    rec: 'Only one in four could tell what the gift was from the ad alone, so it may be time to retire “Can’t pick one book? Gift them all.” as the gifting ad.' },
+  { id: 'F-05', theme: 'Task 21 · Taking action', task: 'Task 21', verdict: 'validated',
+    statement: 'People would act on the ad that says what the gift is.',
+    question: 'Which version would you be most likely to take action on? Why?',
+    quotes: [
+      { p: 1, text: '“Definitely, definitely version B, where I definitely know that these are audiobooks and eBooks. The other version, it was just so short and simple. I’m not sure if I would click on it.”' },
+      { p: 2, text: '“I was sold with version A, because I can understand, but my preference is version B… It also feels more intuitive with that button that says Gift Now versus Save Now.”' },
+      { p: 3, text: '“Version B, it’s incredibly clear what it is. It’s incredibly clear that it’s eBooks, audiobooks, not physical books.”' },
+      { p: 4, text: '“Gift Now, because it’s clear. It’s clear what I’m doing, whereas Save Now, it’s not quite clear what I’m doing. So, version B by far.”' },
+      { p: 5, text: '“I think there was some problem with the prototype. The version B did not open for me… But I’m gonna go with version A.”' },
+      { p: 6, text: '“I would choose the second version… It was much more clear about, right there on that one shot, what was being offered.”' },
+      { p: 7, text: '“Version B, just because it’s more clear of what I am clicking on whenever I click on that top part.”' }
+    ],
+    saw: 'Validated, six of six who saw both ads. Ra is the closest call: A was enough for her, but B was more compelling, for its gift lengths, its catalog size and its button. Anik chose A because B never opened for him, so his answer isn’t counted. Dustin didn’t see the comparison image and answered from memory.',
+    rec: 'This points to B. The specifics people named (the format, the catalog size and the gift lengths) are what made them want to tap.' },
+  { id: 'F-06', theme: 'Task 22 · Expectations', task: 'Task 22', verdict: 'validated',
+    statement: 'One version sets better expectations for the page people land on.',
+    question: 'Which version met your expectations better, from the first page to the page you landed on?',
+    quotes: [
+      { p: 1, text: '“Definitely B, because the opening ad makes it clear that I’m gifting an audiobook subscription.”' },
+      { p: 2, text: '“Definitely version B. I already knew that I was going to a product page once I clicked Gift Now… whereas with Save Now, it felt counterintuitive.”' },
+      { p: 3, text: '“Definitely version B.”' },
+      { p: 4, text: '“Version B does.”' },
+      { p: 5, text: '“Version A, just… I shared my reasoning based on what I saw today.”' },
+      { p: 6, text: '“Definitely that second version again… It told me clearly that I was looking at a gift for online books, digital books.”' },
+      { p: 7, text: '“From the first page to the page you landed on, definitely version B.”' }
+    ],
+    saw: 'Validated, six of six who saw both said B, which matches what they said in the moment (H-03). Ra explained why: with “Gift Now” she knew she was heading to a page to choose a length, while “Save Now” made her think she would pick books first.',
+    rec: 'Another point for B; the gifting page wouldn’t need to change for this.' },
+  { id: 'F-07', theme: 'Task 23 · Confusion', task: 'Task 23', verdict: 'risk',
+    statement: 'Neither version is confusing.',
+    question: 'Was there anything difficult or confusing in either version?',
+    quotes: [
+      { p: 1, text: '“Version A, it just said can’t pick one book, gift them all, Bookshelf. I don’t know what Bookshelf is… That one wasn’t clear to me that it was audiobooks or eBooks.”' },
+      { p: 2, text: '“Yeah, ’cause the Save Now, I found to be confusing in version A, but outside of that, especially version B was quite intuitive.”' },
+      { p: 3, text: '“Version B, not at all. That was crystal clear… Version A, no. Can’t pick one book, gift them all, it’s just not clear. And then it’s a Save Now, not a Gift Now or a Buy Now.”' },
+      { p: 4, text: '“Nothing difficult or confusing, other than Save Now just was a little misleading, whereas Gift Now was more clear and succinct.”' },
+      { p: 5, text: '“No. Both seemed similar, just based on the visual, and seem pretty easy to navigate.”' },
+      { p: 6, text: '“The first version wasn’t as clear about exactly what was being promoted. The second one was much more clear.”' },
+      { p: 7, text: '“Nothing was hard or confusing. However, on version A, it wasn’t as clear that it was gonna be a subscription to eBooks and audiobooks.”' }
+    ],
+    saw: 'Risk confirmed for A. Every complaint was about A, and they came down to two things: “Can’t pick one book? Gift them all.” doesn’t say it’s audiobooks and eBooks (Molly, Jennifer, Dustin and Mandy), and “Save Now” doesn’t say what you’re doing (Ra, Jennifer and Joseph). Nobody found B confusing.',
+    rec: 'Going with B would fix both. If we keep A’s look, we could change its line to name the format and its button to “Gift Now”.' },
+  { id: 'H-05', theme: 'Task 24 · Preference', task: 'Task 24', verdict: 'validated',
+    statement: 'Preference follows comprehension: people prefer whichever ad made the gift clearer.',
+    question: 'Which version do you prefer overall? Why?',
+    quotes: [
+      { p: 1, text: '“I definitely prefer B. The opening ad explained. I understand what it is just from that… Version A feels like it might be physical books.”' },
+      { p: 2, text: '“I overall prefer version B. It is very transparent with the messaging. It tells you exactly what it is.”' },
+      { p: 3, text: '“Version B, of course. It is very clear, very, very clear in the hero banner.”' },
+      { p: 4, text: '“Version B, because of the clarity in the page.”' },
+      { p: 5, text: '“Version A. That’s the one I’ve explored.”' },
+      { p: 6, text: '“That second version, for sure… It gave me all the information at a glance that I could quickly consume.”' },
+      { p: 7, text: '“Version B, because it’s more clear what you’re getting if you click that button… Once I got to that next page, though, it was the same on both versions.”' }
+    ],
+    saw: 'Validated, six of seven who saw both ads, and every reason was clarity: B says what the gift is, so there’s no guesswork. The same six chose B for taking action (F-05) and expectations (F-06), and the only confusion anyone reported was about A (F-07).',
+    rec: 'B looks like the stronger option. With a clean order split, this round settles what the first run couldn’t: B wins on understanding, expectations and preference.' }
+];
+
+const GR_UNPROMPTED = [
+  { n: 'U-01', title: 'A gift for yourself',
+    body: 'Three of seven said they might buy it for themselves, and Ra pushed back on “Gift Now” for that reason. Nobody was asked.',
+    quotes: [
+      { p: 2, v: 'B', text: '“I knew it was a gift because it’s Gift Now, but… I feel that you should be able to gift it for yourself or give it to yourself.”' },
+      { p: 1, v: 'B', text: '“I know it’s a gift. I’m giving a subscription to someone else, but I feel like I could also buy it for myself.”' },
+      { p: 7, v: 'B', text: '“A subscription for eBooks or audiobooks that you could give to someone, but I guess you could give it to yourself.”' }
+    ] },
+  { n: 'U-02', title: 'Like Audible, for Christian books',
+    body: 'Dustin and Joseph reached for Audible and Kindle to place Bookshelf+, as Jerry did in the first run.',
+    quotes: [
+      { p: 6, v: 'A', text: '“It’s almost like an Audible… I would call it like a Christian Audible.”' },
+      { p: 4, v: 'A', text: '“I’m obviously familiar with Kindle and Audible and others, but I’m not familiar with this one.”' }
+    ] },
+  { n: 'U-03', title: 'The rest of the homepage sells physical gifts',
+    body: 'Jennifer said the homepage around A reads as a store for physical gifts, which is part of why A blends in.',
+    quotes: [
+      { p: 3, v: 'A', text: '“This page makes it look like it’s about physical gifts more so than the audiobook option.”' },
+      { p: 3, v: 'AB', text: '“The rest of the page, it’s all physical products on version A, version B too. But can’t pick one book, gift them all, it’s just not clear.”' }
+    ] }
+];
+
+const GR_NEXT_STEPS = [
+  { n: '01', title: 'Use Version B as the gifting ad',
+    body: 'All six who saw both chose B, B matched expectations for everyone who saw it first, and it is the only version people described as a subscription before tapping. Its “Gift Now” button also removes the “Save Now” confusion.', refs: 'H-03, H-04, H-05, F-02' },
+  { n: '02', title: 'Give the gift a way in beyond the hero',
+    body: 'Across both runs, nobody tapped either ad while shopping; people went to the menu, Christmas and product pages. Add a gift-subscription link there.', refs: 'H-02' },
+  { n: '03', title: 'Decide whether people can buy it for themselves',
+    body: 'Three of seven said they might. If that’s allowed, say so on the gifting page, or add a second button next to “Gift Now”.', refs: 'U-01' },
+  { n: '04', title: 'Show the discount in the three-month option',
+    body: 'Jennifer couldn’t see how the 50% offer applied to the prices, and Mandy wanted “How it works” before choosing a length.', refs: 'F-04' }
+];
+
+const GB_P = { 1: 'Sarah, 50 F', 2: 'Jerry, 48 F', 3: 'Jill, 52 F', 4: 'Marlene, 60 F', 5: 'Joe, 67 M' };
+
+const GB_PARTICIPANTS = [
+  { name: 'Sarah', line: '50, Female · P1 · Test 6291426B · Order BA', facts: [
+    { label: 'Household', value: 'Married' },
+    { label: 'Faith affiliation', value: 'Baptist' },
+    { label: 'Household income', value: '$100,000 – $124,999' },
+    { label: 'Work', value: 'Mental health care · Administrative · Employed full-time' },
+    { label: 'Test setup', value: 'Android 13 · Samsung SM-G981U · Beginner web expertise' }
+  ] },
+  { name: 'Jerry', line: '48, Female · P2 · Test 6291426C · Order AB', facts: [
+    { label: 'Household', value: 'Married · a daughter' },
+    { label: 'Faith affiliation', value: 'Christian' },
+    { label: 'Household income', value: '$200,000+' },
+    { label: 'Work', value: 'Government relations · Program management, manager · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 16 Pro · Advanced web expertise' }
+  ] },
+  { name: 'Jill', line: '52, Female · P3 · Test 6291426F · Order BA', facts: [
+    { label: 'Household', value: 'Married 26 years · son, 17' },
+    { label: 'Faith affiliation', value: 'Church of Christ' },
+    { label: 'Household income', value: '$125,000 – $149,999' },
+    { label: 'Work', value: 'Religious institutions · Support · Employed part-time' },
+    { label: 'Test setup', value: 'iOS 26.6.2 · iPhone 14 · Average web expertise' }
+  ] },
+  { name: 'Marlene', line: '60, Female · P4 · Test 6291426H · Order AB', facts: [
+    { label: 'Household', value: 'Married' },
+    { label: 'Faith affiliation', value: 'Catholic' },
+    { label: 'Household income', value: '$60,000 – $79,999' },
+    { label: 'Work', value: 'Hospital & health care · Human resources, manager · Employed part-time' },
+    { label: 'Test setup', value: 'Android 17 · Samsung SM-S936U1 · Average web expertise' }
+  ] },
+  { name: 'Joe', line: '67, Male · P5 · Test 6291426K · Order AB', facts: [
+    { label: 'Household', value: 'Married' },
+    { label: 'Faith affiliation', value: 'Pentecostal and evangelical' },
+    { label: 'Household income', value: '$60,000 – $79,999' },
+    { label: 'Work', value: 'Leisure, travel & tourism · Sales, manager · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 12 · Advanced web expertise' }
+  ] }
+];
+
+const GB_BEFORE = 'Look at the banner at the top of this page. Before tapping anything: what do you think it’s offering? If you gave this as a gift, what would the person receive?';
+const GB_AFTER = 'Now tap the banner. Is this what you expected? What’s different?';
+
+const GB_FINDINGS = [
+  { id: 'H-02', theme: 'Tasks 3 and 7 · Looking for a gift, unprompted', task: 'Tasks 3 and 7', verdict: 'mixed',
+    statement: 'People looking for a gift tap the ad more often when it says what the gift is (B) than when it’s vague (A).',
+    question: 'Look for a gift for the reader on your list. Explore however you normally would, and tell us when you’ve found something you’d seriously consider.',
+    quotes: [
+      { p: 2, v: 'A', text: '“I kind of glanced over it… Had I not had the test directing my attention there, I probably would’ve glanced over, would never have recognized it as a subscription that you can give as a gift.”' },
+      { p: 2, v: 'B', text: '“Again, I’m here at the homepage. I don’t think it’s registering.”' },
+      { p: 3, v: 'A', text: '“So again, I would probably go to the dropdown menu… It took me to the same thing. I found that same book that I did in the first one.”' },
+      { p: 3, v: 'B', text: '“Bookshelf. Give 4,000+ gospel and clean fiction audiobooks and eBooks. Gift now. Okay. If I wanted to gift a book… I would look in this dropdown menu.”' },
+      { p: 4, v: 'A', text: '“Scripture study journal. That is a really good idea, and the price is very good, and it’s a hardcover book, so this is definitely something that I would consider.”' },
+      { p: 4, v: 'B', text: '“This looks very much like the same page. There’s the gift them all, the Bookshelf+, and it’s on sale… I’m still thinking about the book that I saw.”' },
+      { p: 5, v: 'A', text: '“The first time with version A, I did a quick scroll of your homepage and I didn’t really notice it. I noticed the free shipping part.”' },
+      { p: 5, v: 'B', text: '“The new page hasn’t launched, so I would skip this for sure, being that it’s possible that my recipient would have to pay something.”' }
+    ],
+    saw: 'Unresolved: nobody tapped either ad while looking for a gift, so the tap rate is zero for both. What differed is whether the ad was seen at all. Jerry, Marlene and Joe saw A first and went to products: The Candy Shop War box set, a scripture study journal and tote, and a tote, journal and framed print. Jerry and Joe said afterwards they had looked straight past the ad. Jill saw B first and read it aloud, then went to the Books menu for a novel. Sarah’s first task lasted 3 seconds with no taps, so it can’t be scored. The scenario and this first task were kept deliberately vague and never pointed at the hero, so not everyone engaged with it from the start; the zero reflects that set-up as much as the ads themselves.',
+    rec: 'Read the zero as “the ad doesn’t pull shoppers in on its own”, not as A and B performing the same. People went to the menu and to product pages, so give the gift subscription an entry point there too, and rerun with the full ten testers to get a real tap rate.' },
+  { id: 'H-01', theme: 'Tasks 4 and 8 · Before the tap', task: 'Tasks 4 and 8', verdict: 'risk',
+    statement: 'From the ad alone, people can tell what they’d be giving. (Marketing’s assumption, tested on A.)',
+    question: 'What do you expect to see if you tap it? Why?',
+    quotes: [
+      { p: 1, v: 'B', text: '“Yes, I would tap on it to see the price of the subscriptions. I see it’s three, six or 12 months.”' },
+      { p: 2, v: 'A', text: '“I guess it would give me more details. Like, I really couldn’t tell if it’s an Audible. I just had to look at it real details.”' },
+      { p: 2, v: 'B', text: '“Once I tap Gift Now, I suspect it to take me to the page where I can purchase it and gift it to someone else.”' },
+      { p: 3, v: 'A', text: '“If I clicked on the banner, I think it’s gonna tell me the exclusions.”' },
+      { p: 3, v: 'B', text: '“I think it’s gonna tell me what the exclusions are that don’t qualify for the $49 free shipping.”' },
+      { p: 4, v: 'A', text: '“More information about the items that you want to buy… It’s always good to know what you’re getting for your money.”' },
+      { p: 4, v: 'B', text: '“Prices and description. Because I believe that this company wants to let you know what you’re getting for your money.”' },
+      { p: 5, v: 'A', text: '“I would expect it to show me the different options, a little bit more about the offer… three month, six month, one year.”' }
+    ],
+    saw: 'Risk confirmed. None of the three who saw A first could say what the gift was without studying it. Jerry first read “Gift them all” as a series of books, then guessed an Audible-style subscription. Joe worked it out from the headphones in the logo and the “3 months” card, and hedged it with “I suppose”. Marlene said after tapping that she had expected a way to give a book with an inscription. Asked what tapping would show, Marlene expected “the items that you want to buy” and Jerry more details because he “couldn’t tell”; only Joe expected the subscription lengths. On B, Jerry, Marlene and Sarah all expected the page where you price or buy the gift.',
+    rec: 'Don’t run “Can’t pick one book? Gift them all.” on its own. If the hook stays, add a line that names the gift: a subscription to ebooks and audiobooks.' },
+  { id: 'F-01', theme: 'Tasks 4 and 8 · Which banner?', task: 'Tasks 4 and 8', verdict: 'risk',
+    statement: 'Testers know which part of the page “the banner” means.',
+    question: 'Look at the banner at the top of this page. Before tapping anything: what do you think it’s offering?',
+    quotes: [
+      { p: 1, v: 'A', text: '“Instead of getting the subscription for eBooks and audiobooks, I would look for a tote for someone who reads their Bible a lot.”' },
+      { p: 1, v: 'B', text: '“I am looking at the banner. I’m showing that this is books for gospel, clean fiction books.”' },
+      { p: 2, v: 'A', text: '“Free shipping on orders of $49 or more… So it’s offering free shipping if you spend $49.”' },
+      { p: 2, v: 'B', text: '“Okay, here it is. So the banner is bigger, it’s more noticeable this time… This is more descriptive.”' },
+      { p: 3, v: 'A', text: '“Free shipping on orders of $49 or more. Exclusions apply. The same thing as the last one.”' },
+      { p: 3, v: 'B', text: '“The banner. Okay. Free shipping on orders of $49 or more. Exclusions apply.”' },
+      { p: 4, v: 'A', text: '“The banner I see is free shipping on orders of $49 or more, and there’s some exclusions.”' },
+      { p: 4, v: 'B', text: '“It’s offering a subscription service.”' },
+      { p: 5, v: 'A', text: '“The banner at the top: free shipping on orders of $49 or more. Exclusions apply.”' },
+      { p: 5, v: 'B', text: '“I’m not sure if I’m back to the homepage here… This is a larger version of the banner. I like the description.”' }
+    ],
+    saw: 'Risk confirmed, and it is a problem with the test as much as the page. Asked about “the banner at the top”, Jerry, Jill, Marlene and Joe all started with the free-shipping strip. Jerry and Joe moved on to the ad by themselves, and Marlene reached it when she tapped in Task 5. Jill answered Tasks 4, 5, 8 and 9 entirely about the strip, tapped it twice expecting a list of exclusions, and saw nothing happen. She only reached the ads in the final comparison. On B, the larger ad did better: Sarah, Jerry, Marlene and Joe went to it, and only Jill stayed on the strip.',
+    rec: 'In the next round, point testers to the gifting ad itself instead of “the banner”, for example “the large picture under the search bar”, so every answer is about the ad being tested. For this round, read the before and after-tap results knowing Jill’s answers are about the free-shipping strip, not either ad.' },
+  { id: 'H-04', theme: 'Tasks 4 and 8 · A gift subscription, not a book', task: 'Tasks 4 and 8', verdict: 'validated',
+    statement: 'People understand the offer is a gift subscription, not a single book or a bundle of physical books, more often with B.',
+    question: 'If you gave this as a gift, what would the person receive? Why?',
+    quotes: [
+      { p: 1, v: 'A', text: '“Instead of getting the subscription for eBooks and audiobooks, I would look for a tote… or I would probably get a physical book.”' },
+      { p: 1, v: 'B', text: '“If a person received it as a gift, they would get a link, because it’s showing audiobooks and eBooks and not physical books.”' },
+      { p: 2, v: 'A', text: '“Can’t pick one book. Gift them all. Okay, so this is like a series of books. Save now… I guess it’s an Audible.”' },
+      { p: 2, v: 'B', text: '“It’s definitely offering the subscription, audiobooks. It’s a gift. It’s gifting a service.”' },
+      { p: 3, v: 'AB', text: '“It’s telling you the same thing, to buy them a subscription, but it’s telling you that these are gospel and clean fiction books.”' },
+      { p: 4, v: 'A', text: '“I just thought maybe it was a way to give a book, like with maybe an inscription or something in it.”' },
+      { p: 4, v: 'B', text: '“They would receive a membership, so they can listen to audiobooks and they could also get eBooks to read.”' },
+      { p: 5, v: 'A', text: '“There’s apparently some type of audiobook service… I see the headphones, so I assume it’s audiobooks, at the very least a three-month subscription.”' },
+      { p: 5, v: 'B', text: '“I like the description. Give 4,000+ gospel, and I like clean fiction. I like that term… Probably good for giving as a gift.”' }
+    ],
+    saw: 'Validated. Everyone who described B called it a subscription to ebooks and audiobooks, and Sarah, who saw B first, said outright it was “not physical books”. With A, one of the three first viewers expected a book (Marlene) and one first read it as a series of books (Jerry). Jill only saw the difference in the side-by-side, where she read both as a subscription. Jerry, Marlene and Joe saw B after A’s gifting page, so they already knew the product by then.',
+    rec: 'Keep B’s line naming the format (“Audiobooks and eBooks”). Joe singled out “clean fiction” as what made it feel giftable.' },
+  { id: 'H-03', theme: 'Tasks 5 and 9 · After the tap', task: 'Tasks 5 and 9', verdict: 'mixed',
+    statement: 'After tapping, the gifting page matches what people expected more often from B than from A.',
+    question: GB_AFTER,
+    quotes: [
+      { p: 2, v: 'A', text: '“So yeah, this is what I expect, but… the Save now is not what I was… that whole tag bar threw me off.”' },
+      { p: 2, v: 'B', text: '“This is exactly what I was expecting. Everything seems to be clear.”' },
+      { p: 3, v: 'A', text: '“Nothing’s happening when I tap on the banner. So I did expect it to open up and tell me the exclusions, but it’s not.”' },
+      { p: 3, v: 'B', text: '“Well, I’m tapping it, but it’s not doing anything. I expected it to kind of open up and tell me the exclusions.”' },
+      { p: 4, v: 'A', text: '“No, I didn’t expect… I just thought maybe it was a way to give a book.”' },
+      { p: 4, v: 'B', text: '“No, this is what I expected. For the Bookshelf+, it’s a subscription service to eBooks and audiobooks.”' },
+      { p: 5, v: 'A', text: '“The Bookshelf three-month gift subscription is $19, and that’s the discount for new customers… So yes, you can do up to a one-year subscription.”' },
+      { p: 5, v: 'B', text: '“Gift now. Okay, that’s all the same.”' }
+    ],
+    saw: 'Unresolved. B matched expectations for all three who tapped it (Jerry, Marlene and Joe). A matched for Joe, who expected the 3, 6 and 12-month options; partly for Jerry, who found what he expected but said “Save now” misled him; and not for Marlene, who expected a book. But all three saw B second, after A had already taken them to the same page, so B’s result can’t be separated from the repeat. Jill tapped the free-shipping strip instead both times (F-01), and Sarah’s after-tap tasks lasted 4 and 5 seconds.',
+    rec: 'Score this on each tester’s first version only in the next round. Replace “Save now” with a button that says what you’re doing, like B’s “Gift now”.' },
+  { id: 'F-02', theme: 'Tasks 5 and 9 · How the gift works', task: 'Tasks 5 and 9', verdict: 'early',
+    statement: 'Nothing is unclear about what the gift includes or how it works.',
+    question: 'Is anything unclear about what the gift includes or how it works?',
+    quotes: [
+      { p: 1, v: 'AB', text: '“I think they should work on having fewer options, and a price that’s more affordable for the gift options.”' },
+      { p: 2, v: 'A', text: '“So basically you buy the subscription and you can email it to them. So yeah, this is what I expected.”' },
+      { p: 2, v: 'B', text: '“Get a gift code by email, ready to forward or print… they redeem it on deseretbook.com and read in the Bookshelf app. Everything seems to be clear.”' },
+      { p: 4, v: 'A', text: '“No, it’s worded very well, and it’s very budget friendly. So yes, it’s a good description.”' },
+      { p: 4, v: 'B', text: '“No, I think it’s done rather well.”' },
+      { p: 5, v: 'A', text: '“Recipients are responsible for any sales tax… Redemption requires a Bookshelf subscription with a card on file… If this is true, this is rather unappealing as a gift.”' },
+      { p: 5, v: 'B', text: '“Redeeming a gift subscription requires providing a valid credit card and agreeing to automatic renewal… Did I read that right, that the recipient has to pay sales tax on my gift? If that’s so, no, I would not do this at all.”' }
+    ],
+    saw: 'Jerry and Marlene found the gifting page clear. Joe read the terms closely and stopped: the recipient needs a card on file, the plan renews automatically after the gift ends, and he read the recipient as paying the sales tax. He said he would call customer service before buying, that a recipient might take it for a scam, and he skipped the ad entirely in Task 7 because of it. Sarah found the price high next to free library apps.',
+    rec: 'Answer who pays what near the top of the gifting page: whether the recipient needs a card, when it renews, and who pays any tax. Check the tax wording with whoever owns the terms.' },
+  { id: 'F-03', theme: 'Task 11 · What B tells you that A doesn’t', task: 'Task 11', verdict: 'validated',
+    statement: 'One version tells people something the other doesn’t.',
+    question: 'Considering both versions of that banner, what does one tell you that the other one doesn’t?',
+    quotes: [
+      { p: 2, v: 'AB', text: '“The first one did not tell me that it was gifted… The second one was definitely a lot clearer. It gave me all the information I needed to know.”' },
+      { p: 3, v: 'AB', text: '“It’s telling you the same thing, to buy them a subscription, but it’s telling you that these are gospel and clean fiction books. So it’s telling you what type of books these are on version B.”' },
+      { p: 4, v: 'AB', text: '“Version B describes the kind of books that you would get.”' },
+      { p: 5, v: 'AB', text: '“Version B just tells me more. It has a better description of what the product is.”' }
+    ],
+    saw: 'Validated. All four who answered said B tells you what you’re getting and A doesn’t: the kind of books (Jill and Marlene), a better description of the product (Joe), and for Jerry, that it was a gift at all. Sarah’s answer at this point was about the gifting page’s prices instead.',
+    rec: 'Keep the line that names the gift. It’s the difference every tester pointed to.' },
+  { id: 'H-05', theme: 'Task 11 · Which would you tap?', task: 'Task 11', verdict: 'validated',
+    statement: 'Preference follows comprehension: people prefer whichever ad made the gift clearer.',
+    question: 'Which banner would you be more likely to tap while gift shopping? Why?',
+    quotes: [
+      { p: 1, v: 'AB', text: '“I like version B better, because it kind of details the gift subscriptions, and version A is just giving a tease of it.”' },
+      { p: 2, v: 'AB', text: '“Even with the first one, it says Save now. Like, what are you saving on?… The second was more descriptive. It says Gift now. So that’s what you’re actually doing.”' },
+      { p: 3, v: 'AB', text: '“I would probably tap either of them. Probably actually the first one… because I just think it’s cleaner, shorter and to the point.”' },
+      { p: 4, v: 'AB', text: '“Version B, because it seems to be more open, it looks better, and it’s a better description.”' },
+      { p: 5, v: 'AB', text: '“Version B. To be honest, the first time with version A, I did a quick scroll of your homepage and I didn’t really notice it… But even so, version B, it stood out a lot more.”' }
+    ],
+    saw: 'Validated, four of five: four would tap B. Jill is the exception: she would tap A because it is shorter and would catch her eye more, even though B was clearer to her (F-04). Jerry and Joe said B is easier to notice, and Jerry pointed at the button: “Save now” doesn’t say what you’re saving on, while “Gift now” says what you’re doing.',
+    rec: 'Go with B, keeping its “Gift now” button and the line that names the format. Jill’s pull toward A’s short hook is worth a shorter version of B’s line in the next round.' },
+  { id: 'F-04', theme: 'Task 11 · Which is clearer?', task: 'Task 11', verdict: 'validated',
+    statement: 'People find B clearer about what the gift is.',
+    question: 'Which makes it clearer what the gift is? Why?',
+    quotes: [
+      { p: 1, v: 'AB', text: '“I like version B better, because it kind of details the gift subscriptions, and version A is just giving a tease of it.”' },
+      { p: 2, v: 'AB', text: '“It was much, much clearer that you can give a subscription for three, six or 12 months… The second one is descriptive. The first one was not at all.”' },
+      { p: 3, v: 'AB', text: '“B makes it a little clearer what the gift is, because it specifies that it’s 4,000+ gospel and clean fiction audiobooks. So it just gives a little more detail.”' },
+      { p: 4, v: 'AB', text: '“Version B, because it’s easier to see, it’s more open… It also tells you that it is a service, that you’re going to get eBooks and audiobooks.”' },
+      { p: 5, v: 'AB', text: '“B, for all the reasons I stated… The other one is a little bit more vague, but I figured it out just based on the icon of the headphones with the books around it.”' }
+    ],
+    saw: 'Validated, five of five. Everyone said B is clearer, including Jill, who would still tap A (H-05), and Joe, who had worked A out from the headphones in the logo but called it vague.',
+    rec: 'Use B’s description of the gift. Even people who could decode A found it vague.' }
+];
+
+const GB_UNPROMPTED = [
+  { n: 'U-01', title: 'Compared with Audible and the library',
+    body: 'Jerry called Bookshelf+ “an Audible” throughout, and Sarah weighed the price against free library apps. Nobody was asked about either.',
+    quotes: [
+      { p: 2, v: 'A', text: '“This is like an Audible Bookshelf, I guess… So you can gift them with an Audible subscription.”' },
+      { p: 1, v: 'B', text: '“I believe the price is a little expensive, considering all the avenues of getting free books and audiobooks, eBooks, through library apps.”' }
+    ] },
+  { n: 'U-02', title: 'A gift they can hold',
+    body: 'Marlene would rather give something she can wrap, and Joe wanted a card to put the code in. An emailed code felt thin as a present to both.',
+    quotes: [
+      { p: 4, v: 'B', text: '“I would rather give a gift they could hold in their hands. That’s just something I like to do. Something in wrapping.”' },
+      { p: 5, v: 'A', text: '“It would be nice to give them like a little gift card that shows them what they’re getting. Even if it’s just something I put in an envelope.”' }
+    ] },
+  { n: 'U-03', title: 'Who Deseret Book is, and “clean fiction”',
+    body: 'Joe hadn’t heard of Deseret Book and asked whether it was Latter-day Saint; it isn’t his faith, but he liked what he saw. “Clean fiction” was the phrase that made B feel safe to give.',
+    quotes: [
+      { p: 5, v: 'A', text: '“Never heard of Deseret Book. Is that maybe Latter-day Saints offering that? I mean, that’s not my faith, but I like some of the stuff here.”' },
+      { p: 5, v: 'B', text: '“I like clean fiction. I like that term. That implies that it’s not anything really nasty, inappropriate, et cetera.”' }
+    ] }
+];
+
+const GB_NEXT_STEPS = [
+  { n: '01', title: 'Use Version B as the gifting ad',
+    body: 'All five found B clearer and four would tap it. Keep “Gift now” and the line that names audiobooks and eBooks.', refs: 'H-04, H-05' },
+  { n: '02', title: 'Give the gift a way in beyond the hero',
+    body: 'Nobody tapped either ad while shopping; they went to the menu and to product pages. Add a gift-subscription link where they went.', refs: 'H-02' },
+  { n: '03', title: 'Say who pays what on the gifting page',
+    body: 'Joe wouldn’t buy until he knew whether the recipient needs a card, when it renews and who pays the tax. Answer those before the price list.', refs: 'F-02, U-02' },
+  { n: '04', title: 'Fix the test before the next round',
+    body: '“The banner” sent four of five to the free-shipping strip. Name the ad by what it shows, run the full ten testers, and score the after-tap questions on each tester’s first version only.', refs: 'F-01, H-02, H-03' }
+];
+
 const CD_P = { 1: 'David, 41 M', 2: 'Amira, 44 F', 3: 'Josh, 46 M', 4: 'Sabrina, 49 F' };
 
 const CD_PARTICIPANTS = [
   { name: 'David', line: '41, Male · P1 · Test 6260563A · Order AB', facts: [
     { label: 'Household', value: 'Married · 1 daughter, 11 (panel lists 14)' },
-    { label: 'Faith affiliation', value: 'Catholic, stated on camera' },
+    { label: 'Faith affiliation', value: 'Catholic' },
     { label: 'Household income', value: '$80,000 – $99,999' },
     { label: 'Work', value: 'Retail · Owner · Employed full-time' },
     { label: 'Test setup', value: 'Android 12 · TECNO KI5k · Average web expertise' }
   ] },
   { name: 'Amira', line: '44, Female · P2 · Test 6260563B · Order BA', facts: [
     { label: 'Household', value: 'Married · 3 children (panel lists 16, 14 and 12)' },
-    { label: 'Faith affiliation', value: 'Christian, stated on camera' },
+    { label: 'Faith affiliation', value: 'Christian' },
     { label: 'Household income', value: '$80,000 – $99,999' },
     { label: 'Work', value: 'Not employed, looking for work' },
     { label: 'Test setup', value: 'Android 17 · Samsung SM-S918U · Advanced web expertise' }
   ] },
   { name: 'Josh', line: '46, Male · P3 · Test 6260563C · Order AB', facts: [
     { label: 'Household', value: 'Married · 2 children (panel lists 13 and 11)' },
-    { label: 'Faith affiliation', value: 'Roman Catholic, stated on camera' },
+    { label: 'Faith affiliation', value: 'Roman Catholic' },
     { label: 'Household income', value: '$200,000+' },
     { label: 'Work', value: 'Real estate · Business development, VP · Employed full-time' },
     { label: 'Test setup', value: 'iOS 27.0.1 · iPhone 15 · Advanced web expertise' }
   ] },
   { name: 'Sabrina', line: '49, Female · P4 · Test 6260563D · Order BA', facts: [
     { label: 'Household', value: 'Married · 3 children (panel lists two, 12 and 8)' },
-    { label: 'Faith affiliation', value: 'Raised Lutheran, stated on camera' },
+    { label: 'Faith affiliation', value: 'Raised Lutheran' },
     { label: 'Household income', value: '$80,000 – $99,999' },
     { label: 'Work', value: 'Homemaker · Stay-at-home parent' },
     { label: 'Test setup', value: 'iOS 27.2 · iPhone 13 Pro · Average web expertise' }
@@ -1747,6 +2289,101 @@ const CD_NEXT_STEPS = [
 ];
 
 const STUDIES = {
+  gr: {
+    findings: GR_FINDINGS, participants: GR_PARTICIPANTS, comparison: null, unprompted: GR_UNPROMPTED, nextSteps: GR_NEXT_STEPS, people: GR_P,
+    unpromptedIntro: 'Everything below was raised by participants on their own, outside the five hypotheses.',
+    designsNote: 'The same two ads as the first run, as participants saw them side by side in Task 20, and the gifting page both link to. Click an image to open it full size.',
+    designs: [
+      { label: 'Version A · Current ad', tasks: 'Tasks 3–10', src: 'assets/designs/gift-ad-a-mobile.jpg', alt: 'Version A homepage hero: Can’t pick one book? Gift them all., the bookshelf+ logo, a 3 months gift card and a Save Now button',
+        caption: '“Can’t pick one book? Gift them all.” over a 3-month gift card, with the bookshelf+ logo and a Save Now button.' },
+      { label: 'Version B · New ad', tasks: 'Tasks 12–19', src: 'assets/designs/gift-ad-b-mobile.jpg', alt: 'Version B homepage hero: Give 4000+ Gospel and Clean Fiction Audiobooks and eBooks, a Gift Now button and 3, 6, 12 months gift subscriptions now available',
+        caption: '“Give 4000+ Gospel & Clean Fiction Audiobooks and eBooks”, a Gift Now button, and “3, 6, 12 months gift subscriptions now available.”' }
+    ],
+    id: 'gr', badge: 'GF2', name: 'Gifting Banner Rerun', meta: 'Dec 14, 2026 · 7 users',
+    eyebrow: 'Unmoderated A/B test  /  December 13–14, 2026',
+    title: 'Bookshelf+ Gifting Ad, Rerun',
+    breadcrumb: 'Bookshelf+  /  Gifting Banner Rerun',
+    lede: 'Seven unmoderated smartphone sessions rerunning the gifting ad test with the revised plan: a clean four-to-three order split, the ad never named, and each version walked through on its own before the comparison.',
+    stats: [
+      { n: '7', label: 'Participants', accent: false },
+      { n: '1 of 4', label: 'Understood A on its own', accent: false },
+      { n: '0 of 7', label: 'Tapped an ad while shopping', accent: false },
+      { n: '6 of 7', label: 'Chose B', accent: true }
+    ],
+    scenarioQuote: '“The holidays are coming up, and there’s someone on your list who loves to read. You’ve opened the Deseret Book website on your phone to look for a gift for them. Please think out loud the whole time: say what you notice, what you expect, and anything that surprises you.”',
+    scenarioNote: 'Ra, Joseph, Anik and Dustin saw Version A first (tasks 3–10), then Version B (tasks 12–19). Molly, Jennifer and Mandy saw B first. Each version started with an open gift search, then asked about the site, the offer and the button without saying “banner”, “ad” or “gift” until its last task. Everyone then saw both ads side by side and compared them (tasks 20–24).',
+    themeLabel: { all: 'All tasks' },
+    sessionRows: [
+      { label: 'Study', value: 'Rerun Bookshelf Gifting Banner – A/B Mobile · Test 6294929' },
+      { label: 'Test plan', value: 'Test Plan: Bookshelf Gifting Ad, revised · Linear DBD-45' },
+      { label: 'Version A', value: 'deseretbook.github.io/bookshelf-prototype/dbd-45-version-a/' },
+      { label: 'Version B', value: 'deseretbook.github.io/bookshelf-prototype/dbd-45-version-b/' },
+      { label: 'Ordered', value: 'December 13, 2026 · Leo Sansonovicz' },
+      { label: 'Sessions completed', value: '7 of 7 · December 13, 7:36am, 7:57am, 8:02am, 8:19am and 8:49am, and December 14, 5:34am (two) PST' },
+      { label: 'Setup', value: 'Unmoderated, smartphone · 4 iOS, 3 Android · United States' },
+      { label: 'Screener', value: 'Married · Christian affiliation' }
+    ],
+    notes: [
+      'Hypotheses come from the revised Test Plan: Bookshelf Gifting Ad (Linear DBD-45), numbered 1 to 5 there and H-01 to H-05 here. F-01 to F-07 cover the plan’s other questions, one card per question. The first run stays on the dashboard as its own study.',
+      'Seven testers, as the plan asks: Ra, Joseph, Anik and Dustin saw A first, and Molly, Jennifer and Mandy saw B first. Three of the seven replaced earlier sessions (6294929D, J and M).',
+      'UserTesting numbers the intro and scenario as tasks. Plan Task 1 is Task 3 for A and Task 12 for B; plan Tasks 2 to 8 are Tasks 4 to 10 for A and 13 to 19 for B; plan Tasks 16 to 19 are Tasks 21 to 24, with the side-by-side image in Task 20.',
+      'H-02 counts only each tester’s first version, as the plan says. Taps were judged from what testers said and did on screen; click counts exist only for the three Android sessions (Molly, Jennifer and Mandy).',
+      'Each finding shows A and B answers separately. Answers from a tester’s second version are included and marked by their order badge; Molly, Jennifer and Mandy saw A after B and said they already knew what it was.',
+      'The B prototype opened on the gifting page instead of the homepage for Anik and Dustin. Dustin went back to the homepage and saw the ad; Anik never did and couldn’t find “Gift Now”, so his B answers and his vote for A are left out of the counts. Dustin also didn’t see the comparison image in Task 20 and answered from memory.',
+      'Anik passed the screener for a Christian affiliation but described himself as primarily Hindu, also attending a nearby church.',
+      'The plan describes Version A with 6 and 12-month cards. The A that was tested shows a 3-month card, as in the first run. The plan’s 1-to-5 ratings were not asked.',
+      'Ages match the panel except Joseph’s: he said 46, the panel lists 45. Household details are from the panel, with anything said on camera added.',
+      'Quotes are lightly cleaned from the automated transcript, with filler removed and brand and product names corrected. Wording and meaning are otherwise unchanged.'
+    ]
+  },
+
+  gb: {
+    findings: GB_FINDINGS, participants: GB_PARTICIPANTS, comparison: null, unprompted: GB_UNPROMPTED, nextSteps: GB_NEXT_STEPS, people: GB_P,
+    unpromptedIntro: 'Everything below was raised by participants on their own, outside the five hypotheses.',
+    designsNote: 'The two ads as participants saw them in the side-by-side image in Task 10, and the gifting page both link to, captured on a phone-sized screen. Click an image to open it full size.',
+    designs: [
+      { label: 'Version A · Current ad', tasks: 'Tasks 3–5', src: 'assets/designs/gift-ad-a-mobile.jpg', alt: 'Version A homepage hero: Can’t pick one book? Gift them all., the bookshelf+ logo, a 3 months gift card and a Save Now button',
+        caption: '“Can’t pick one book? Gift them all.” over a 3-month gift card, with the bookshelf+ logo and a Save Now button.' },
+      { label: 'Version B · New ad', tasks: 'Tasks 7–9', src: 'assets/designs/gift-ad-b-mobile.jpg', alt: 'Version B homepage hero: Give 4000+ Gospel and Clean Fiction Audiobooks and eBooks, a Gift Now button and 3, 6, 12 months gift subscriptions now available',
+        caption: '“Give 4000+ Gospel & Clean Fiction Audiobooks and eBooks”, a Gift Now button, and “3, 6, 12 months gift subscriptions now available.”' }
+    ],
+    id: 'gb', badge: 'GFT', name: 'Gifting Banner A/B Mobile', meta: 'Dec 11, 2026 · 5 users',
+    eyebrow: 'Unmoderated A/B test  /  December 10–11, 2026',
+    title: 'Bookshelf+ Gifting Ad, A/B Mobile',
+    breadcrumb: 'Bookshelf+  /  Gifting Banner A/B Mobile',
+    lede: 'Five unmoderated smartphone sessions testing the current Bookshelf+ gifting ad (A) against one that says what the gift is (B), as the hero of a copy of the live homepage: shop for a reader’s gift, then read, tap and compare the two.',
+    stats: [
+      { n: '5', label: 'Participants', accent: false },
+      { n: '0 of 4', label: 'Tapped an ad while shopping', accent: false },
+      { n: '5 of 5', label: 'Found B clearer', accent: false },
+      { n: '4 of 5', label: 'Would tap B', accent: true }
+    ],
+    scenarioQuote: '“The holidays are coming up, and there’s someone on your list who loves to read. You’ve opened the Deseret Book website on your phone to look for a gift for them. Please think out loud the whole time.”',
+    scenarioNote: 'Jerry, Marlene and Joe ran order AB: Version A first (tasks 3–5), then Version B (tasks 7–9). Sarah and Jill ran order BA. Each round started with an open gift search that passed the ad without naming it, then asked about “the banner” before and after tapping it. Everyone then saw both ads side by side and compared them (tasks 10–11).',
+    themeLabel: { all: 'All tasks' },
+    sessionRows: [
+      { label: 'Study', value: 'Bookshelf Gifting Banner – A/B Mobile · Test 6291426' },
+      { label: 'Test plan', value: 'Test Plan: Bookshelf Gifting Ad · Linear DBD-45' },
+      { label: 'Version A', value: 'deseretbook.github.io/bookshelf-prototype/dbd-45-version-a/' },
+      { label: 'Version B', value: 'deseretbook.github.io/bookshelf-prototype/dbd-45-version-b/' },
+      { label: 'Ordered', value: 'December 10, 2026 · Leo Sansonovicz' },
+      { label: 'Sessions completed', value: '5 of 5 · December 10, 2:10pm, 2:29pm, 3:17pm and 3:44pm, and December 11, 7:03am PST' },
+      { label: 'Setup', value: 'Unmoderated, smartphone · 3 iOS, 2 Android · United States' },
+      { label: 'Screener', value: 'Married · Christian affiliation' }
+    ],
+    notes: [
+      'Hypotheses come from the Test Plan: Bookshelf Gifting Ad (Linear DBD-45), numbered 1 to 5 there and H-01 to H-05 here. F-01 to F-04 cover the other questions, one card per question.',
+      'The plan called for ten testers, five in each order. This round has five: Jerry, Marlene and Joe saw A first, and Sarah and Jill saw B first. Three of the five replaced earlier sessions (6291426D, G and J).',
+      'UserTesting numbers the tasks differently from the plan. Plan Task 1 (look for a gift) is Task 3 for A and Task 7 for B. Plan Task 2 (before the tap) is Tasks 4 and 8, plan Task 3 (after the tap) is Tasks 5 and 9, and plan Task 4 (compare) is Tasks 10 and 11.',
+      'H-02’s tap rate counts only each tester’s first version, as the plan says. H-03 and H-04 are affected by order: everyone who answered about B after tapping had already seen the gifting page through A.',
+      'Sarah’s session is mostly missing. Her timed tasks lasted 3 to 6 seconds with no taps, and her speech is filed under the wrong tasks. Her answers here come from her description of B, the side-by-side and the wrap-up.',
+      'The plan’s 1-to-5 “would you tap it” rating was not collected; nobody gave a number.',
+      'The plan describes Version A with a Shop Now button and 6 and 12-month cards. The version tested, shown in Task 10 and under Designs tested, has a Save Now button and a 3-month card, and Jerry and Joe quoted it that way.',
+      'Ages match the panel. Household details are from the panel, with anything said on camera added.',
+      'Quotes are lightly cleaned from the automated transcript, with filler removed and brand and product names corrected. Wording and meaning are otherwise unchanged.'
+    ]
+  },
+
   cd: {
     findings: CD_FINDINGS, participants: CD_PARTICIPANTS, comparison: null, unprompted: CD_UNPROMPTED, nextSteps: CD_NEXT_STEPS, people: CD_P,
     unpromptedIntro: 'Everything below was raised by participants on their own, outside the eight hypotheses.',
@@ -2042,10 +2679,10 @@ const STUDIES = {
   }
 };
 
-const ORDER = ['cd', 'cx', 'bm', 'bd', 'ht', 'ab', 'r2', 'r1'];
+const ORDER = ['gr', 'gb','cd', 'cx', 'bm', 'bd', 'ht', 'ab', 'r2', 'r1'];
 
 // Direct links: each study has a plain #name, the only hash form the artifact host passes through.
-const SLUG = { cd: 'cart-drawer-mobile', cx: 'bookshelf-cancellation', bm: 'bookshelf-ab-mobile', bd: 'bookshelf-ab-desktop', ht: 'banner-as-button', ab: 'copy-ab-test', r2: 'ecomm-v2', r1: 'ecomm-v1' };
+const SLUG = { gr: 'gifting-banner-rerun', gb: 'gifting-banner-mobile', cd: 'cart-drawer-mobile', cx: 'bookshelf-cancellation', bm: 'bookshelf-ab-mobile', bd: 'bookshelf-ab-desktop', ht: 'banner-as-button', ab: 'copy-ab-test', r2: 'ecomm-v2', r1: 'ecomm-v1' };
 const ARTIFACT_URL = 'https://claude.ai/artifact/ALDf76uzhYcfT9SG2roaCn';
 const studyFromHash = () => {
   let h = '';
@@ -2066,7 +2703,7 @@ const SIDEBAR_W = 268;
 const SIDEBAR_W_COLLAPSED = 64;
 
 class Component extends DCLogic {
-  state = { theme: 'all', verdict: null, sidebarOpen: true, study: studyFromHash() || 'cd', openDesigns: {}, copyState: 'idle', narrow: isNarrow(), drawerOpen: false };
+  state = { theme: 'all', verdict: null, sidebarOpen: true, study: studyFromHash() || 'gr', openDesigns: {}, quoteVer: {}, copyState: 'idle', narrow: isNarrow(), drawerOpen: false };
 
   renderVals() {
     if (this.state.verdict === null) this.state.verdict = 'all';
@@ -2111,6 +2748,23 @@ class Component extends DCLogic {
           if (has(2) || has(3)) return site('Concept A', 'Concept A');
           if (has(4) || has(5)) return site('Concept B', 'Concept B');
           return site('Concept A', 'Concept A').concat(site('Concept B', 'Concept B'));
+        case 'gr': {
+          const adA = [{ label: ST.designs[0].label, src: ST.designs[0].src, url: row('Version A'), alt: ST.designs[0].alt, mobile: true }];
+          const adB = [{ label: ST.designs[1].label, src: ST.designs[1].src, url: row('Version B'), alt: ST.designs[1].alt, mobile: true }];
+          const page = [{ label: 'Gifting page', src: 'assets/designs/gift-page-mobile.jpg', alt: 'The Bookshelf+ gifting page both ads link to: the 50% off 3-month offer, length options with prices, the card-on-file and auto-renew notes, and the questions list' }];
+          const any = ns => ns.some(has);
+          if (any([20, 21, 22, 23, 24])) return adA.concat(adB);
+          const a = any([3, 4, 5, 6, 7, 8, 9, 10]), b = any([12, 13, 14, 15, 16, 17, 18, 19]);
+          return (a ? adA : []).concat(b ? adB : []).concat(any([7, 8, 9, 16, 17, 18]) ? page : []);
+        }
+        case 'gb': {
+          const adA = [{ label: ST.designs[0].label, src: ST.designs[0].src, url: row('Version A'), alt: ST.designs[0].alt, mobile: true }];
+          const adB = [{ label: ST.designs[1].label, src: ST.designs[1].src, url: row('Version B'), alt: ST.designs[1].alt, mobile: true }];
+          const page = [{ label: 'Gifting page', src: 'assets/designs/gift-page-mobile.jpg', alt: 'The Bookshelf+ gifting page both ads link to: the 50% off 3-month offer, length options with prices, the card-on-file and auto-renew notes, and the questions list' }];
+          if (has(10) || has(11)) return adA.concat(adB);
+          const a = has(3) || has(4) || has(5), b = has(7) || has(8) || has(9);
+          return (a ? adA : []).concat(b ? adB : []).concat(has(5) || has(9) ? page : []);
+        }
         case 'cd': {
           const protoD = [{ label: ST.designs[0].label, src: ST.designs[0].src, url: row('Prototype'), alt: ST.designs[0].alt }];
           const liveD = [{ label: ST.designs[1].label, src: ST.designs[1].src, url: row('Live site'), alt: ST.designs[1].alt }];
@@ -2139,10 +2793,13 @@ class Component extends DCLogic {
     const isABStudy = ST.findings.some(f => variantsOf(f).A || variantsOf(f).B);
     const variant = isABStudy ? (this.state.variant || 'all') : 'all';
     const variantWord = ST.id === 'ab' ? 'Concept' : 'Version';
+    const verdictsOf = f => f.verdictByVersion
+      ? (variant === 'all' ? [f.verdictByVersion.A, f.verdictByVersion.B] : [f.verdictByVersion[variant]])
+      : [f.verdict];
     const shown = ST.findings.filter(f =>
       (variant === 'all' || variantsOf(f)[variant]) &&
       (this.state.theme === 'all' || f.task === this.state.theme) &&
-      (this.state.verdict === 'all' || f.verdict === this.state.verdict)
+      (this.state.verdict === 'all' || verdictsOf(f).indexOf(this.state.verdict) > -1)
     ).map(f => ({
       ...f,
       ...(() => {
@@ -2173,15 +2830,51 @@ class Component extends DCLogic {
           }
         };
       })(),
+      idLabel: /^H-/.test(f.id) ? 'Hypothesis' : /^F-/.test(f.id) ? 'Finding' : f.id,
       anchor: 'finding-' + ST.id + '-' + f.id,
       verdictLabel: (f.verdict === 'early' && ST.earlyN) ? 'Early signal \u00b7 n=' + ST.earlyN : V[f.verdict].label,
       badgeStyle: { ...BADGE_BASE, background: V[f.verdict].bg },
-      quotes: Object.keys(PEOPLE).map(Number).sort((a, b) => a - b).map(n => {
-        const q = f.quotes.find(x => x.p === n);
-        const noTranscript = (ST.noTranscript || []).indexOf(n) > -1;
-        const order = orderOf(n);
-        return { who: PEOPLE[n], order, hasOrder: !!order, text: q ? q.text : (noTranscript ? 'No transcript was captured for this session \u2014 timing data only.' : 'No answer to this question in the transcript.') };
-      })
+      // A/B answer switch: shown when a finding has answers tagged for both versions.
+      ...(() => {
+        const key = ST.id + ':' + f.id;
+        const split = f.quotes.some(q => q.v === 'A') && f.quotes.some(q => q.v === 'B');
+        const vbv = f.verdictByVersion, vf = this.state.verdict;
+        const sel = split ? (this.state.quoteVer[key] || (vbv && vf !== 'all' && vbv.B === vf && vbv.A !== vf ? 'B' : (variant === 'B' ? 'B' : 'A'))) : null;
+        const t = 'translateX(' + (sel === 'B' ? 100 : 0) + '%)';
+        return {
+          splitVersions: split,
+          ...(f.verdictByVersion && sel ? { verdictLabel: V[f.verdictByVersion[sel]].label, badgeStyle: { ...BADGE_BASE, background: V[f.verdictByVersion[sel]].bg } } : {}),
+          quotesGridStyle: { background: '#f5f5f7', borderRadius: '16px', overflow: 'hidden', marginTop: split ? '16px' : '28px' },
+          answerIndicatorStyle: {
+            position: 'absolute', top: '4px', bottom: '4px', left: '4px', width: 'calc((100% - 8px) / 2)',
+            borderRadius: '999px', background: '#1d1d1f', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.18)',
+            transform: t, WebkitTransform: t,
+            transition: 'transform 320ms ' + EASE + ', -webkit-transform 320ms ' + EASE
+          },
+          answerTabs: ['A', 'B'].map(v => ({
+            label: variantWord + ' ' + v,
+            pressed: sel === v ? 'true' : 'false',
+            onClick: () => this.setState(s => ({ quoteVer: { ...s.quoteVer, [key]: v } })),
+            style: {
+              position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              padding: '9px 12px', border: 'none', borderRadius: '999px', background: 'transparent', cursor: 'pointer',
+              fontFamily: '"Inter", sans-serif', fontSize: '14px', fontWeight: 500, lineHeight: 1, whiteSpace: 'nowrap',
+              color: sel === v ? '#ffffff' : '#1d1d1f', transition: 'color 320ms ' + EASE
+            }
+          })),
+          quotes: Object.keys(PEOPLE).map(Number).sort((a, b) => a - b).map(n => {
+            const q = split
+              ? (f.quotes.find(x => x.p === n && x.v === sel) || f.quotes.find(x => x.p === n && x.v === 'AB'))
+              : f.quotes.find(x => x.p === n);
+            const noTranscript = (ST.noTranscript || []).indexOf(n) > -1;
+            const order = orderOf(n);
+            const showTag = !!(q && q.v) && (!split || q.v === 'AB');
+            return { who: PEOPLE[n], order, hasOrder: !!order, version: showTag ? QUOTE_VERSION[q.v] : '', hasVersion: showTag, hasAnswer: !!q,
+              text: q ? q.text : (noTranscript ? 'No transcript was captured for this session — timing data only.'
+                : split ? 'No answer about ' + variantWord + ' ' + sel + ' in the transcript.' : 'No answer to this question in the transcript.') };
+          })
+        };
+      })()
     }));
 
     const narrow = this.state.narrow;
@@ -2297,7 +2990,7 @@ class Component extends DCLogic {
       unpromptedIntro: ST.unpromptedIntro || 'The script asked two questions and nothing else. Everything below was raised by the testers on their own, inside the think-aloud, and sits outside both hypotheses.',
       preliminary: ST.preliminary,
       showUnprompted: !!(ST.unprompted && ST.unprompted.length),
-      unprompted: (ST.unprompted || []).map(u => ({ n: u.n, title: u.title, body: u.body, quotes: u.quotes.map(q => ({ who: PEOPLE[q.p], order: orderOf(q.p), hasOrder: !!orderOf(q.p), text: q.text })) })),
+      unprompted: (ST.unprompted || []).map(u => ({ n: u.n, title: u.title, body: u.body, quotes: u.quotes.map(q => ({ who: PEOPLE[q.p], order: orderOf(q.p), hasOrder: !!orderOf(q.p), version: q.v ? QUOTE_VERSION[q.v] : '', hasVersion: !!q.v, text: q.text })) })),
       participants: ST.participants,
       participantCols: (ST.participants[0] ? ST.participants[0].facts : []).map((f, j, all) => ({
         label: ({ 'Faith affiliation': 'Faith', 'Household income': 'Income' })[f.label] || f.label,
@@ -2339,7 +3032,7 @@ class Component extends DCLogic {
       shownLabel: shown.length + ' of ' + ST.findings.length + ' shown',
       isABStudy,
       verdictSummary: ['validated', 'partial', 'mixed', 'risk'].map(k => {
-        const items = shown.filter(f => f.verdict === k).map(f => ({ id: f.id, statement: f.statement, href: '#finding-' + ST.id + '-' + f.id }));
+        const items = shown.filter(f => verdictsOf(f).indexOf(k) > -1).map(f => ({ id: f.id, statement: (f.verdictByVersion && variant === 'all') ? f.statement + ' (' + variantWord + ' ' + (f.verdictByVersion.A === k ? 'A' : 'B') + ')' : f.statement, href: '#finding-' + ST.id + '-' + f.id }));
         return {
           label: V[k].label, count: String(items.length), items, isEmpty: items.length === 0,
           pillStyle: { ...BADGE_BASE, background: V[k].bg, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' },
@@ -2366,7 +3059,7 @@ class Component extends DCLogic {
           label: v.label,
           count: v.key === 'all' ? ST.findings.length : ST.findings.filter(f => variantsOf(f)[v.key]).length,
           pressed: on ? 'true' : 'false',
-          onClick: () => this.setState({ variant: v.key, theme: 'all' }),
+          onClick: () => this.setState({ variant: v.key, theme: 'all', quoteVer: {} }),
           style: {
             position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             padding: '10px 12px', border: 'none', borderRadius: '999px', background: 'transparent', cursor: 'pointer',
@@ -2389,9 +3082,9 @@ class Component extends DCLogic {
       ).filter(v => v.key === 'all' || (ST.preliminary ? v.key === 'early' : v.key !== 'early')).map(v => ({
         label: v.label,
         dot: v.dot,
-        count: v.key === 'all' ? ST.findings.length : ST.findings.filter(f => f.verdict === v.key).length,
+        count: v.key === 'all' ? ST.findings.length : ST.findings.filter(f => verdictsOf(f).indexOf(v.key) > -1).length,
         on: this.state.verdict === v.key ? 'true' : 'false',
-        onClick: () => this.setState({ verdict: v.key })
+        onClick: () => this.setState({ verdict: v.key, quoteVer: {} })
       }))
     };
   }
