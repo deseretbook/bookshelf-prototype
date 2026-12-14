@@ -1725,6 +1725,18 @@ html, body { height: 100%; margin: 0; }
 .gv-m { font: 400 12.5px/17px var(--font-body); color: var(--fg-secondary); margin: 2px 0 6px; }
 .gv-s { font: 400 12.5px/17px var(--font-body); color: var(--accent); margin-top: 4px; }
 .gv-card .progress-mini { width: 100%; }
+
+.plan-card-author { font: 400 14px/19px var(--font-body); color: var(--fg-secondary); margin-top: 1px; }
+.sp-plan-card-info .plan-card-progress { font-size: 13px; font-weight: 600; margin-top: 3px; }
+.gv-cover { position: relative; }
+.gv-badge { position: absolute; left: 6px; bottom: 6px; width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: #fff; }
+.gv-badge.eb { background: #A47A52; }
+.gv-badge.ab { background: #E5372D; }
+.gv-badge svg { width: 18px; height: 18px; }
+.gv-a { font: 400 14px/19px var(--font-body); color: var(--fg-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gv-t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.gv-m { margin: 6px 0 0; }
+.gv-s { font-weight: 600; font-size: 13px; }
 </style>
 
 <div class="phone-frame" id="app">
@@ -4659,10 +4671,11 @@ function renderGvMenu() {
   el.parentNode.parentNode.appendChild(back);
 }
 function allPlansGrid(mine) {
+  // Same pattern as the Library grid: the cover with a small format badge, then title, author, the goal type and the day as text
   return `<div class="gv-grid">${mine.map(id => [id, PLANS[id]]).map(([id, plan]) => {
     const f = goalFmt(plan), st = isFinished(id) ? 'Finished' : isStarted(id) ? `Day ${todayIndex(id) + 1} of ${plan.duration}` : upcomingPlans.has(id) ? `Starts ${fmtShort(upDate(id))}` : '';
-    const bar = isStarted(id) && !isFinished(id) ? `<div class="progress-mini"><div class="progress-mini-fill" style="width: ${Math.max(planPct(id), 2)}%"></div></div>` : '';
-    return `<div class="gv-card" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')"><div class="gv-cover">${plan.source === 'book' && plan.bookId ? bookImg(plan.bookId) : illus(id, 'sp-plan-thumb')}</div><div class="gv-t">${esc(plan.title)}</div><div class="gv-m">${goalMeta(plan)}</div>${bar}<div class="gv-s">${st}</div></div>`;
+    const badge = f ? `<span class="gv-badge ${f === 'EB' ? 'eb' : 'ab'}" aria-label="${FMT_NAME[f]}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</span>` : '';
+    return `<div class="gv-card" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')"><div class="gv-cover">${plan.source === 'book' && plan.bookId ? bookImg(plan.bookId) : illus(id, 'sp-plan-thumb')}${badge}</div><div class="gv-t">${esc(plan.title)}</div>${plan.author ? `<div class="gv-a">${esc(plan.author)}</div>` : ''}<div class="gv-m">${goalTag(plan)}</div><div class="gv-s">${st}</div></div>`;
   }).join('')}</div>`;
 }
 function allPlansCards(mine) {
@@ -4671,7 +4684,7 @@ function allPlansCards(mine) {
     if (isFinished(id)) {
       statusHtml = `<div style="font-size: 12px; color: var(--accent); margin-top: 4px;">Finished</div>`;
     } else if (isStarted(id)) {
-      statusHtml = `<div class="plan-card-progress"><div class="progress-mini"><div class="progress-mini-fill" style="width: ${Math.max(planPct(id), 2)}%"></div></div> Day ${todayIndex(id) + 1} of ${plan.duration}</div>`;
+      statusHtml = `<div class="plan-card-progress">Day ${todayIndex(id) + 1} of ${plan.duration}</div>`;
     } else if (upcomingPlans.has(id)) {
       statusHtml = `<div class="sp-saved">Starts ${fmtShort(upDate(id))}</div>`;
     }
@@ -4679,6 +4692,7 @@ function allPlansCards(mine) {
       ${illus(id, 'sp-plan-thumb')}
       <div class="sp-plan-card-info">
         <div class="plan-card-title">${plan.title}</div>
+        ${plan.author ? `<div class="plan-card-author">${esc(plan.author)}</div>` : ''}
         <div class="plan-card-meta">${goalMeta(plan)}</div>
         ${statusHtml}
       </div>
@@ -4888,13 +4902,14 @@ function miniCard(id, kind) {
 function planRow(id, kind) {
   const p = PLANS[id];
   let status = '';
-  if (kind === 'progress') status = `<div class="plan-card-progress"><div class="progress-mini"><div class="progress-mini-fill" style="width: ${Math.max(planPct(id), 2)}%"></div></div> Day ${todayIndex(id) + 1} of ${p.duration}</div>`;
+  if (kind === 'progress') status = `<div class="plan-card-progress">Day ${todayIndex(id) + 1} of ${p.duration}</div>`;
   else if (kind === 'saved') status = `<div class="sp-saved">Starts ${fmtShort(upDate(id))}</div>`;
   else status = `<div class="sp-saved">Finished · ${p.duration} days</div>`; // status + amount only (Fiore)
   return `<div class="sp-plan-card mp-row" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')">
     ${illus(id, 'sp-plan-thumb')}
     <div class="sp-plan-card-info">
       <div class="plan-card-title">${p.title}${!libLike() && downloadedPlans.has(id) ? DOWNLOAD_ICON : ''}</div>
+      ${p.author ? `<div class="plan-card-author">${esc(p.author)}</div>` : ''}
       <div class="plan-card-meta">${goalMeta(p)}</div>
       ${status}
     </div>
