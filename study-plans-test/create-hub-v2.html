@@ -2874,8 +2874,8 @@ let notificationsOn = true;  // tweak: phone notifications for Bookshelf
 const paceShift = {};        // days added to or removed from a plan's schedule (missed days, Catch me up)
 const BOOK_OF_MORMON = ['1 Nephi', '2 Nephi', 'Jacob', 'Enos', 'Mosiah', 'Alma', 'Helaman', '3 Nephi', 'Ether', 'Moroni', 'D&C'];
 
-const TODAY_DATE = new Date(2026, 10, 18); // prototype "today": Wed, Nov 18
-const TODAY_WEEKDAY = 2; // Monday-based index for Wednesday
+const TODAY_DATE = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })(); // v2: "today" is the real date, so the start date of a new goal is always today and moves on each day
+const TODAY_WEEKDAY = (TODAY_DATE.getDay() + 6) % 7; // Monday-based index of today
 const TYPE_LABEL = { scripture: 'Scripture', ebook: 'Ebook', audiobook: 'Audiobook', song: 'Music', reflection: 'Reflection' };
 const TYPE_ICON = {
   scripture: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v7l2-1.5L13 10V3"/>',
