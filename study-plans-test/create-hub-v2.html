@@ -1699,6 +1699,23 @@ html, body { height: 100%; margin: 0; }
 
 
 
+
+.gm { display: inline-flex; align-items: flex-start; gap: 5px; }
+.gm .fmt-c { flex: none; margin-top: 0; }
+.gm-t { min-width: 0; }
+.gm .bk-fmt { width: 16px; height: 16px; }
+.gv-toggle { display: inline-flex; background: rgba(118,118,128,0.12); border-radius: 9px; padding: 2px; }
+.gv-toggle button { border: none; background: none; width: 34px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: var(--fg-secondary); cursor: pointer; padding: 0; }
+.gv-toggle button.on { background: #fff; color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.gv-toggle svg { width: 18px; height: 18px; }
+.gv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding: 4px 20px 24px; }
+.gv-card { cursor: pointer; min-width: 0; }
+.gv-cover { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: var(--card-muted, #eee); box-shadow: 0 4px 14px rgba(0,0,0,.14); margin-bottom: 10px; }
+.gv-cover img, .gv-cover .illus { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gv-t { font: 600 15px/20px var(--font-body); color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gv-m { font: 400 12.5px/17px var(--font-body); color: var(--fg-secondary); margin: 2px 0 6px; }
+.gv-s { font: 400 12.5px/17px var(--font-body); color: var(--accent); margin-top: 4px; }
+.gv-card .progress-mini { width: 100%; }
 </style>
 
 <div class="phone-frame" id="app">
@@ -2109,7 +2126,11 @@ html, body { height: 100%; margin: 0; }
       <!-- The user's own goals (saved, in progress, finished) -->
       <div style="display: flex; align-items: center; padding: 12px 20px 8px;">
         <h3 style="flex: 1; font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0;">Your goals</h3>
-        <span style="font-size: 14px; color: var(--fg-tertiary);" id="spAllCount"></span>
+        <span style="font-size: 14px; color: var(--fg-tertiary); margin-right: 10px;" id="spAllCount"></span>
+        <div class="gv-toggle" id="gvToggle" role="group" aria-label="View">
+          <button data-v="list" onclick="setGoalsView('list')" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <button data-v="grid" onclick="setGoalsView('grid')" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
+        </div>
       </div>
       <div id="spAllPlans" style="padding-bottom: 16px;"></div>
       </div>
@@ -2190,6 +2211,16 @@ html, body { height: 100%; margin: 0; }
   <div class="sheet" id="bookFormatSheet" role="dialog" aria-modal="true" aria-label="Choose a format">
     <div class="sheet-grip"></div>
     <div id="bookFormatBody"></div>
+  </div>
+  <div class="dlg-back" id="dupDlg" hidden>
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dupTitle" aria-describedby="dupBody">
+      <div class="dlg-t" id="dupTitle">You already have this goal</div>
+      <div class="dlg-b" id="dupBody"></div>
+      <div class="dlg-a col">
+        <button type="button" class="p" onclick="dupViewGoal()">View my goal</button>
+        <button type="button" class="q" onclick="closeDupDlg()">Cancel</button>
+      </div>
+    </div>
   </div>
   <div class="dlg-back" id="readDoneDlg" hidden>
     <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="readDoneTitle" aria-describedby="readDoneBody">
@@ -3940,6 +3971,7 @@ function rdMore() {
 function createGoalFromBook(id, fmt) {
   closeSheets(); if (needUpgrade()) return;
   const i = BOOKS.findIndex(b => b.id === id); if (i < 0) return;
+  { const g = dupGoalFor(i, fmt); if (g) { showDupDlg(g); return; } }
   if (currentScreen === 'ereader' || currentScreen === 'player') rdStop();
   resetCreate(); aiStep = 'bookform'; bookDraft.book = i; bookDraft.format = fmt; bookDraft.name = ''; bkStepN = 2;
   setTabActive('studyplans'); navigateTo('ai');
@@ -4587,6 +4619,15 @@ function updateSaveButton() {
   btn.querySelector('svg').setAttribute('fill', saved ? 'currentColor' : 'none');
 }
 
+let goalsView = 'list'; // My Goals: 'list' | 'grid'
+function setGoalsView(v) { goalsView = v; populateStudyPlansDetail(); }
+function allPlansGrid(mine) {
+  return `<div class="gv-grid">${mine.map(id => [id, PLANS[id]]).map(([id, plan]) => {
+    const f = goalFmt(plan), st = isFinished(id) ? 'Finished' : isStarted(id) ? `Day ${todayIndex(id) + 1} of ${plan.duration}` : upcomingPlans.has(id) ? `Starts ${fmtShort(upDate(id))}` : '';
+    const bar = isStarted(id) && !isFinished(id) ? `<div class="progress-mini"><div class="progress-mini-fill" style="width: ${Math.max(planPct(id), 2)}%"></div></div>` : '';
+    return `<div class="gv-card" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')"><div class="gv-cover">${plan.source === 'book' && plan.bookId ? bookImg(plan.bookId) : illus(id, 'sp-plan-thumb')}</div><div class="gv-t">${esc(plan.title)}</div><div class="gv-m">${goalMeta(plan)}</div>${bar}<div class="gv-s">${st}</div></div>`;
+  }).join('')}</div>`;
+}
 function allPlansCards(mine) {
   return mine.map(id => [id, PLANS[id]]).map(([id, plan]) => {
     let statusHtml = '';
@@ -4601,7 +4642,7 @@ function allPlansCards(mine) {
       ${illus(id, 'sp-plan-thumb')}
       <div class="sp-plan-card-info">
         <div class="plan-card-title">${plan.title}</div>
-        <div class="plan-card-meta">${goalTag(plan)} · ${plan.duration} days</div>
+        <div class="plan-card-meta">${goalMeta(plan)}</div>
         ${statusHtml}
       </div>
       <svg width="18" height="18" fill="none" stroke="var(--fg-tertiary)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
@@ -4622,7 +4663,8 @@ function populateStudyPlansDetail() {
   document.getElementById('spEmptyBody').textContent = ai ? 'Goals you create will show up here.' : 'When you start or save a goal, it will show up here. Find one that fits you in My Goals.';
   const eb = document.getElementById('spEmptyBtn'); eb.textContent = ai ? 'Create a goal' : 'Browse goals'; eb.setAttribute('onclick', 'startGoalCreate()');
   document.getElementById('spAllCount').textContent = mine.length;
-  document.getElementById('spAllPlans').innerHTML = allPlansCards(mine);
+  document.getElementById('spAllPlans').innerHTML = goalsView === 'grid' ? allPlansGrid(mine) : allPlansCards(mine);
+  document.querySelectorAll('#gvToggle button').forEach(b => b.classList.toggle('on', b.dataset.v === goalsView));
 }
 
 
@@ -4815,7 +4857,7 @@ function planRow(id, kind) {
     ${illus(id, 'sp-plan-thumb')}
     <div class="sp-plan-card-info">
       <div class="plan-card-title">${p.title}${!libLike() && downloadedPlans.has(id) ? DOWNLOAD_ICON : ''}</div>
-      <div class="plan-card-meta">${metaFocus(p)} · ${durationLabel(p)}</div>
+      <div class="plan-card-meta">${goalMeta(p)}</div>
       ${status}
     </div>
   </div>`;
@@ -5460,6 +5502,9 @@ const aiTextLabel = p => (p.source === 'ai' && aiLabelMode === 'label') ? `<span
 
 // "Milestone book goal" / "Timed book goal": the goal type comes first so the list says it at a glance
 const goalTag = p => (p.source === 'book' && p.sched) ? (p.sched.type === 'milestone' ? 'Milestone' : 'Timed') + ' book goal' : p.focus;
+// Book goals: the format with its icon, then the goal type. "eBook · Timed book goal · 14 days"
+const goalFmt = p => p.source === 'book' && p.days && p.days[0] ? (p.days[0][0][0] === EB ? 'EB' : 'AB') : null;
+const goalMeta = p => { const f = goalFmt(p); return f ? `<span class="gm"><span class="fmt-c ${f === 'EB' ? 'eb' : 'ab'}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</span><span class="gm-t">${FMT_NAME[f]} · ${goalTag(p)} · ${p.duration} days</span></span>` : `${goalTag(p)} · ${p.duration} days`; };
 const metaFocus = p => (p.source === 'ai' && aiLabelMode === 'label') ? 'Created with Gospel Study AI' : goalTag(p);
 /* ---------- Create flow: form → build → preview → save or start ---------- */
 const AI_KINDS = [
@@ -6045,7 +6090,20 @@ function bkSaveEdit() {
   bkEdit = null; aiDraft = null; bookDraft = null;
   navigateTo('detail', id); showToast('Goal updated');
 }
-function bkGoStep(n) { if (n === 2 && bookDraft.book === null) return; bkStepN = n; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
+// One goal per book and format: a second one would replace the first and restart its progress
+function dupGoalFor(bookIdx, fmt) {
+  const b = BOOKS[bookIdx]; if (!b || !fmt) return null;
+  return Object.keys(PLANS).find(pid => { const p = PLANS[pid]; return p.source === 'book' && p.bookId === b.id && goalFmt(p) === fmt && (startedPlans.has(pid) || upcomingPlans.has(pid)) && !finishedPlans.has(pid); }) || null;
+}
+let dupPending = null;
+function showDupDlg(pid) {
+  const p = PLANS[pid], f = goalFmt(p); dupPending = pid;
+  document.getElementById('dupBody').textContent = `You already have an ${f === 'EB' ? 'eBook' : 'audiobook'} goal for “${p.title}”. A new one would replace it and start your progress from scratch.`;
+  document.getElementById('dupDlg').hidden = false;
+}
+function closeDupDlg() { document.getElementById('dupDlg').hidden = true; dupPending = null; }
+function dupViewGoal() { const pid = dupPending; closeDupDlg(); if (!pid) return; setTabActive('studyplans'); navigateTo('detail', pid); detailReturn = 'study-plans-detail'; }
+function bkGoStep(n) { if (n === 2 && bookDraft.book === null) return; if (n === 2 && !bkEdit) { const g = dupGoalFor(bookDraft.book, bookDraft.format); if (g) { showDupDlg(g); return; } } bkStepN = n; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
 function bookFormHtml() {
   const d = bookDraft, chosen = d.book !== null;
   if (bkStepN === 2 && chosen) {
@@ -6085,6 +6143,7 @@ function bkDays(v, final) {
 }
 function bkBuild() {
   if (bookDraft.book === null || needUpgrade()) return;
+  { const g = !bkEdit && dupGoalFor(bookDraft.book, bookDraft.format); if (g) { showDupDlg(g); return; } }
   bkSync();
   aiPlan = generateBookPlan(bookDraft, 'bk-' + (++aiCounter) + '-' + BOOKS[bookDraft.book].id);
   aiSave(true); // the plan is saved and opens right away: no review step, no "save for later"
