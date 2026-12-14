@@ -1674,6 +1674,7 @@ html, body { height: 100%; margin: 0; }
 #screen-study-plans-detail .lib-header { padding-bottom: 8px; }
 .lib-header-actions button.gt-plus { background: var(--accent); box-shadow: 0 4px 14px rgba(0,109,104,.35); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .er-foot #erPct { text-align: right; }
+.er-corner-left { color: #E8792B; font-weight: 600; font-variant-numeric: tabular-nums; } /* a pop of the bookshelf+ orange */
 .er-corner-met { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-weight: 600; }
 .er-corner-met svg { width: 16px; height: 16px; }
 .pl-foot { display: flex; justify-content: flex-end; padding: 6px 24px 0; min-height: 26px; font: 400 16px/22px var(--ios-font); color: #5a5a5e; }
@@ -3880,7 +3881,7 @@ function rdFrac() {
 const RD_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 // "12 min left" (Timed) or "8 pages left" (Milestone). Goal met when the target is reached
 function rdLeftText() {
-  if (RD.mode === 'timed') { const sec = Math.max(0, RD.goalSecs - (rdSecs[RD.k] || 0)); return `${Math.max(1, Math.ceil(sec / 60))} min left`; }
+  if (RD.mode === 'timed') return `${hmsClock(Math.max(0, RD.goalSecs - (rdSecs[RD.k] || 0)))} left`; // a countdown with seconds, 29:59 and down
   if (RD.type === EB) { const n = Math.max(0, RD.pEnd - (RD.gp != null ? RD.gp : RD.page)); return `${n} ${n === 1 ? 'page' : 'pages'} left`; }
   return `${Math.max(1, Math.ceil((RD.endPos - RD.pos) / 60))} min left`;
 }
@@ -3890,7 +3891,7 @@ function rdGoalText(short) {
 }
 function rdCornerHtml() {
   if (RD.mode === 'plain' || !RD.counting) return '';
-  return (RD.reached || rdFrac() >= 1) ? `<span class="er-corner-met">Goal met ${RD_CHECK}</span>` : rdLeftText();
+  return (RD.reached || rdFrac() >= 1) ? `<span class="er-corner-met">Goal met ${RD_CHECK}</span>` : `<span class="er-corner-left">${rdLeftText()}</span>`;
 }
 function rdRing(f, done) {
   const C = 2 * Math.PI * 8;
