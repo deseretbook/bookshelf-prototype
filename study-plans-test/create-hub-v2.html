@@ -1704,10 +1704,19 @@ html, body { height: 100%; margin: 0; }
 .gm .fmt-c { flex: none; margin-top: 0; }
 .gm-t { min-width: 0; }
 .gm .bk-fmt { width: 16px; height: 16px; }
-.gv-toggle { display: inline-flex; background: rgba(118,118,128,0.12); border-radius: 9px; padding: 2px; }
-.gv-toggle button { border: none; background: none; width: 34px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: var(--fg-secondary); cursor: pointer; padding: 0; }
-.gv-toggle button.on { background: #fff; color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
-.gv-toggle svg { width: 18px; height: 18px; }
+.gv-more { position: relative; }
+.gv-dots { border: none; background: none; width: 34px; height: 30px; display: grid; place-items: center; color: var(--accent); cursor: pointer; padding: 0; }
+.gv-dots svg { width: 22px; height: 22px; }
+.gv-back { position: absolute; inset: 0; z-index: 40; }
+.gv-menu { position: absolute; right: 0; top: 34px; z-index: 50; width: 252px; background: rgba(250,250,250,.94); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); border-radius: 22px; box-shadow: 0 10px 40px rgba(0,0,0,.2); padding: 6px; }
+.gv-menu[hidden] { display: none; }
+.gvm-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: none; background: none; border-radius: 14px; text-align: left; font: 400 16px/22px var(--ios-font); color: #1a1a1a; cursor: pointer; }
+.gvm-row > svg:first-child { width: 22px; height: 22px; flex: none; }
+.gvm-row span { flex: 1; display: block; }
+.gvm-row em { display: block; font-style: normal; font-size: 13px; line-height: 17px; color: var(--fg-secondary); }
+.gvm-row .gvm-chev { width: 16px; height: 16px; color: var(--fg-secondary); flex: none; }
+.gvm-row.opt i { width: 22px; font-style: normal; text-align: center; font-size: 16px; }
+.gvm-row:active { background: rgba(0,0,0,.05); }
 .gv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding: 4px 20px 24px; }
 .gv-card { cursor: pointer; min-width: 0; }
 .gv-cover { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: var(--card-muted, #eee); box-shadow: 0 4px 14px rgba(0,0,0,.14); margin-bottom: 10px; }
@@ -2125,11 +2134,11 @@ html, body { height: 100%; margin: 0; }
 
       <!-- The user's own goals (saved, in progress, finished) -->
       <div style="display: flex; align-items: center; padding: 12px 20px 8px;">
-        <h3 style="flex: 1; font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0;">Your goals</h3>
+        <h3 style="flex: 1; font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0;">All your goals</h3>
         <span style="font-size: 14px; color: var(--fg-tertiary); margin-right: 10px;" id="spAllCount"></span>
-        <div class="gv-toggle" id="gvToggle" role="group" aria-label="View">
-          <button data-v="list" onclick="setGoalsView('list')" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-          <button data-v="grid" onclick="setGoalsView('grid')" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
+        <div class="gv-more">
+          <button class="gv-dots" id="gvDots" onclick="gvMenuToggle()" aria-label="Sort and view" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+          <div class="gv-menu" id="gvMenu" role="menu" hidden></div>
         </div>
       </div>
       <div id="spAllPlans" style="padding-bottom: 16px;"></div>
@@ -3013,7 +3022,7 @@ function navigateTo(screen, planId) {
   if (RS.includes(currentScreen) && !RS.includes(screen)) { stopStudyTimer(true); rdStop(); }
   document.getElementById('app').classList.toggle('reading', screen === 'ereader' || screen === 'player');
   if (planId) currentPlan = planId;
-  if (planId && screen === 'detail') lastPlanOpened = planId;
+  if (planId && screen === 'detail') { lastPlanOpened = planId; openedAt[planId] = Date.now(); }
   document.getElementById('app').classList.toggle('hero-top', screen === 'detail');
   if (screen !== 'detail') { delete document.getElementById('app').dataset.art; document.getElementById('app').style.removeProperty('--hero'); }
   document.getElementById('app').classList.toggle('ai-flow', screen === 'ai');
@@ -4620,7 +4629,35 @@ function updateSaveButton() {
 }
 
 let goalsView = 'list'; // My Goals: 'list' | 'grid'
-function setGoalsView(v) { goalsView = v; populateStudyPlansDetail(); }
+let goalsSort = 'added'; // 'added' | 'opened' | 'title' | 'progress'
+const GV_SORTS = [['added', 'Recently Added'], ['opened', 'Recently Opened'], ['title', 'Title'], ['progress', 'Progress']];
+const openedAt = {}; // when each goal was last opened
+let gvMenuState = null; // null | 'main' | 'sort'
+function setGoalsView(v) { goalsView = v; gvMenuState = null; populateStudyPlansDetail(); }
+function setGoalsSort(k) { goalsSort = k; gvMenuState = null; populateStudyPlansDetail(); }
+function sortGoals(ids) {
+  const order = new Map(ids.map((id, i) => [id, i])), pct = id => isFinished(id) ? 101 : isStarted(id) ? planPct(id) : -1;
+  const cmp = { added: (a, b) => order.get(b) - order.get(a), opened: (a, b) => (openedAt[b] || 0) - (openedAt[a] || 0) || order.get(b) - order.get(a), title: (a, b) => PLANS[a].title.localeCompare(PLANS[b].title), progress: (a, b) => pct(b) - pct(a) || order.get(a) - order.get(b) }[goalsSort];
+  return [...ids].sort(cmp);
+}
+function gvMenuToggle() { gvMenuState = gvMenuState ? null : 'main'; renderGvMenu(); }
+function gvMenuSet(v) { gvMenuState = v; renderGvMenu(); }
+function renderGvMenu() {
+  const el = document.getElementById('gvMenu'); if (!el) return;
+  el.hidden = !gvMenuState;
+  document.getElementById('gvBack') && document.getElementById('gvBack').remove();
+  if (!gvMenuState) return;
+  const lbl = GV_SORTS.find(x => x[0] === goalsSort)[1];
+  const sortIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3"/></svg>';
+  const view = goalsView === 'grid' ? `<button class="gvm-row" role="menuitem" onclick="setGoalsView('list')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>View as List</span></button>` : `<button class="gvm-row" role="menuitem" onclick="setGoalsView('grid')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span>View as Grid</span></button>`;
+  const chev = '<svg class="gvm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  const down = '<svg class="gvm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  if (gvMenuState === 'sort') el.innerHTML = `<button class="gvm-row two" onclick="gvMenuSet('main')">${sortIc}<span>Sort By<em>${lbl}</em></span>${down}</button>${GV_SORTS.map(([k, n]) => `<button class="gvm-row opt" role="menuitemradio" aria-checked="${k === goalsSort}" onclick="setGoalsSort('${k}')"><i>${k === goalsSort ? '✓' : ''}</i><span>${n}</span></button>`).join('')}${view}`;
+  else el.innerHTML = `<button class="gvm-row two" role="menuitem" onclick="gvMenuSet('sort')">${sortIc}<span>Sort By<em>${lbl}</em></span>${chev}</button>${view}`;
+  // a tap outside closes the menu
+  const back = document.createElement('div'); back.id = 'gvBack'; back.className = 'gv-back'; back.onclick = () => { gvMenuState = null; renderGvMenu(); };
+  el.parentNode.parentNode.appendChild(back);
+}
 function allPlansGrid(mine) {
   return `<div class="gv-grid">${mine.map(id => [id, PLANS[id]]).map(([id, plan]) => {
     const f = goalFmt(plan), st = isFinished(id) ? 'Finished' : isStarted(id) ? `Day ${todayIndex(id) + 1} of ${plan.duration}` : upcomingPlans.has(id) ? `Starts ${fmtShort(upDate(id))}` : '';
@@ -4663,8 +4700,9 @@ function populateStudyPlansDetail() {
   document.getElementById('spEmptyBody').textContent = ai ? 'Goals you create will show up here.' : 'When you start or save a goal, it will show up here. Find one that fits you in My Goals.';
   const eb = document.getElementById('spEmptyBtn'); eb.textContent = ai ? 'Create a goal' : 'Browse goals'; eb.setAttribute('onclick', 'startGoalCreate()');
   document.getElementById('spAllCount').textContent = mine.length;
-  document.getElementById('spAllPlans').innerHTML = goalsView === 'grid' ? allPlansGrid(mine) : allPlansCards(mine);
-  document.querySelectorAll('#gvToggle button').forEach(b => b.classList.toggle('on', b.dataset.v === goalsView));
+  const sorted = sortGoals(mine);
+  document.getElementById('spAllPlans').innerHTML = goalsView === 'grid' ? allPlansGrid(sorted) : allPlansCards(sorted);
+  renderGvMenu();
 }
 
 
