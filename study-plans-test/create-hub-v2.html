@@ -1671,6 +1671,7 @@ html, body { height: 100%; margin: 0; }
 .er-goalmark { width: 25px !important; height: 25px !important; left: -23px !important; top: 2px !important; }
 .er-goalmark svg { width: 25px !important; height: 25px !important; }
 #screen-study-plans-detail .lib-header { padding-bottom: 8px; }
+.lib-header-actions button.gt-plus { background: var(--accent); box-shadow: 0 4px 14px rgba(0,109,104,.35); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .er-foot #erPct { text-align: right; }
 .er-corner-met { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-weight: 600; }
 .er-corner-met svg { width: 16px; height: 16px; }
@@ -2076,7 +2077,7 @@ html, body { height: 100%; margin: 0; }
       <div class="lib-header">
         <div class="screen-title">My Goals</div>
         <div class="lib-header-actions">
-          <button onclick="startGoalCreate()" aria-label="Create a goal"><svg width="22" height="22" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="gt-plus" onclick="startGoalCreate()" aria-label="Create a goal"><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
       </div>
 
