@@ -2232,6 +2232,17 @@ html, body { height: 100%; margin: 0; }
     <div class="sheet-grip"></div>
     <div id="bookFormatBody"></div>
   </div>
+  <div class="dlg-back" id="doneDlg" hidden>
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="doneTitle" aria-describedby="doneBody">
+      <div class="dlg-t" id="doneTitle">You already finished this goal</div>
+      <div class="dlg-b" id="doneBody"></div>
+      <div class="dlg-a col">
+        <button type="button" class="p" onclick="doneRestart()">Restart goal</button>
+        <button type="button" class="q" onclick="doneEdit()">Edit goal</button>
+        <button type="button" class="q" style="border:none;background:none;color:var(--fg-secondary);font-weight:500" onclick="closeDoneDlg()">Cancel</button>
+      </div>
+    </div>
+  </div>
   <div class="dlg-back" id="dupDlg" hidden>
     <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dupTitle" aria-describedby="dupBody">
       <div class="dlg-t" id="dupTitle">You already have this goal</div>
@@ -3990,7 +4001,7 @@ function rdMore() {
 function createGoalFromBook(id, fmt) {
   closeSheets(); if (needUpgrade()) return;
   const i = BOOKS.findIndex(b => b.id === id); if (i < 0) return;
-  { const g = dupGoalFor(i, fmt); if (g) { showDupDlg(g); return; } }
+  if (guardGoal(i, fmt)) return;
   if (currentScreen === 'ereader' || currentScreen === 'player') rdStop();
   resetCreate(); aiStep = 'bookform'; bookDraft.book = i; bookDraft.format = fmt; bookDraft.name = ''; bkStepN = 2;
   setTabActive('studyplans'); navigateTo('ai');
@@ -6127,7 +6138,7 @@ function bkEditGoal() {
   bookDraft = { book: i, format: p.days[0][0][0] === EB ? 'EB' : 'AB', goal: timed ? 'for' : 'in', days: p.duration, minutes: p.timePerDay || 30, name: p.title !== BOOKS[i].title ? p.title : '', q: '', sched: sc };
   bkEdit = id; aiStep = 'bookform'; bkStepN = 2; navigateTo('ai');
 }
-function bkEditCancel() { const id = bkEdit; bkEdit = null; aiDraft = null; bookDraft = null; navigateTo('detail', id); }
+function bkEditCancel() { const id = bkEdit; bkEdit = null; bkRestart = null; aiDraft = null; bookDraft = null; navigateTo('detail', id); }
 function bkSaveEdit() {
   const id = bkEdit, old = PLANS[id]; if (!old) return;
   bkSync(); const np = generateBookPlan(bookDraft, id);
@@ -6135,6 +6146,10 @@ function bkSaveEdit() {
   PLANS[id] = np; DAY_NOTES[id] = np._notes;
   if (np.sched.remind) reminders[id] = fmt12(np.sched.time); else delete reminders[id];
   if (isStarted(id)) startDates[id] = new Date(np.sched.start + 'T12:00:00');
+  if (bkRestart === id) { // edited from "You already finished this goal": begin again with the new settings
+    bkRestart = null; beginGoalAgain(id);
+    if (np.sched.start > isoD(TODAY_DATE)) { startedPlans.delete(id); upcomingPlans.add(id); startDates[id] = new Date(np.sched.start + 'T12:00:00'); }
+  }
   if (upcomingPlans.has(id) && np.sched.start <= isoD(TODAY_DATE)) { // the start date is now today: the goal begins
     upcomingPlans.delete(id); startedPlans.add(id); startDates[id] = TODAY_DATE; delete selectedDay[id]; doneItems[id] = new Set(); paceShift[id] = 0; openGroups[id] = new Set();
   }
@@ -6146,7 +6161,41 @@ function dupGoalFor(bookIdx, fmt) {
   const b = BOOKS[bookIdx]; if (!b || !fmt) return null;
   return Object.keys(PLANS).find(pid => { const p = PLANS[pid]; return p.source === 'book' && p.bookId === b.id && goalFmt(p) === fmt && (startedPlans.has(pid) || upcomingPlans.has(pid)) && !finishedPlans.has(pid); }) || null;
 }
-let dupPending = null;
+let dupPending = null, donePending = null, bkRestart = null;
+// An active goal blocks (error). A finished goal for the same book and format asks: restart it, edit it, or cancel
+function finishedGoalFor(bookIdx, fmt) {
+  const b = BOOKS[bookIdx]; if (!b || !fmt) return null;
+  return Object.keys(PLANS).find(pid => { const p = PLANS[pid]; return p.source === 'book' && p.bookId === b.id && goalFmt(p) === fmt && finishedPlans.has(pid); }) || null;
+}
+function guardGoal(bookIdx, fmt) {
+  const a = dupGoalFor(bookIdx, fmt); if (a) { showDupDlg(a); return true; }
+  const f = finishedGoalFor(bookIdx, fmt); if (f) { showDoneDlg(f); return true; }
+  return false;
+}
+function showDoneDlg(pid) {
+  const p = PLANS[pid], f = goalFmt(p); donePending = pid;
+  document.getElementById('doneBody').textContent = `You already finished an ${f === 'EB' ? 'eBook' : 'audiobook'} goal for “${p.title}”. Restarting it clears your old progress and begins again from Day 1.`;
+  document.getElementById('doneDlg').hidden = false;
+}
+function closeDoneDlg() { document.getElementById('doneDlg').hidden = true; donePending = null; }
+function wipeGoalProgress(id) {
+  [rdSecs, rdPage, rdPosMap, rdGp, rdFar, studySecs].forEach(o => Object.keys(o).filter(k => k.startsWith(id + ':')).forEach(k => delete o[k]));
+}
+function beginGoalAgain(id) { // finished (or edited) goal starts again from today with nothing done
+  finishedPlans.delete(id); pausedPlans.delete(id); upcomingPlans.delete(id); startedPlans.add(id);
+  startDates[id] = TODAY_DATE; paceShift[id] = 0; doneItems[id] = new Set(); openGroups[id] = new Set(); delete selectedDay[id]; wipeGoalProgress(id);
+}
+function doneRestart() {
+  const pid = donePending; closeDoneDlg(); if (!pid) return;
+  beginGoalAgain(pid); currentPlan = pid; setTabActive('studyplans'); navigateTo('detail', pid); detailReturn = 'study-plans-detail';
+  showToast('Goal restarted. Day 1 is ready');
+}
+function doneEdit() {
+  const pid = donePending; closeDoneDlg(); if (!pid) return;
+  currentPlan = pid; bkEditGoal(); if (bkEdit !== pid) return;
+  const fresh = newSched(); bookDraft.sched.start = fresh.start; bookDraft.sched.end = fresh.end; bookDraft.sched.endT = fresh.endT; // new dates, same settings
+  bkRestart = pid; renderAI();
+}
 function showDupDlg(pid) {
   const p = PLANS[pid], f = goalFmt(p); dupPending = pid;
   document.getElementById('dupBody').textContent = `You already have an ${f === 'EB' ? 'eBook' : 'audiobook'} goal for “${p.title}”. A new one would replace it and start your progress from scratch.`;
@@ -6154,7 +6203,7 @@ function showDupDlg(pid) {
 }
 function closeDupDlg() { document.getElementById('dupDlg').hidden = true; dupPending = null; }
 function dupViewGoal() { const pid = dupPending; closeDupDlg(); if (!pid) return; setTabActive('studyplans'); navigateTo('detail', pid); detailReturn = 'study-plans-detail'; }
-function bkGoStep(n) { if (n === 2 && bookDraft.book === null) return; if (n === 2 && !bkEdit) { const g = dupGoalFor(bookDraft.book, bookDraft.format); if (g) { showDupDlg(g); return; } } bkStepN = n; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
+function bkGoStep(n) { if (n === 2 && bookDraft.book === null) return; if (n === 2 && !bkEdit && guardGoal(bookDraft.book, bookDraft.format)) return; bkStepN = n; renderAI(); document.getElementById('screenContent').scrollTop = 0; }
 function bookFormHtml() {
   const d = bookDraft, chosen = d.book !== null;
   if (bkStepN === 2 && chosen) {
@@ -6194,7 +6243,7 @@ function bkDays(v, final) {
 }
 function bkBuild() {
   if (bookDraft.book === null || needUpgrade()) return;
-  { const g = !bkEdit && dupGoalFor(bookDraft.book, bookDraft.format); if (g) { showDupDlg(g); return; } }
+  if (!bkEdit && guardGoal(bookDraft.book, bookDraft.format)) return;
   bkSync();
   aiPlan = generateBookPlan(bookDraft, 'bk-' + (++aiCounter) + '-' + BOOKS[bookDraft.book].id);
   aiSave(true); // the plan is saved and opens right away: no review step, no "save for later"
