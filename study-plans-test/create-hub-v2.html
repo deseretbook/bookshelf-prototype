@@ -5542,7 +5542,7 @@ const aiTextLabel = p => (p.source === 'ai' && aiLabelMode === 'label') ? `<span
 const goalTag = p => (p.source === 'book' && p.sched) ? (p.sched.type === 'milestone' ? 'Milestone' : 'Timed') + ' book goal' : p.focus;
 // Book goals: the format with its icon, then the goal type. "eBook · Timed book goal · 14 days"
 const goalFmt = p => p.source === 'book' && p.days && p.days[0] ? (p.days[0][0][0] === EB ? 'EB' : 'AB') : null;
-const goalMeta = p => { const f = goalFmt(p); return f ? `<span class="gm"><span class="fmt-c ${f === 'EB' ? 'eb' : 'ab'}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</span><span class="gm-t">${FMT_NAME[f]} · ${goalTag(p)} · ${p.duration} days</span></span>` : `${goalTag(p)} · ${p.duration} days`; };
+const goalMeta = p => { const f = goalFmt(p); return f ? `<span class="gm"><span class="fmt-c ${f === 'EB' ? 'eb' : 'ab'}">${icon(f === 'EB' ? EB : AB, 'bk-fmt')}</span><span class="gm-t">${FMT_NAME[f]} · ${goalTag(p)}</span></span>` : `${goalTag(p)} · ${p.duration} days`; };
 const metaFocus = p => (p.source === 'ai' && aiLabelMode === 'label') ? 'Created with Gospel Study AI' : goalTag(p);
 /* ---------- Create flow: form → build → preview → save or start ---------- */
 const AI_KINDS = [
