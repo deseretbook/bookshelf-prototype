@@ -1726,7 +1726,7 @@ html, body { height: 100%; margin: 0; }
         </div>
         <div class="hub-tabs" id="hubTabs" role="tablist" hidden>
           <button data-v="browse" role="tab" onclick="setHubTab('browse')">Browse</button>
-          <button data-v="saved" role="tab" onclick="setHubTab('saved')">Saved for Later</button>
+          <button data-v="saved" role="tab" onclick="setHubTab('saved')">Upcoming</button>
           <button data-v="progress" role="tab" onclick="setHubTab('progress')">In Progress</button>
           <button data-v="completed" role="tab" onclick="setHubTab('completed')">Finished</button>
         </div>
@@ -1778,7 +1778,7 @@ html, body { height: 100%; margin: 0; }
       <div class="screen-header" style="padding-top: 0;">
         <div class="screen-title" id="myPlansTitle">My goals</div>
         <div class="seg" id="myPlansSeg" role="tablist" hidden>
-          <button data-v="saved" role="tab" onclick="setMyPlansSeg('saved')">Saved for Later <span class="seg-count"></span></button>
+          <button data-v="saved" role="tab" onclick="setMyPlansSeg('saved')">Upcoming <span class="seg-count"></span></button>
           <button data-v="progress" role="tab" onclick="setMyPlansSeg('progress')">In Progress <span class="seg-count"></span></button>
           <button data-v="completed" role="tab" onclick="setMyPlansSeg('completed')">Finished <span class="seg-count"></span></button>
         </div>
@@ -2085,9 +2085,9 @@ html, body { height: 100%; margin: 0; }
       <div id="spHasPlans">
       <!-- Sub-filter category rows -->
       <div>
-        <div class="sp-filter-row" onclick="openMyPlans('saved')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3v18l7-4.5L19 21V3z"/></svg>
-          <span>Saved for Later</span>
+        <div class="sp-filter-row" id="spUpcomingRow" onclick="openMyPlans('saved')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span>Upcoming</span>
           <span class="count" id="spSavedCount">0</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -2902,6 +2902,8 @@ let momentQueue = [];      // popups after finishing an item, shown one at a tim
 let libraryNewUser = false; // tweak: a new user with no plans (clears started, saved and completed plans; restores them on "Has plans")
 let plansSnapshot = null;
 const savedPlans = new Set();
+const upcomingPlans = new Set(); // v2: goals with a start date after today. They begin by themselves on that day
+const upDate = id => new Date(((PLANS[id].sched && PLANS[id].sched.start) || isoD(TODAY_DATE)) + 'T12:00:00');
 const startedPlans = new Set(['anxiety', 'joy']);
 const finishedPlans = new Set(['family']); // demo: one completed plan, so the Completed lists aren't empty
 const downloadedPlans = new Set(['anxiety']); // demo: downloaded plans get a small icon
@@ -3092,7 +3094,7 @@ function illus(planId, cls = '', style = '') {
 // The Tweaks demos (E-reader and Player buttons) make up a goal for one book. They are thrown away as soon as you leave the goal, so they never show up in My Goals, Home or the Library
 function purgeDemos() {
   Object.keys(PLANS).filter(k => k.startsWith('demo-')).forEach(k => {
-    delete PLANS[k]; startedPlans.delete(k); finishedPlans.delete(k); savedPlans.delete(k); delete doneItems[k];
+    delete PLANS[k]; startedPlans.delete(k); finishedPlans.delete(k); savedPlans.delete(k); upcomingPlans.delete(k); delete doneItems[k];
     Object.keys(rdSecs).filter(x => x.startsWith(k)).forEach(x => delete rdSecs[x]);
     Object.keys(studySecs).filter(x => x.startsWith(k)).forEach(x => delete studySecs[x]);
   });
@@ -3352,6 +3354,7 @@ function renderDetail() {
   const id = currentPlan;
   const plan = PLANS[id];
   const active = isStarted(id) && !isFinished(id); // a completed plan is reviewed, not continued
+  const upcoming = upcomingPlans.has(id) && !isStarted(id);
 
   document.getElementById('detailTitle').textContent = plan.title;
   // The header's top band is the plan's cover (same art as the shelf tile and list row); the header takes its darkest color
@@ -3359,7 +3362,7 @@ function renderDetail() {
   document.getElementById('app').style.setProperty('--hero', heroColor(id));
   document.getElementById('detailCover').innerHTML = coverSvg(id, { aspect: ((document.getElementById('app').clientWidth || 390) / 148), size: 'full', badge: 'bl' });
   const studyDays = plan.sched ? ` · ${dowText(plan.sched.dows)}` : ''; // the days the member chose, for plans they made
-  document.getElementById('detailMeta').textContent = active
+  document.getElementById('detailMeta').textContent = upcoming ? `Starts ${fmtDay(upDate(id))} · ${plan.timePerDay} min a day${studyDays}` : active
     ? `${plan.focus} · ${plan.timePerDay} min a day${studyDays}`
     : `${plan.focus} · ${durationLabel(plan)} · ${plan.timePerDay} min a day${studyDays}`;
 
@@ -3368,7 +3371,7 @@ function renderDetail() {
   document.getElementById('detailReminderBtn').setAttribute('aria-label', rem ? `Daily reminder at ${rem}, change` : 'Set a daily reminder');
   // Basic users can't set reminders (Fiore), and completed plans have nothing to remind about
   document.getElementById('detailReminderBtn').hidden = !isPremium() || isFinished(id) || pausedPlans.has(id);
-  document.getElementById('detailEditBtn').hidden = !(plan.source === 'book' && isStarted(id) && !isFinished(id)); // v2: a visible Edit goal button (the menu keeps it too)
+  document.getElementById('detailEditBtn').hidden = !(plan.source === 'book' && (isStarted(id) || upcomingPlans.has(id)) && !isFinished(id)); // v2: a visible Edit goal button (the menu keeps it too)
   document.getElementById('detailJoined').innerHTML = plan.source === 'book'
     ? `<span class="ai-chip"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg>Made by you</span>`
     : plan.source === 'ai'
@@ -3440,6 +3443,8 @@ function renderDetail() {
     label = doneCount === items.length ? `Day ${sel + 1} complete` : `${doneCount ? 'Continue' : 'Start'} Day ${sel + 1}`;
   }
   if (active && isPremium() && pausedPlans.has(id)) label = 'Resume goal';
+  if (upcoming) label = `Starts ${fmtShort(upDate(id))}`;
+  btn.disabled = upcoming && isPremium(); btn.style.opacity = btn.disabled ? 0.6 : '';
   btn.textContent = label;
   renderReflectionsSection(id);
   updateSaveButton();
@@ -4714,8 +4719,8 @@ function allPlansCards(mine) {
       statusHtml = `<div style="font-size: 12px; color: var(--accent); margin-top: 4px;">Finished</div>`;
     } else if (isStarted(id)) {
       statusHtml = `<div class="plan-card-progress"><div class="progress-mini"><div class="progress-mini-fill" style="width: ${Math.max(planPct(id), 2)}%"></div></div> Day ${todayIndex(id) + 1} of ${plan.duration}</div>`;
-    } else if (savedPlans.has(id)) {
-      statusHtml = `<div class="sp-saved">Saved for Later${isPremium() ? '' : `<span class="premium-lock">${LOCK_ICON}Premium</span>`}</div>`;
+    } else if (upcomingPlans.has(id)) {
+      statusHtml = `<div class="sp-saved">Starts ${fmtShort(upDate(id))}</div>`;
     }
     return `<div class="sp-plan-card" onclick="navigateTo('detail', '${id}')" style="cursor: pointer;">
       ${illus(id, 'sp-plan-thumb')}
@@ -4731,10 +4736,11 @@ function allPlansCards(mine) {
 
 function populateStudyPlansDetail() {
   document.getElementById('spSavedCount').textContent = plansSaved().length;
+  document.getElementById('spUpcomingRow').hidden = !plansSaved().length; // only shown when something is scheduled
   document.getElementById('spProgressCount').textContent = plansInProgress().length;
   document.getElementById('spFinishedCount').textContent = plansCompleted().length;
 
-  const mine = Object.keys(PLANS).filter(id => planVisible(id) && (savedPlans.has(id) || isStarted(id) || isFinished(id)));
+  const mine = Object.keys(PLANS).filter(id => planVisible(id) && (upcomingPlans.has(id) || isStarted(id) || isFinished(id)));
   document.getElementById('spHasPlans').hidden = mine.length === 0;
   document.getElementById('spEmpty').hidden = mine.length > 0;
   const ai = true; // v2: the empty state always offers to create
@@ -4896,7 +4902,7 @@ function turnOnNotifications() {
 const DOWNLOAD_ICON = '<svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Downloaded"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>';
 function plansInProgress() { return isPremium() ? [...startedPlans].filter(id => !finishedPlans.has(id) && planVisible(id)) : []; }
 // Saved lists every bookmarked plan, even one already started or finished (it also shows in In progress / Completed)
-function plansSaved() { return [...savedPlans].filter(planVisible); }
+function plansSaved() { return isPremium() ? [...upcomingPlans].filter(planVisible) : []; } // v2: this list is "Upcoming"
 function savedStatus(id) {
   if (!isPremium()) return '';
   if (isFinished(id)) return ' · Finished';
@@ -4928,7 +4934,7 @@ function planRow(id, kind) {
   const p = PLANS[id];
   let status = '';
   if (kind === 'progress') status = `<div class="plan-card-progress"><div class="progress-mini"><div class="progress-mini-fill" style="width: ${Math.max(planPct(id), 2)}%"></div></div> Day ${todayIndex(id) + 1} of ${p.duration}</div>`;
-  else if (kind === 'saved') status = `<div class="sp-saved">Saved for Later${savedStatus(id)}${isPremium() ? '' : `<span class="premium-lock">${LOCK_ICON}Premium</span>`}</div>`;
+  else if (kind === 'saved') status = `<div class="sp-saved">Starts ${fmtShort(upDate(id))}</div>`;
   else status = `<div class="sp-saved">Finished · ${p.duration} days</div>`; // status + amount only (Fiore)
   return `<div class="sp-plan-card mp-row" role="button" tabindex="0" onclick="navigateTo('detail', '${id}')">
     ${illus(id, 'sp-plan-thumb')}
@@ -4949,7 +4955,7 @@ function newUserEmpty() {
 }
 const MP_EMPTY = {
   progress: ['Nothing in progress', 'Start a goal from Browse goals and it will show up here.'],
-  saved: ['Nothing saved for later', 'Tap the bookmark on any goal to save it for later.'],
+  saved: ['Nothing upcoming', 'Goals with a start date in the future will show up here.'],
   completed: ['No finished goals yet', 'Goals you finish will show up here.']
 };
 function mpEmpty(kind) {
@@ -4972,11 +4978,11 @@ function openMyPlans(seg) {
 // Library-style "My goals": the Library > My Goals rows (count + chevron), each opens its list
 function renderMyPlansLib() {
   const lists = [
-    ['saved', 'Saved for Later', plansSaved().length, '<path d="M5 3v18l7-4.5L19 21V3z"/>'],
+    ['saved', 'Upcoming', plansSaved().length, '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
     ['progress', 'In Progress', plansInProgress().length, '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'],
     ['completed', 'Finished', plansCompleted().length, '<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>']
   ];
-  const mine = Object.keys(PLANS).filter(id => planVisible(id) && (savedPlans.has(id) || isStarted(id) || isFinished(id)));
+  const mine = Object.keys(PLANS).filter(id => planVisible(id) && (upcomingPlans.has(id) || isStarted(id) || isFinished(id)));
   document.getElementById('myPlansLibAll').innerHTML = mine.length ? `<div style="display:flex;align-items:center;padding:12px 20px 8px;"><h3 style="flex:1;font-family:var(--font-display);font-size:18px;font-weight:600;margin:0;">All goals</h3><span style="font-size:14px;color:var(--fg-tertiary);">${mine.length}</span></div><div style="padding-bottom:16px;">${allPlansCards(mine)}</div>` : '';
   document.getElementById('myPlansLibRows').innerHTML = lists.map(([k, label, n, icon]) => `<div class="sp-filter-row" role="button" tabindex="0" onclick="openMyPlans('${k}')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${icon}</svg>
@@ -4999,7 +5005,7 @@ function renderMyPlans() {
     b.querySelector('.seg-count').textContent = lists[b.dataset.v].length;
   });
   const list = lists[myPlansSeg];
-  document.getElementById('myPlansTitle').textContent = { saved: 'Saved for Later', progress: 'In Progress', completed: 'Finished' }[myPlansSeg]; // one list per screen, no tabs
+  document.getElementById('myPlansTitle').textContent = { saved: 'Upcoming', progress: 'In Progress', completed: 'Finished' }[myPlansSeg]; // one list per screen, no tabs
   document.getElementById('myPlansList').innerHTML = list.length ? list.map(id => planRow(id, myPlansSeg)).join('') : mpEmpty(myPlansSeg);
 }
 
@@ -5280,7 +5286,7 @@ function resumePlan() {
 }
 function deletePlan() {
   const id = currentPlan;
-  [startedPlans, savedPlans, finishedPlans, pausedPlans].forEach(st => st.delete(id)); delete PLANS[id];
+  [startedPlans, savedPlans, upcomingPlans, finishedPlans, pausedPlans].forEach(st => st.delete(id)); delete PLANS[id];
   closeSheets(); openLibStudyPlans(); showToast('Goal deleted');
 }
 function openPlanFromHome(id) { setTabActive('home'); navigateTo('detail', id); }
@@ -6121,6 +6127,9 @@ function bkSaveEdit() {
   PLANS[id] = np; DAY_NOTES[id] = np._notes;
   if (np.sched.remind) reminders[id] = fmt12(np.sched.time); else delete reminders[id];
   if (isStarted(id)) startDates[id] = new Date(np.sched.start + 'T12:00:00');
+  if (upcomingPlans.has(id) && np.sched.start <= isoD(TODAY_DATE)) { // the start date is now today: the goal begins
+    upcomingPlans.delete(id); startedPlans.add(id); startDates[id] = TODAY_DATE; delete selectedDay[id]; doneItems[id] = new Set(); paceShift[id] = 0; openGroups[id] = new Set();
+  }
   bkEdit = null; aiDraft = null; bookDraft = null;
   navigateTo('detail', id); showToast('Goal updated');
 }
@@ -6270,6 +6279,14 @@ function aiSave(start) {
   p.sched = JSON.parse(JSON.stringify(p.source === 'book' ? bookDraft.sched : aiDraft.sched));
   PLANS[id] = p; DAY_NOTES[id] = p._notes; lastCreatedId = id;
   if (p.sched.remind) reminders[id] = fmt12(p.sched.time);
+  if (start && p.sched.start && p.sched.start > isoD(TODAY_DATE)) { // v2: a start date in the future: the goal waits in Upcoming
+    upcomingPlans.add(id); lastPlanOpened = id;
+    aiDraft = null; bookDraft = null;
+    navigateTo('detail', id); setTabActive('studyplans'); detailReturn = 'study-plans-detail';
+    showToast('Goal scheduled. Starts ' + fmtShort(upDate(id)));
+    setTimeout(() => { lastCreatedId = null; }, 2500);
+    return;
+  }
   if (start) {
     lastPlanOpened = id;
     navigateTo('detail', id);
