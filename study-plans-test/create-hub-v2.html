@@ -1853,7 +1853,6 @@ html, body { height: 100%; margin: 0; }
         <div class="pd-hero-row">
           <div class="pd-joined" id="detailJoined"></div>
           <button class="pd-remind" id="detailReminderBtn" onclick="openReminderSheet()"></button>
-          <button class="pd-remind" id="detailEditBtn" style="margin-left:0" onclick="bkEditGoal()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 000-3l-1-1a2.1 2.1 0 00-3 0L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit goal</button>
         </div>
       </div>
 
@@ -3298,7 +3297,6 @@ function renderDetail() {
   document.getElementById('detailReminderBtn').setAttribute('aria-label', rem ? `Daily reminder at ${rem}, change` : 'Set a daily reminder');
   // Basic users can't set reminders (Fiore), and completed plans have nothing to remind about
   document.getElementById('detailReminderBtn').hidden = !isPremium() || isFinished(id) || pausedPlans.has(id);
-  document.getElementById('detailEditBtn').hidden = !(plan.source === 'book' && (isStarted(id) || upcomingPlans.has(id)) && !isFinished(id)); // v2: a visible Edit goal button (the menu keeps it too)
   document.getElementById('detailJoined').innerHTML = plan.source === 'book'
     ? `<span class="ai-chip"><svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PLAN_PATH}</svg>Made by you</span>`
     : plan.source === 'ai'
