@@ -6460,6 +6460,7 @@ document.querySelectorAll('.lib-item').forEach(it => { const t = (it.querySelect
 applyPlansHome();
 renderHub();
 updateSaveButton();
+if (new URLSearchParams(location.search).get('test') !== '1') { sampleOn = true; addSampleGoals(); } // v2: the 4 sample goals are on by default (the tester link stays empty)
 renderTweaks();
 if (libLike()) { setTabActive('home'); navigateTo('home'); }
 
