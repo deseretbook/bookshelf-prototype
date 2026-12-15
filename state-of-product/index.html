@@ -28,6 +28,8 @@
     --tip-bg: #1d1d1b;
     --tip-text: #ffffff;
     --link: #2f6fd6;
+    --good: #6cbf6a;
+    --bad: #e07a76;
   }
   [data-theme="dark"] {
     --bg: #18181a;
@@ -43,6 +45,8 @@
     --tip-bg: #f2f2ef;
     --tip-text: #1d1d1b;
     --link: #7fabf5;
+    --good: #4f9a4d;
+    --bad: #c25c58;
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
@@ -142,26 +146,20 @@
   </button>
 </header>
 
-<p class="lead">Bookshelf+ sits at roughly 52,000 members, about half of them also Platinum. Churn has held near 3% a month all year, so the base still turns on how many people arrive. Trial starts lift in promotional bursts and settle back, and about four in ten paid exits are failed payments rather than decisions to leave.</p>
+<p class="lead">Bookshelf+ had about 50,100 paying members in mid-December, down about 3,300 since January. Churn has held near 3% a month all year, so the base still turns on how many people arrive. Trial starts lift in promotional bursts and settle back, and about four in ten paid exits are failed payments rather than decisions to leave.</p>
 <p>The window is January to 15 December 2026. December is partial in every series and is used for direction only. All Chargebee figures are Bookshelf+ Monthly and Bookshelf+ Yearly only; Platinum Rewards, Video+, LDS Living Print Magazine, Digital VIP and Bookshelf Preview are excluded. October and November are not clean months: October carries the trial-length change and a landing-page bug, November carries Black Friday and the new returning-member trial rule.</p>
 
-<!-- ============ BASE ============ -->
-<h2>Half of Bookshelf+ comes through Platinum, and most Platinum customers are not on it</h2>
-<div class="table-scroll"><table>
-  <thead><tr><th>Group</th><th class="num">Customers</th></tr></thead>
-  <tbody>
-    <tr><td>Bookshelf+ subscribers who are also Platinum</td><td class="num">26,261</td></tr>
-    <tr><td>Bookshelf+ subscribers who are not Platinum</td><td class="num">25,885</td></tr>
-    <tr><td>Bookshelf+ subscribers, total</td><td class="num">52,146</td></tr>
-    <tr><td>Platinum customers, all</td><td class="num">125,494</td></tr>
-  </tbody>
-</table></div>
+<!-- ============ NET CHANGE ============ -->
+<h2>The base is down about 3,300 since January, and yearly is losing members every month</h2>
+<figure class="viz" data-chart="net"></figure>
 <h3>Takeaways</h3>
 <ul>
-  <li>Bookshelf+ splits close to evenly between Platinum and non-Platinum members.</li>
-  <li>About one Platinum customer in five subscribes to Bookshelf+. Roughly 99,000 Platinum customers do not, which makes them the largest existing-relationship audience in the data. That is an audience size, not a conversion forecast.</li>
-  <li>New yearly members are arriving mostly from outside Platinum. On 6 November the yearly base split about evenly between Platinum (coupon) and regular, while new yearly subscriptions from the prior 90 days ran about four in five regular. One snapshot, with Platinum identified by coupon.</li>
-  <li>The base cannot be trended month by month in this version. As a cross-check only, the churn exports imply a denominator near 52,000 in October and November, which agrees with the snapshot.</li>
+  <li>Bookshelf+ had about 50,100 active paid subscriptions in mid-December, 17,557 monthly and 32,538 yearly, against 53,402 in January.</li>
+  <li>Yearly fell in every month this year and accounts for more than half of the loss from January to November.</li>
+  <li>Monthly recovered in August and September, then gave all of it back and more in October and November.</li>
+  <li>October, down about 740, is the steepest month since June. Part of it is timing: the 14-day trial pushed a week of first payments into November, so October and November read better together, at about 1,140 down.</li>
+  <li>November fell by about 400 despite Black Friday. Trials started from 25 November pay 14 days later, so most Black Friday activations land in December.</li>
+  <li>A separate estimate, activations kept past their first month minus cancellations, lands within about 10 members of this export from February to November, so the cohort and churn files agree with the base.</li>
 </ul>
 
 <!-- ============ ACQUISITION ============ -->
@@ -245,15 +243,18 @@
 <!-- ============ RETENTION ============ -->
 <h2>Churn has held steady all year, so the base still depends on arrivals</h2>
 <figure class="viz" data-chart="churn"></figure>
-<p>Stated reasons for leaving are only available through 31 July 2026:</p>
+<p>Why members say they leave, by month:</p>
 <figure class="viz" data-chart="reasons"></figure>
+<p class="note">The reasons sheet counts cancellations that carry a reason. Its monthly totals sit below the churn-by-plan totals and its plan scope is not confirmed, so shares are the useful part, not counts. August and September 2026 recorded far fewer reasons than any other month and are not comparable.</p>
 <h3>Takeaways</h3>
 <ul>
   <li>Monthly churn has stayed in a 2.65 to 3.34% band in every month but June, averaging about 3.1% from January to November. With losses this steady, the base moves mostly on how many people arrive.</li>
   <li>October, at 3.34%, is the highest month outside June. Yearly cancellations rose to 689 that month, the most since June. One month, and nothing in the project explains it yet.</li>
   <li>Monthly-plan cancellations have held near 1,000 to 1,100 a month all year. The month-to-month swings come mostly from the yearly plan.</li>
   <li>June is still the worst month and still unexplained. Voluntary exits drove it, not failed payments (see below).</li>
-  <li>On stated reasons, engagement outweighs price by a wide margin, which points the retention lever at getting people to use the app. That reading is from July and has not been refreshed.</li>
+  <li>Not using it enough is still the reason about half of leavers give, steady at 52 to 53% since October. Engagement remains the biggest retention lever.</li>
+  <li>Price is gaining ground. Too expensive ran 15 to 20% of reasons through the first half of the year and has sat at 23 to 25% from October to mid-December, the highest of the series. December is partial, so the latest point is the least settled.</li>
+  <li>The rise started in October, before either promotion, so the promotions did not start it. Nothing in the project explains it yet, and the existing-member promo copy is worth watching as a possible addition in December.</li>
 </ul>
 
 <!-- ============ INVOLUNTARY ============ -->
@@ -315,42 +316,6 @@
   <li>Ratios only hold inside a platform. The gap between the Apple and Google ratios is a counting difference, not a retention difference.</li>
 </ul>
 
-<!-- ============ GAPS ============ -->
-<h2>What this data does not settle yet</h2>
-<div class="table-scroll"><table>
-  <thead><tr><th>Missing</th><th>What it blocks</th></tr></thead>
-  <tbody>
-    <tr><td>Monthly subscriber base by plan, October to December</td><td>Whether the base is still drifting down. Only a one-time snapshot is available.</td></tr>
-    <tr><td>Daily trial starts and conversions by plan</td><td>A clean before-and-after read on the 14-day trial, weighted by volume.</td></tr>
-    <tr><td>Signups split by website and app</td><td>How much the October landing-page bug cost.</td></tr>
-    <tr><td>Coupon redemptions by code</td><td>How many signups used BLACKFRIDAY26 or the 50% monthly promotion.</td></tr>
-    <tr><td>Current retry configuration in Chargebee</td><td>How much of the soft-decline share is already being recovered.</td></tr>
-    <tr><td>Confirmed plan scope of the churn-by-type and payment-error exports</td><td>Whether the involuntary split is exactly Bookshelf+ or close to it.</td></tr>
-    <tr><td>Cancellation reasons after 31 July 2026</td><td>A current read on why people leave.</td></tr>
-    <tr><td>A documented cause for June 2026</td><td>The worst churn month of the year, with nothing in the project explaining it.</td></tr>
-  </tbody>
-</table></div>
-
-<!-- ============ SOURCES ============ -->
-<h2>Sources</h2>
-<p>Chargebee exports run January to 15 December 2026 and are read as Bookshelf+ Monthly and Bookshelf+ Yearly only. Platinum Rewards, Video+, LDS Living Print Magazine, Digital VIP and Bookshelf Preview are excluded. By-plan exports are summed across the two Bookshelf+ rows only. December is partial everywhere.</p>
-<ul>
-  <li>New Trial Subscriptions by Plan: trial starts</li>
-  <li>Total Signups, monthly and daily from 17 September: signups, and daily pace around events</li>
-  <li>Trial Conversion Rate by Plan, monthly and daily from 17 September: conversion</li>
-  <li>Subscription Retention Cohort: activations and cohort survival</li>
-  <li>Total Same Period Cancellations: activated and cancelled in the same month</li>
-  <li>Total Subscription Churn by Plan and Total Subscription Churn Rate: retention</li>
-  <li>Total Paid Subscription Churn by Churn Type and Payment Error Summary: voluntary and involuntary exits, failed payments. Plan scope unconfirmed</li>
-  <li><a href="https://linear.app/dbc/issue/DBA-562/failed-payment-decline-analysis-and-recovery-plan">DBA-562, Failed-payment decline analysis and recovery plan</a>: decline reasons, hard and soft split, email reach, recovery work</li>
-  <li>Platinum and regular distribution, yearly plan, 6 November 2026: Platinum split of the yearly base and of new yearly subscriptions</li>
-  <li>Platinum and Bookshelf+ customer counts, December 2026, provided by Mario with about 2% margin</li>
-  <li>Cancellation reason breakdown: through 31 July 2026 only</li>
-  <li>App Store Connect and Google Play Console exports: January to September 2026</li>
-  <li>Website release 26.11.13, promotion terms and the October landing-page bug: reported by the team, December 2026</li>
-  <li>Melinda Fox (Marketing) and DeAnn Hansen (Support), Teams conversations, August 2026: earlier timeline entries</li>
-</ul>
-
 <!-- ============ TIMELINE ============ -->
 <h2>How the product got here</h2>
 <div class="table-scroll"><table>
@@ -368,6 +333,43 @@
     <tr><td>July 2025</td><td>Price increase: monthly to $12.99, yearly to $129</td><td>Created the legacy and current-price member groups</td></tr>
   </tbody>
 </table></div>
+
+<!-- ============ NEXT ACTIONS ============ -->
+<h2>Next actions</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Next action</th><th>What it lets us decide</th></tr></thead>
+  <tbody>
+    <tr><td>Pull Total Activations by Plan, monthly, January to December</td><td>See whether yearly's steady decline comes from fewer yearly activations or from yearly cancellations, and aim the fix at the right one</td></tr>
+    <tr><td>Pull daily trial starts and conversions by plan, October to January</td><td>Decide whether to keep the 14-day trial, on volume-weighted evidence rather than a trend read</td></tr>
+    <tr><td>Track BLACKFRIDAY26 and the 50% monthly promotion by coupon code, then follow each cohort to full price</td><td>Measure each promotion's real lift, and catch churn early when the yearly renewal and the month-4 step-up arrive</td></tr>
+    <tr><td>Split signups by website and app, and alert on a sudden drop in website signups</td><td>Size the October bug, and catch the next broken CTA in days rather than weeks</td></tr>
+    <tr><td>Dig into the rise in "too expensive" cancellations since October</td><td>Tell price pressure from promotion side effects, and decide whether retention offers or messaging should respond</td></tr>
+    <tr><td>Find out why August and September recorded so few cancellation reasons</td><td>Keep the reasons series complete so price and engagement shifts are read on full months</td></tr>
+    <tr><td>Confirm Chargebee's current retry configuration</td><td>Baseline how much soft-decline churn is recovered today, so SMS, push and decline-aware retries can be measured once they ship</td></tr>
+    <tr><td>Confirm plan scope of the churn-by-type, payment-error and cancellation-reason exports</td><td>Quote involuntary churn and reason shares as exact Bookshelf+ figures</td></tr>
+    <tr><td>Document the cause of June 2026</td><td>Know whether the year's worst month can happen again and how to head it off</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============ SOURCES ============ -->
+<h2>Sources</h2>
+<p>Chargebee exports run January to 15 December 2026 and are read as Bookshelf+ Monthly and Bookshelf+ Yearly only. Platinum Rewards, Video+, LDS Living Print Magazine, Digital VIP and Bookshelf Preview are excluded. By-plan exports are summed across the two Bookshelf+ rows only. December is partial everywhere.</p>
+<ul>
+  <li>New Trial Subscriptions by Plan: trial starts</li>
+  <li>Total Signups, monthly and daily from 17 September: signups, and daily pace around events</li>
+  <li>Trial Conversion Rate by Plan, monthly and daily from 17 September: conversion</li>
+  <li>Subscription Retention Cohort: activations and cohort survival</li>
+  <li>Total Same Period Cancellations: activated and cancelled in the same month</li>
+  <li>Total Subscription Churn by Plan and Total Subscription Churn Rate: retention</li>
+  <li>Total Paid Subscription Churn by Churn Type and Payment Error Summary: voluntary and involuntary exits, failed payments. Plan scope unconfirmed</li>
+  <li><a href="https://linear.app/dbc/issue/DBA-562/failed-payment-decline-analysis-and-recovery-plan">DBA-562, Failed-payment decline analysis and recovery plan</a>: decline reasons, hard and soft split, email reach, recovery work</li>
+  <li>Total Active Paid Subscriptions by Plan: the subscriber base, Bookshelf+ Monthly and Yearly rows only, with a handful of Platinum Rewards and LDS Living rows left out</li>
+  <li>Subscription Retention Cohort and Total Subscription Churn by Plan: cross-check on the monthly net change</li>
+  <li>Cancellations by month and stated reason, November 2025 to 15 December 2026: reason shares. Plan scope unconfirmed</li>
+  <li>App Store Connect and Google Play Console exports: January to September 2026</li>
+  <li>Website release 26.11.13, promotion terms and the October landing-page bug: reported by the team, December 2026</li>
+  <li>Melinda Fox (Marketing) and DeAnn Hansen (Support), Teams conversations, August 2026: earlier timeline entries</li>
+</ul>
 
 </div>
 
@@ -394,10 +396,19 @@
       {m:'Oct', rate:3.34, monthly:1054, yearly:689}, {m:'Nov', rate:3.20, monthly:1067, yearly:591}
     ],
     reasons: [
-      {reason:'Not using it enough', share:52.3, lead:true}, {reason:'Too expensive', share:19.4},
-      {reason:'No reason selected', share:9.9}, {reason:'Other', share:7.5},
-      {reason:'Not enough content of interest', share:5.1},
-      {reason:'Unclear, hard to use, or not as advertised', share:3.1}, {reason:'Technical difficulties', share:2.7}
+      {m:'Nov 25', total:1592, unused:47.49, price:17.53}, {m:'Dec 25', total:1459, unused:50.31, price:17.14},
+      {m:'Jan 26', total:1830, unused:48.69, price:17.87}, {m:'Feb 26', total:1401, unused:49.54, price:19.77},
+      {m:'Mar 26', total:1456, unused:49.11, price:19.02}, {m:'Apr 26', total:1111, unused:54.73, price:15.39},
+      {m:'May 26', total:1227, unused:52.16, price:20.13}, {m:'Jun 26', total:1372, unused:53.28, price:17.64},
+      {m:'Jul 26', total:1093, unused:51.60, price:21.77}, {m:'Aug 26', total:272, unused:45.59, price:9.56, low:true},
+      {m:'Sep 26', total:600, unused:49.50, price:20.50, low:true}, {m:'Oct 26', total:1301, unused:52.65, price:23.21},
+      {m:'Nov 26', total:1448, unused:52.97, price:22.86}, {m:'Dec 26', total:753, unused:52.46, price:24.83, partial:true}
+    ],
+    net: [
+      {m:'Jan', monthly:19042, yearly:34360}, {m:'Feb', monthly:18977, yearly:34208}, {m:'Mar', monthly:18892, yearly:34171},
+      {m:'Apr', monthly:18586, yearly:34059}, {m:'May', monthly:18397, yearly:33981}, {m:'Jun', monthly:17981, yearly:33518},
+      {m:'Jul', monthly:17915, yearly:33412}, {m:'Aug', monthly:18091, yearly:33356}, {m:'Sep', monthly:18143, yearly:33158},
+      {m:'Oct', monthly:17785, yearly:32774}, {m:'Nov', monthly:17612, yearly:32545}, {m:'Dec', monthly:17557, yearly:32538, partial:true}
     ],
     churnType: [
       {m:'Jan', inv:682, vol:989}, {m:'Feb', inv:705, vol:978}, {m:'Mar', inv:642, vol:877}, {m:'Apr', inv:615, vol:845},
@@ -629,22 +640,78 @@
     reasons: function (fig) {
       var rows = DATA.reasons;
       var svg = scaffold(fig, {
-        title: 'Most cancellations are an engagement problem, not a price problem',
-        sub: '52.3% say they are not using it enough, against 19.4% who say it costs too much.',
-        h: 260,
-        caption: 'Chargebee cancellation reasons · current through 31 July 2026',
-        cols: ['Reason', 'Share of cancellations'],
-        rows: rows.map(function (r) { return [r.reason, pct(r.share, 1)]; })
+        title: 'Half still leave for not using it; "too expensive" has climbed to about a quarter',
+        sub: 'Share of cancellations by stated reason, Nov 2025 to 15 Dec 2026. Two leading reasons shown.',
+        legend: [{k: 'Too expensive', c: C('accent')}, {k: 'Not using it enough', c: C('muted')}],
+        h: 310,
+        caption: 'Chargebee cancellations by month and stated reason · Nov 2025 to 15 Dec 2026, scope unconfirmed',
+        cols: ['Month', 'Cancellations with a reason', 'Not using it enough', 'Too expensive'],
+        rows: rows.map(function (r) { return [r.m + (r.partial ? ' (partial)' : r.low ? ' (few reasons recorded)' : ''), fmt(r.total), pct(r.unused, 2), pct(r.price, 2)]; })
       });
-      var x0 = 300, xEnd = 680, y0 = 30, step = 32, peak = rows[0].share;
-      var w = function (v) { return v / peak * (xEnd - x0); };
+      var left = 56, y0 = 40, base = 260, right = 630, step = (right - left) / (rows.length - 1);
+      var x = function (i) { return left + i * step; }, y = function (v) { return base - v / 60 * (base - y0); };
+      yAxis(svg, [0, 20, 40, 60], y, left, right, function (v) { return v + '%'; });
+      el('rect', {x: x(9) - step / 2, y: y0, width: step * 2, height: base - y0, fill: C('ref'), 'fill-opacity': .12}, svg);
+      el('text', {x: x(9) + step / 2, y: y0 - 6, 'text-anchor': 'middle', 'font-size': 11, fill: C('text-2')}, svg, 'Few reasons recorded');
+      [['unused', 'muted', 3], ['price', 'accent', 3.5]].forEach(function (s) {
+        el('polyline', {points: rows.map(function (r, i) { return x(i) + ',' + y(r[s[0]]); }).join(' '), fill: 'none', stroke: C(s[1]), 'stroke-width': 2.5}, svg);
+        rows.forEach(function (r, i) { el('circle', {cx: x(i), cy: y(r[s[0]]), r: s[2], fill: C(s[1])}, svg); });
+      });
+      var last = rows[rows.length - 1];
+      el('text', {x: right + 10, y: y(last.unused) + 4, fill: C('text-2')}, svg, 'Not using it ' + Math.round(last.unused) + '%');
+      el('text', {x: right + 10, y: y(last.price) + 4, fill: C('accent'), 'font-weight': 600}, svg, 'Too expensive ' + Math.round(last.price) + '%');
+      rows.forEach(function (r, i) { el('text', {x: x(i), y: base + 18, 'text-anchor': 'middle', 'font-size': 10, fill: C('text-2'), opacity: r.partial ? .6 : 1}, svg, r.m); });
+      el('text', {x: right, y: base + 36, 'text-anchor': 'end', 'font-size': 11, fill: C('text-2')}, svg, 'Dec 26 partial');
       rows.forEach(function (r, i) {
-        var yy = y0 + i * step;
-        el('text', {x: x0 - 12, y: yy + 4, 'text-anchor': 'end', fill: C('text-2')}, svg, r.reason);
-        el('rect', {x: x0, y: yy - 10, width: w(r.share), height: 20, rx: 2, fill: r.lead ? C('accent') : C('muted')}, svg);
-        el('text', {x: x0 + w(r.share) + 8, y: yy + 4, fill: C('text')}, svg, pct(r.share, 1));
-        var hit = el('rect', {x: 20, y: yy - step / 2, width: 720, height: step}, svg);
-        bindHit(hit, function () { return tipHTML(r.reason, [{k: 'Share of cancellations', v: pct(r.share, 1)}], 'Through 31 July 2026'); });
+        var hit = el('rect', {x: x(i) - step / 2, y: y0, width: step, height: base - y0}, svg);
+        bindHit(hit, function () {
+          return tipHTML(r.m, [
+            {k: 'Too expensive', v: pct(r.price, 2), c: 'var(--accent)'},
+            {k: 'Not using it enough', v: pct(r.unused, 2), c: 'var(--muted)'},
+            {k: 'Cancellations with a reason', v: fmt(r.total)}
+          ], r.partial ? 'Partial month, to 15 Dec' : r.low ? 'Few reasons recorded this month' : null);
+        });
+      });
+    },
+
+    net: function (fig) {
+      var rows = DATA.net, first = rows[0], last = rows[rows.length - 1];
+      var sg = function (n) { return (n > 0 ? '+' : '') + fmt(n); };
+      var tot = function (r) { return r.monthly + r.yearly; };
+      var svg = scaffold(fig, {
+        title: 'Yearly has lost members every month; monthly gave back its summer gains',
+        sub: 'Change in active paid subscriptions from the month before, by plan. Base ' + fmt(tot(first)) + ' in Jan, ' + fmt(tot(last)) + ' mid-Dec (' + sg(tot(last) - tot(first)) + ').',
+        legend: [{k: 'Yearly', c: C('accent')}, {k: 'Monthly', c: C('muted')}],
+        h: 300,
+        caption: 'Total Active Paid Subscriptions by Plan, Chargebee, Bookshelf+ rows only · Jan to 15 Dec 2026, December partial',
+        cols: ['Month', 'Monthly base', 'Yearly base', 'Total base', 'Change from month before'],
+        rows: rows.map(function (r, i) { return [r.m + ' 2026' + (r.partial ? ' (to 15 Dec)' : ''), fmt(r.monthly), fmt(r.yearly), fmt(tot(r)), i ? sg(tot(r) - tot(rows[i - 1])) : '']; })
+      });
+      var left = 56, zero = 110, span = 500, band = 690 / (rows.length - 1), bw = 20;
+      var x = function (i) { return left + (i - 1) * band + band / 2; }, h = function (v) { return Math.max(Math.abs(v) / span * 100, 1); };
+      el('line', {x1: left, x2: 746, y1: zero, y2: zero, stroke: C('axis')}, svg);
+      rows.forEach(function (r, i) {
+        if (!i) return;
+        var p = rows[i - 1], dm = r.monthly - p.monthly, dy = r.yearly - p.yearly, g = el('g', {opacity: r.partial ? .45 : 1}, svg);
+        el('rect', {x: x(i) - bw - 1, y: dm >= 0 ? zero - h(dm) : zero, width: bw, height: h(dm), fill: C('muted')}, g);
+        el('rect', {x: x(i) + 1, y: dy >= 0 ? zero - h(dy) : zero, width: bw, height: h(dy), fill: C('accent')}, g);
+        var lo = Math.min(dm, dy);
+        el('text', {x: x(i), y: lo < 0 ? zero + h(lo) + 14 : zero - h(Math.max(dm, dy)) - 6, 'text-anchor': 'middle', 'font-size': 11, fill: C('text')}, g, sg(dm + dy));
+        el('text', {x: x(i), y: 268, 'text-anchor': 'middle', fill: C('text-2'), opacity: r.partial ? .6 : 1}, svg, r.m);
+      });
+      el('text', {x: 746, y: 286, 'text-anchor': 'end', 'font-size': 11, fill: C('text-2')}, svg, 'December to mid-month');
+      rows.forEach(function (r, i) {
+        if (!i) return;
+        var p = rows[i - 1];
+        var hit = el('rect', {x: x(i) - band / 2, y: 0, width: band, height: 250}, svg);
+        bindHit(hit, function () {
+          return tipHTML(r.m + ' 2026' + (r.partial ? ' (to 15 Dec)' : ''), [
+            {k: 'Yearly change', v: sg(r.yearly - p.yearly), c: 'var(--accent)'},
+            {k: 'Monthly change', v: sg(r.monthly - p.monthly), c: 'var(--muted)'},
+            {k: 'Combined change', v: sg(tot(r) - tot(p))},
+            {k: 'Base', v: fmt(tot(r))}
+          ]);
+        });
       });
     },
 
