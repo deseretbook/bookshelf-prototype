@@ -56,12 +56,20 @@
     color: var(--text);
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
   }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px 96px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 40px 96px; }
+  .wrap p, .wrap li, .wrap h1, .wrap h2, .wrap h3, .byline { max-width: 920px; }
+  table li, .pager { max-width: none; }
+  figure.viz { max-width: 1080px; }
+  header.top { max-width: none; }
+  section.sec { scroll-margin-top: 16px; }
+  h3.sub { scroll-margin-top: 16px; }
   header.top {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
   }
   h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; }
   h2 { font-size: 23px; line-height: 1.3; margin: 56px 0 14px; letter-spacing: -.005em; }
+  h3.sub { font-size: 19px; line-height: 1.35; text-transform: none; letter-spacing: 0; color: var(--text); margin: 40px 0 12px; }
+  h4 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 24px 0 8px; }
   h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 26px 0 8px; }
   p { margin: 0 0 14px; }
   ul { margin: 0 0 14px; padding-left: 22px; }
@@ -85,6 +93,11 @@
   th { font-weight: 600; color: var(--text-2); background: var(--surface); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .table-scroll { overflow-x: auto; }
+  .glance-wrap { width: 100%; }
+  table.glance { min-width: 900px; }
+  table.glance td { width: 20%; }
+  ul.cell { margin: 0; padding-left: 16px; }
+  ul.cell li { margin: 0 0 6px; }
 
   figure.viz { margin: 16px 0 18px; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 10px; background: var(--bg); }
   .viz-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
@@ -120,7 +133,44 @@
   #tip .row { display: flex; justify-content: space-between; gap: 14px; }
   #tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
 
+
+  /* side menu */
+  :root { --sb-w: 248px; }
+  .menu-btn { position: fixed; top: 14px; left: 14px; z-index: 30; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 8px; cursor: pointer; }
+  .menu-btn:hover { background: var(--surface); }
+  .menu-btn svg { width: 18px; height: 18px; }
+  #sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: var(--sb-w); z-index: 25; background: var(--bg);
+    border-right: 1px solid var(--border); padding: 64px 12px 24px; overflow-y: auto; transform: translateX(-100%); transition: transform .2s ease; }
+  body.sb-open #sidebar { transform: none; }
+  .nav-group { margin: 0 0 18px; }
+  .nav-label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); padding: 0 10px; margin: 0 0 4px; }
+  .nav-item { position: relative; display: flex; align-items: center; }
+  .nav-item a { flex: 1; display: block; padding: 6px 10px; border-radius: 6px; color: var(--text-2); text-decoration: none; font-size: 14px; line-height: 1.35; }
+  .nav-item a:hover { color: var(--text); background: var(--surface); }
+  .nav-item.active > a { color: var(--accent); background: var(--surface); font-weight: 600; }
+  .nav-item.active > a::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--accent); }
+  .nav-item .chev { flex: none; width: 26px; height: 26px; border: 0; background: none; color: var(--text-2); border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .nav-item .chev:hover { background: var(--surface); color: var(--text); }
+  .nav-item svg { width: 15px; height: 15px; }
+  .chev svg { transition: transform .15s; }
+  .nav-parent.open .chev svg { transform: rotate(90deg); }
+  .nav-sub { display: none; margin: 2px 0 4px 12px; padding-left: 8px; border-left: 1px solid var(--border); }
+  .nav-parent.open .nav-sub { display: block; }
+  .nav-sub a { font-size: 13px; padding: 5px 10px; }
+  section.sec[hidden] { display: none; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding-top: 20px; border-top: 1px solid var(--border); }
+  .pager a { flex: 1; max-width: 48%; display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); text-decoration: none; }
+  .pager a:hover { border-color: var(--accent); }
+  .pager a.next { text-align: right; margin-left: auto; }
+  .pager small { display: block; font-size: 12px; color: var(--text-2); margin-bottom: 2px; }
+  .pager b { font-size: 15px; color: var(--accent); }
+  section.sec > h2:first-child, section.sec > .intro:first-child + h2 { margin-top: 24px; }
+  @media (min-width: 1100px) { body.sb-open .wrap { margin-left: max(var(--sb-w), calc(var(--sb-w) + (100vw - var(--sb-w) - 1240px) / 2)); margin-right: auto; } }
+  @media (max-width: 1099px) { body.sb-open::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 20; } }
+  @media print { .menu-btn, #sidebar, .pager { display: none; } section.sec[hidden] { display: block; } }
   @media (max-width: 600px) {
+    .wrap { padding: 56px 18px 80px; }
     h1 { font-size: 27px; }
     h2 { font-size: 20px; }
     .viz-head { flex-direction: column; }
@@ -133,6 +183,10 @@
 </head>
 <body>
 <div id="tip" role="tooltip"></div>
+<button class="menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+<nav id="sidebar" aria-label="Sections"><div id="nav"></div></nav>
 <div class="wrap">
 
 <header class="top">
@@ -148,6 +202,18 @@
 
 <p class="lead">Bookshelf+ had about 50,100 paying members in mid-December, down about 3,300 since January. Churn has held near 3% a month all year, so the base still turns on how many people arrive. Trial starts lift in promotional bursts and settle back, and about four in ten paid exits are failed payments rather than decisions to leave.</p>
 <p>The window is January to 15 December 2026. December is partial in every series and is used for direction only. All Chargebee figures are Bookshelf+ Monthly and Bookshelf+ Yearly only; Platinum Rewards, Video+, LDS Living Print Magazine, Digital VIP and Bookshelf Preview are excluded. October and November are not clean months: October carries the trial-length change and a landing-page bug, November carries Black Friday and the new returning-member trial rule.</p>
+
+<!-- ============ AT A GLANCE ============ -->
+<h2>At a glance: three opportunities</h2>
+<div class="table-scroll glance-wrap"><table class="glance">
+  <thead><tr><th>Opportunity</th><th>What the data shows</th><th>Why it matters</th><th>Initiatives ongoing</th><th>Recommendations</th></tr></thead>
+  <tbody>
+    <tr><td>Win more members than we lose each month</td><td>For every 100 members who leave, about 86 new members stay past their first month, January to November. January reached 144 and August 103.</td><td>Getting back above 100 turns the base toward growth. More arrivals and a stronger first month both move it.</td><td><ul class="cell"><li>A clearer subscribe flow that shows each member their right price, including Platinum</li><li>A simpler cancellation that offers a personal deal or a pause before someone leaves</li></ul></td><td><ul class="cell"><li>Recover members whose payment fails, with SMS and push alerts, smarter retries and automatic card updates</li><li>Launch a referral program so members bring in friends</li><li>Win back monthly members who cancelled with a return offer, since they come back far more often than yearly members</li></ul></td></tr>
+    <tr><td>Help new members build the habit early</td><td>Members are most likely to leave in their first month, about 14%. After that the share drops each month: about 8% in month 3 and about 4% by months 6 to 8.</td><td>The first few months are where onboarding and daily engagement work pays off most, and every member kept early stays in the base for longer.</td><td><ul class="cell"><li>An onboarding that reaches every new member and asks for notifications</li><li>Personal push notifications that bring members back to what they care about</li><li>A personalized home that surfaces the right title</li></ul></td><td><ul class="cell"><li>Launch Goals, daily plans that give members a reason to come back each day</li><li>Test a daily streak that lets members repair a missed day</li><li>Offer free samples of ebooks and audiobooks</li><li>Get every new member to press play or open an ebook in days 2 to 5, when the risk is highest. 23% never come back after subscribing, and about 1 in 3 who do return touch no content in week 1</li><li>A 7-day starter Goal for new members, with prompts timed to when people use the app: audio on weekday afternoons, reading in the evening on Sundays and Mondays</li><li>A seasonal challenge built on Goals, timed to New Year or Easter</li></ul></td></tr>
+    <tr><td>Lean into the yearly plan</td><td>Yearly members leave at about 2% a month, monthly members at about 6%. Yearly was 22 to 33% of new trials this year, and Black Friday lifted it to 32% in November.</td><td>Each new member who picks yearly is likely to stay much longer, so even a small shift in plan mix helps the base.</td><td><ul class="cell"><li>A paywall that shows each member the right yearly price for their region and Platinum status</li></ul></td><td><ul class="cell"><li>Show a yearly offer at cancellation as a reason to stay</li><li>Offer monthly members who use the app regularly a time-limited upgrade to yearly, for example after their third month</li><li>Pre-select yearly on every paywall, including the 50% monthly promo screens</li></ul></td></tr>
+  </tbody>
+</table></div>
+<p class="note">From the Chargebee cohort, churn, trial and base exports, Bookshelf+ only. The first two rows combine monthly and yearly members, and later months rest on fewer cohorts.</p>
 
 <!-- ============ NET CHANGE ============ -->
 <h2>The base is down about 3,300 since January, and yearly is losing members every month</h2>
@@ -200,7 +266,7 @@
 </ul>
 
 <!-- ============ CONVERSION ============ -->
-<h2>More of each month's monthly-plan trialists are paying, while fewer of them arrive than in January</h2>
+<h2>More monthly free trials turn into paid memberships: 64% in November, up from 26% in January</h2>
 <figure class="viz" data-chart="conversion"></figure>
 <h3>Takeaways</h3>
 <ul>
@@ -211,10 +277,10 @@
 </ul>
 
 <!-- ============ ACTIVATION ============ -->
-<h2>New members lose 12 to 17% in their first month, and that has not improved</h2>
+<h2>Most new members are still paying after their first month, and about six in ten after six months</h2>
 <p>An activation is a trial becoming paid. Each row follows the members who activated in a month and counts how many are still active later.</p>
 <div class="table-scroll"><table>
-  <thead><tr><th>Activated in</th><th class="num">Activated</th><th class="num">After 1 month</th><th class="num">After 3 months</th><th class="num">After 6 months</th><th class="num">Latest, mid-December</th></tr></thead>
+  <thead><tr><th>Activated in</th><th class="num">Activated</th><th class="num">After 1 month</th><th class="num">After 3 months</th><th class="num">After 6 months</th><th class="num">Still paying on 15 Dec</th></tr></thead>
   <tbody>
     <tr><td>Jan 2026</td><td class="num">2,487</td><td class="num">90%</td><td class="num">78%</td><td class="num">69%</td><td class="num">61% at 11 months</td></tr>
     <tr><td>Feb 2026</td><td class="num">1,482</td><td class="num">86%</td><td class="num">73%</td><td class="num">61%</td><td class="num">53% at 10 months</td></tr>
@@ -230,14 +296,14 @@
     <tr><td>Dec 2026</td><td class="num">883</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">partial month</td></tr>
   </tbody>
 </table></div>
-<p class="note">The December column runs to 15 December, so every "latest" reading and November's one-month figure are mid-month and not comparable to the other columns.</p>
+<p class="note">The last column is the share of each month's new members still paying on 15 December, and how many months after they started that is. December is only half over, so that column and November's one-month figure are mid-month readings and not quite comparable to the others.</p>
 <h3>Takeaways</h3>
 <ul>
-  <li>Every cohort loses its biggest share in the first month, then the curve flattens. Recent cohorts sit in the same 83 to 88% first-month band as the spring ones, so onboarding losses look unchanged across the year.</li>
+  <li>Members are most likely to cancel in their first month. After that, most stay. That first-month drop has looked about the same all year. For example, of the 1,482 members who started paying in February, 86% were still paying a month later, 73% after three months, 61% after six months and 53% by mid-December. The biggest single step down is that first one.</li>
   <li>Most cohorts hold about six in ten members after six months.</li>
   <li>October activations, 1,071, are the lowest since April. Two things sit inside that number: the softer October arrivals, and the week of first payments the 14-day trial pushed into November.</li>
   <li>Same-period cancellations, members who activate and cancel inside the same calendar month, were 84 in October against 169 in September and 144 in November. Fewer activations late in October likely means fewer chances to cancel inside it, so this reads as timing rather than better retention.</li>
-  <li>These counts come from the cohort export. A separate activations export is not part of this refresh.</li>
+  <li>These counts come from the cohort export. They hold up against the base: new members kept past their first month, minus cancellations, lands within about 10 members of the actual base change from February to November.</li>
 </ul>
 
 <!-- ============ RETENTION ============ -->
@@ -251,7 +317,7 @@
   <li>Monthly churn has stayed in a 2.65 to 3.34% band in every month but June, averaging about 3.1% from January to November. With losses this steady, the base moves mostly on how many people arrive.</li>
   <li>October, at 3.34%, is the highest month outside June. Yearly cancellations rose to 689 that month, the most since June. One month, and nothing in the project explains it yet.</li>
   <li>Monthly-plan cancellations have held near 1,000 to 1,100 a month all year. The month-to-month swings come mostly from the yearly plan.</li>
-  <li>June is still the worst month and still unexplained. Voluntary exits drove it, not failed payments (see below).</li>
+  <li>June is still the worst month and still unexplained. Voluntary exits drove it, not failed payments (see Failed payments).</li>
   <li>Not using it enough is still the reason about half of leavers give, steady at 52 to 53% since October. Engagement remains the biggest retention lever.</li>
   <li>Price is gaining ground. Too expensive ran 15 to 20% of reasons through the first half of the year and has sat at 23 to 25% from October to mid-December, the highest of the series. December is partial, so the latest point is the least settled.</li>
   <li>The rise started in October, before either promotion, so the promotions did not start it. Nothing in the project explains it yet, and the existing-member promo copy is worth watching as a possible addition in December.</li>
@@ -281,6 +347,7 @@
   <li>About six in ten failures are hard declines. Retrying the same card cannot recover them; the member has to act. Expired cards, the case usually expected to lead, are only about 1%.</li>
   <li>Email is the only channel today, and about half of delivered dunning emails are never opened, per DBA-562. SMS and push alerts on failed payment (DES-2259, DES-2260), decline-aware retries and automatic card updates are in progress.</li>
   <li>June's spike was voluntary. Involuntary exits rose that month too, but by far less.</li>
+  <li>Industry reports put failed payments at 20 to 40% of churn for subscription businesses. Bookshelf+ sits just above that range at about 42%, so recovery work has more room to pay off here than usual.</li>
 </ul>
 
 <!-- ============ PROMOTIONS ============ -->
@@ -301,6 +368,89 @@
   <li>Existing members still see the 50% promotion copy on the product page, though they cannot get it. Whether it can be hidden is with Kiana, otherwise it becomes a ticket, and the existing-member flow is being checked with QA accounts. Until it is hidden it is a likely source of support contacts.</li>
   <li>December will carry all three changes at once, so no single one can be credited with what December shows.</li>
 </ul>
+
+<!-- ============ BEHAVIOR ============ -->
+<h2>How people use the app</h2>
+<p>These four parts come from PostHog, which counts people using the app, free accounts included. Chargebee, used in the other sections, counts paid subscriptions. The two sit side by side and are never added or divided into each other. Figures read off a chart are approximate.</p>
+<h3 class="sub">About a third of new accounts open the app again in their first week</h3>
+<figure class="viz" data-chart="newAccounts"></figure>
+<p>A second PostHog view counts whether a new free account came back on any later day by each milestone:</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>By day</th><th class="num">Accounts old enough to count</th><th class="num">Came back at least once</th></tr></thead>
+  <tbody>
+    <tr><td>7</td><td class="num">1,386</td><td class="num">25.6%</td></tr>
+    <tr><td>15</td><td class="num">1,275</td><td class="num">30.6%</td></tr>
+    <tr><td>30</td><td class="num">1,060</td><td class="num">35.6%</td></tr>
+    <tr><td>60</td><td class="num">575</td><td class="num">38.1%</td></tr>
+  </tbody>
+</table></div>
+<p class="note">The date range of this view is not shown. A day 90 row holds only 3 accounts and is left out.</p>
+<h4>Takeaways</h4>
+<ul>
+  <li>The first week decides most of it. About a third of new accounts open the app again in days 1 to 7, fewer than one in five in week two, and about one in nine in days 31 to 60.</li>
+  <li>About six in ten new free accounts never come back on any later day within their first 60 days.</li>
+  <li>The two views disagree on week one, about 33% against 26%, because they cover different periods and the first averages small daily cohorts. Read the shape, not the exact level.</li>
+  <li>The shape matches the paid side: Chargebee cohorts also lose the most in their first month. Early use is the most likely place where both habit and payment are won or lost, though this data cannot link the two.</li>
+  <li>These are new accounts, not paying members, so they do not show how much subscribers use the app.</li>
+</ul>
+
+<h3 class="sub">About 15,000 people open the app on a typical day, out of about 60,000 who use it each month</h3>
+<p>A monthly user is counted once, however many days they open the app. Most of the same people come back day after day, so daily users are a slice of the monthly total, not a part that adds up to it.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Measure, 2026</th><th>Approximate level</th></tr></thead>
+  <tbody>
+    <tr><td>Daily active users, typical day</td><td>14,000 to 17,000</td></tr>
+    <tr><td>Monthly active users</td><td>60,000 to 64,000, easing to about 60,000 by November</td></tr>
+    <tr><td>Daily as a share of monthly</td><td>about a quarter</td></tr>
+    <tr><td>14 Dec 2026 against 14 Dec 2025, daily users</td><td>13,838 against 14,201</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Read from the PostHog daily and monthly active user charts, all events. December is partial.</p>
+<h4>Takeaways</h4>
+<ul>
+  <li>On a typical day about one in four of the month's app users opens the app; the rest come in less often.</li>
+  <li>Monthly app users run above the roughly 50,000 paid subscriptions because PostHog also counts free accounts. The gap is not a count of anything.</li>
+  <li>Daily users ran well above 2025 from June to October, but the 2025 line starts in May near zero and climbs as tracking rolled out, so the size of that gap is not reliable. By mid-December the two years are about level.</li>
+  <li>Monthly app users eased through the autumn while the paid base also fell. The timing matches; the data does not say one drove the other.</li>
+</ul>
+
+<h3 class="sub">Listening fills the working day; reading happens in the evening and on Sunday</h3>
+<div class="table-scroll"><table>
+  <thead><tr><th>Format</th><th>Busiest days</th><th>Quietest days</th><th>Peak hours, Mountain Time</th><th>Period</th></tr></thead>
+  <tbody>
+    <tr><td>Audiobooks and podcasts, Bookshelf+</td><td>Monday, then Saturday</td><td>Sunday</td><td>Late morning to mid-afternoon, about 11am to 4pm, with a smaller rise at 9 to 10pm</td><td>Last 30 days</td></tr>
+    <tr><td>Ebooks</td><td>Sunday and Monday</td><td>Tuesday to Friday, about 30% below Sunday</td><td>9 to 10pm</td><td>Since 1 November 2026</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Read from PostHog play-tap and ebook-open charts by day and hour. Audio peaks at roughly 110,000 play taps and 14,000 listeners on Mondays; ebooks at roughly 34,000 opens on Sundays.</p>
+<h4>Takeaways</h4>
+<ul>
+  <li>Audio is a daytime habit. Use climbs from about 6am, peaks through the middle of the day, and Monday is the busiest day.</li>
+  <li>Reading is an evening and Sunday habit, close to the opposite of audio. Sunday is the lightest day for listening and the heaviest for reading.</li>
+  <li>On the audio charts, listeners and play taps move together across the day, so the peaks are more people listening, not the same people tapping more.</li>
+  <li>For daily engagement work, prompts and home-screen content could follow the format: audio in the day, reading in the evening and on Sunday. That is a hypothesis to test, not a result.</li>
+  <li>The ebook chart does not state whether it covers subscribers only, and it holds six weeks of data.</li>
+</ul>
+
+<h3 class="sub">Patterns worth watching across app use and subscriptions</h3>
+<p>Each row pairs a PostHog reading with a Chargebee one. They are separate sources, so every row is a match in timing or shape, not a measured link, and no numbers are combined.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Pattern</th><th>App use, PostHog</th><th>Subscriptions, Chargebee</th><th>What it could mean</th></tr></thead>
+  <tbody>
+    <tr><td>The first stretch is where both are lost</td><td>About a third of new accounts open the app again in week one</td><td>Paid cohorts lose 10 to 17% in month one, their biggest drop</td><td>Building a habit in the first days is the shared lever</td></tr>
+    <tr><td>Low use leads on both sides</td><td>About six in ten new accounts never return within 60 days</td><td>About half of cancellations say not using it enough</td><td>Engagement, more than price, is where retention is won</td></tr>
+    <tr><td>Sunday and Monday lead</td><td>Monday is the busiest day for audio; Sunday and Monday for ebooks</td><td>Daily signups run highest on Monday, about 71, and Sunday, about 65, and lowest on Saturday, about 49</td><td>The start of the week is when people come to Bookshelf. Promotions and prompts may land best then</td></tr>
+    <tr><td>December use has not moved with the promotions yet</td><td>Daily users on 14 December are about level with a year ago</td><td>Black Friday lifted yearly trial starts to their highest since January</td><td>Promotion trialists are not yet showing up as extra daily use. December is partial, so too early to read</td></tr>
+    <tr><td>Many exits are not a choice</td><td>About 15,000 people open the app on a typical day</td><td>About four in ten paid exits are failed payments</td><td>If many of those members still use the app, an in-app or push prompt to update a card reaches people email misses (DES-2260).</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Signups by weekday use days from 17 September to 23 November, leaving out the 9 to 24 October bug window, about eight days per weekday.</p>
+<h4>Takeaways</h4>
+<ul>
+  <li>Most rows point the same way: use in the first days, and ongoing use after that, are the biggest levers on both sides.</li>
+  <li>Every row is a pattern to test, not a cause. Splitting PostHog data into paying subscribers and free accounts would turn most of them into measurements.</li>
+</ul>
+
 
 <!-- ============ STORES ============ -->
 <h2>App store performance</h2>
@@ -335,7 +485,7 @@
 </table></div>
 
 <!-- ============ NEXT ACTIONS ============ -->
-<h2>Next actions</h2>
+<h2>Next enhancements to this report</h2>
 <div class="table-scroll"><table>
   <thead><tr><th>Next action</th><th>What it lets us decide</th></tr></thead>
   <tbody>
@@ -348,6 +498,7 @@
     <tr><td>Confirm Chargebee's current retry configuration</td><td>Baseline how much soft-decline churn is recovered today, so SMS, push and decline-aware retries can be measured once they ship</td></tr>
     <tr><td>Confirm plan scope of the churn-by-type, payment-error and cancellation-reason exports</td><td>Quote involuntary churn and reason shares as exact Bookshelf+ figures</td></tr>
     <tr><td>Document the cause of June 2026</td><td>Know whether the year's worst month can happen again and how to head it off</td></tr>
+    <tr><td>Split PostHog retention and activity by paying subscribers and free accounts</td><td>See how much paying members use the app, and whether members who stop opening it are the ones who cancel</td></tr>
   </tbody>
 </table></div>
 
@@ -369,6 +520,10 @@
   <li>App Store Connect and Google Play Console exports: January to September 2026</li>
   <li>Website release 26.11.13, promotion terms and the October landing-page bug: reported by the team, December 2026</li>
   <li>Melinda Fox (Marketing) and DeAnn Hansen (Support), Teams conversations, August 2026: earlier timeline entries</li>
+  <li>PostHog, retention after account creation (signup_flow:account_create, then Application Opened), last 3 months; and return rate by day 7, 15, 30 and 60 for new free accounts, period not shown</li>
+  <li>PostHog daily and monthly active users, all events, 2026 against 2025</li>
+  <li>Outside benchmarks, December 2026: <a href="https://recurly.com/product/churn-management/">Recurly churn management</a> for the share of churn that is involuntary</li>
+  <li>PostHog Bookshelf+ audiobook and podcast play activity by day and hour, last 30 days; ebook opens by day and hour, since 1 November 2026</li>
 </ul>
 
 </div>
@@ -525,21 +680,27 @@
         title: 'Yearly trial starts reached 647 in November, the most since January',
         sub: 'New trial subscriptions per month, Bookshelf+ only. December runs to 15 Dec.',
         legend: [{k: 'Yearly', c: C('accent')}, {k: 'Monthly', c: C('muted')}],
-        h: 340,
+        h: 360,
         caption: 'New Trial Subscriptions by Plan, Chargebee · Jan to 15 Dec 2026, December partial',
         cols: ['Month', 'Monthly', 'Yearly', 'Total'],
         rows: rows.map(function (r) { return [r.m + ' 2026' + (r.partial ? ' (partial)' : ''), fmt(r.monthly), fmt(r.yearly), fmt(r.monthly + r.yearly)]; })
       });
-      var left = 56, y0 = 60, base = 300, ymax = 2800, band = 690 / rows.length, bw = 34;
+      var left = 56, y0 = 80, base = 320, ymax = 2800, band = 690 / rows.length, bw = 34;
       var x = function (i) { return left + i * band + (band - bw) / 2; };
       var h = function (v) { return v / ymax * (base - y0); };
-      var notes = {Feb: 'Marketing stops', Oct: '14-day trial, CTA bug', Nov: 'Black Friday'};
+      var notes = {Feb: 'Marketing stops', Jun: 'Marketing restarts', Oct: '14-day trial, CTA bug', Nov: 'Black Friday'};
       rows.forEach(function (r, i) {
         var tot = r.monthly + r.yearly, cx = x(i) + bw / 2;
         if (notes[r.m]) {
-          var ny = r.m === 'Nov' ? 36 : 20;
-          el('line', {x1: cx, x2: cx, y1: ny + 4, y2: base - h(tot) - 22, stroke: C('ref'), 'stroke-dasharray': '3 3'}, svg);
-          el('text', {x: r.m === 'Oct' ? cx - 4 : cx + 4, y: ny, 'text-anchor': r.m === 'Oct' ? 'end' : 'start', fill: C('text-2')}, svg, notes[r.m]);
+          var ny = r.m === 'Jun' ? 36 : 20;
+          if (r.m === 'Nov') {
+            el('line', {x1: cx, x2: cx, y1: 54, y2: base - h(tot) - 22, stroke: C('ref'), 'stroke-dasharray': '3 3'}, svg);
+            el('text', {x: 746, y: 36, 'text-anchor': 'end', fill: C('text-2')}, svg, 'Black Friday');
+            el('text', {x: 746, y: 50, 'text-anchor': 'end', fill: C('text-2')}, svg, 'Gift subscription promo');
+          } else {
+            el('line', {x1: cx, x2: cx, y1: ny + 4, y2: base - h(tot) - 22, stroke: C('ref'), 'stroke-dasharray': '3 3'}, svg);
+            el('text', {x: r.m === 'Oct' ? cx - 4 : cx + 4, y: ny, 'text-anchor': r.m === 'Oct' ? 'end' : 'start', fill: C('text-2')}, svg, notes[r.m]);
+          }
         }
       });
       el('line', {x1: left, x2: 746, y1: base, y2: base, stroke: C('axis')}, svg);
@@ -715,6 +876,33 @@
       });
     },
 
+    newAccounts: function (fig) {
+      var rows = [
+        {span:'Days 1–7', pct:32.5}, {span:'Days 8–15', pct:18.9}, {span:'Days 16–30', pct:16.9},
+        {span:'Days 31–60', pct:11.5}, {span:'Days 61–90', pct:4.0, partial:true}
+      ];
+      var svg = scaffold(fig, {
+        title: 'About a third of new accounts open the app again in their first week',
+        sub: 'Share of new free accounts that open the app in each window after creating the account. PostHog, last 3 months.',
+        h: 270,
+        caption: 'PostHog, account created (signup_flow:account_create) then Application Opened · last 3 months, daily cohorts averaging 19 accounts',
+        cols: ['Window after account creation', 'Opened the app'],
+        rows: rows.map(function (r) { return [r.span + (r.partial ? ' (not complete yet)' : ''), pct(r.pct, 1)]; })
+      });
+      var left = 56, base = 220, y0 = 30, band = 680 / rows.length, bw = 72;
+      var x = function (i) { return left + i * band + (band - bw) / 2; }, h = function (v) { return v / 40 * (base - y0); };
+      el('line', {x1: left, x2: 736, y1: base, y2: base, stroke: C('axis')}, svg);
+      rows.forEach(function (r, i) {
+        var g = el('g', {opacity: r.partial ? .45 : 1}, svg);
+        el('rect', {x: x(i), y: base - h(r.pct), width: bw, height: h(r.pct), fill: i === 0 ? C('accent') : C('muted')}, g);
+        el('text', {x: x(i) + bw / 2, y: base - h(r.pct) - 8, 'text-anchor': 'middle', fill: C('text')}, g, pct(r.pct, 1));
+        el('text', {x: x(i) + bw / 2, y: base + 18, 'text-anchor': 'middle', fill: C('text-2')}, g, r.span);
+        var hit = el('rect', {x: left + i * band, y: y0, width: band, height: base - y0}, svg);
+        bindHit(hit, function () { return tipHTML(r.span, [{k: 'Opened the app', v: pct(r.pct, 1)}], r.partial ? 'Window not complete yet' : 'Average of daily cohorts, ~19 new accounts each'); });
+      });
+      el('text', {x: 736, y: base + 38, 'text-anchor': 'end', 'font-size': 11, fill: C('text-2')}, svg, 'Days 61–90 not complete yet');
+    },
+
     churnType: function (fig) {
       var rows = DATA.churnType;
       var totI = rows.reduce(function (s, r) { return s + r.inv; }, 0), totA = rows.reduce(function (s, r) { return s + r.inv + r.vol; }, 0);
@@ -789,6 +977,106 @@
     var b = BUILD[fig.getAttribute('data-chart')];
     if (b) b(fig);
   });
+
+
+  // ---------------- SCREENS + SIDE MENU ----------------
+  (function () {
+    var MENU = [
+      {group: 'Overview', items: [['At a glance', 'At a glance'], ['The base is down', 'Subscriber base']]},
+      {group: 'Funnel', items: [['Arrivals lift', 'Acquisition'], ['The 14-day trial', '14-day trial'], ['More monthly free trials', 'Trial conversion'], ['Most new members', 'First months']]},
+      {group: 'Retention', items: [['Churn has held', 'Churn'], ['About four in ten', 'Failed payments']]},
+      {group: 'Member behavior', items: [['How people use the app', 'App use', [['About a third', 'Return after signup'], ['About 15,000', 'Daily and monthly users'], ['Listening fills', 'Listening and reading times'], ['Patterns worth', 'Patterns']]], ['App store', 'App stores']]},
+      {group: 'Appendix', items: [['Three changes', 'Promotions'], ['How the product', 'Timeline'], ['Next enhancements', 'Report V2'], ['Sources', 'Sources']]}
+    ];
+    var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    var wrap = document.querySelector('.wrap'), nav = document.getElementById('nav');
+    var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); };
+    var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+    // each h2 and what follows it becomes one screen
+    var h2s = Array.prototype.slice.call(wrap.querySelectorAll(':scope > h2'));
+    var secs = h2s.map(function (h) {
+      var sec = document.createElement('section'); sec.className = 'sec'; sec.id = slug(h.textContent);
+      h.parentNode.insertBefore(sec, h);
+      var n = h; do { var next = n.nextSibling; sec.appendChild(n); n = next; } while (n && !(n.nodeType === 1 && (n.tagName === 'H2' || n.tagName === 'SCRIPT')));
+      return sec;
+    });
+    // the summary paragraphs above the first section open the first screen
+    var first = secs[0], intro = document.createElement('div'); intro.className = 'intro';
+    var n = wrap.querySelector('header.top').nextSibling;
+    while (n && n !== first) { var nx = n.nextSibling; intro.appendChild(n); n = nx; }
+    first.insertBefore(intro, first.firstChild);
+    var find = function (prefix) { for (var i = 0; i < secs.length; i++) { if (secs[i].querySelector('h2').textContent.indexOf(prefix) === 0) return secs[i]; } return null; };
+    var rows = {}, order = [], labels = {};
+    function item(sec, label) {
+      var d = document.createElement('div'); d.className = 'nav-item'; d.setAttribute('data-sec', sec.id);
+      d.innerHTML = '<a href="#' + sec.id + '"></a>'; d.querySelector('a').textContent = label;
+      rows[sec.id] = d; order.push(sec.id); labels[sec.id] = label; return d;
+    }
+    MENU.forEach(function (g) {
+      var gd = document.createElement('div'); gd.className = 'nav-group';
+      gd.innerHTML = '<div class="nav-label"></div>'; gd.firstChild.textContent = g.group;
+      g.items.forEach(function (it) {
+        var sec = find(it[0]); if (!sec) return;
+        var row = item(sec, it[1]);
+        if (!it[2]) { gd.appendChild(row); return; }
+        var parent = document.createElement('div'); parent.className = 'nav-parent open';
+        var sub = document.createElement('div'); sub.className = 'nav-sub';
+        it[2].forEach(function (s2) {
+          var h3 = Array.prototype.find.call(sec.querySelectorAll('h3.sub'), function (h) { return h.textContent.indexOf(s2[0]) === 0; });
+          if (!h3) return; h3.id = h3.id || slug(h3.textContent);
+          var sd = document.createElement('div'); sd.className = 'nav-item'; sd.setAttribute('data-sub', h3.id);
+          sd.innerHTML = '<a href="#' + h3.id + '"></a>'; sd.querySelector('a').textContent = s2[1];
+          sub.appendChild(sd);
+        });
+        parent.appendChild(row); parent.appendChild(sub); gd.appendChild(parent);
+      });
+      nav.appendChild(gd);
+    });
+    // previous / next links at the bottom of each screen
+    order.forEach(function (id, i) {
+      var sec = document.getElementById(id), pg = document.createElement('nav'); pg.className = 'pager'; pg.setAttribute('aria-label', 'Previous and next');
+      if (i > 0) pg.innerHTML += '<a class="prev" href="#' + order[i - 1] + '"><small>Previous</small><b></b></a>';
+      if (i < order.length - 1) pg.innerHTML += '<a class="next" href="#' + order[i + 1] + '"><small>Next</small><b></b></a>';
+      var bs = pg.querySelectorAll('b'), k = 0;
+      if (i > 0) bs[k++].textContent = labels[order[i - 1]];
+      if (i < order.length - 1) bs[k].textContent = labels[order[i + 1]];
+      sec.appendChild(pg);
+    });
+    // routing: one screen at a time. Works with or without address changes (preview frames block them).
+    var current = null;
+    function show(id, fromHistory) {
+      var target = id && document.getElementById(id);
+      var sec = target ? target.closest('section.sec') : null;
+      if (!sec) { sec = document.getElementById(order[0]); target = null; }
+      current = sec;
+      secs.forEach(function (s) { s.hidden = s !== sec; });
+      nav.querySelectorAll('.nav-item').forEach(function (r) { r.classList.remove('active'); });
+      var subRow = target && target.tagName === 'H3' ? nav.querySelector('[data-sub="' + target.id + '"]') : null;
+      if (subRow) { subRow.classList.add('active'); subRow.closest('.nav-parent').classList.add('open'); }
+      else if (rows[sec.id]) { rows[sec.id].classList.add('active'); var p = rows[sec.id].closest('.nav-parent'); if (p) p.classList.add('open'); }
+      requestAnimationFrame(function () { if (target && target.tagName === 'H3') target.scrollIntoView(); else window.scrollTo(0, 0); });
+      hideTip();
+      if (window.innerWidth < 1100) setOpen(false);
+      store.set('sop-screen', id || '');
+      if (!fromHistory) { try { history.pushState(null, '', '#' + (id || sec.id)); } catch (e) {} }
+    }
+    // every in-page link switches screens itself instead of relying on the browser
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = decodeURIComponent(a.getAttribute('href').slice(1)); if (!id || !document.getElementById(id)) return;
+      e.preventDefault(); show(id);
+    });
+    window.addEventListener('popstate', function () { show(decodeURIComponent((location.hash || '').slice(1)), true); });
+    var btn = document.getElementById('menuBtn');
+    function setOpen(o) { document.body.classList.toggle('sb-open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (window.innerWidth >= 1100) store.set('sop-sidebar', o); }
+    btn.addEventListener('click', function () { setOpen(!document.body.classList.contains('sb-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.innerWidth < 1100) setOpen(false); });
+    document.addEventListener('click', function (e) { if (window.innerWidth < 1100 && document.body.classList.contains('sb-open') && !e.target.closest('#sidebar') && !e.target.closest('#menuBtn')) setOpen(false); });
+    setOpen(window.innerWidth >= 1100 && store.get('sop-sidebar') !== false);
+    var start = decodeURIComponent((location.hash || '').slice(1)) || store.get('sop-screen') || '';
+    show(start, true);
+  })();
 
   // ---------------- THEME ----------------
   var root = document.documentElement, btn = document.getElementById('themeBtn');
