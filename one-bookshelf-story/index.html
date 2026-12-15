@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Bookshelf story</title>
+<meta name="claude:search" content="An animated scrolling story for business stakeholders about turning everything in Bookshelf into a daily habit. A central One ecosystem card, ringed by trusted authors, with glowing lines to every kind of content and daily feature, an author spotlight, a looping member journey, counting research numbers, and six numbered steps each with its own small animation. Buttons open short detail sheets with the research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a short, kinetic business story: one big idea per screen, data everywhere, research one tap away
+   IDEA a trusted author at the centre of the shelf, with every format and every daily habit wired to them
+   PICTURE the author card with live, pulsing lines to each format; a looping member journey; six step animations
+   COLOUR same family as the Dec 10 pitch: charcoal #232323, coral cover, periwinkle, mint, lavender, yellow build numbers
+   TYPE DM Serif Display for big titles; Inter for everything else
+   LAYOUT title across the top, ecosystem picture full width beneath; then full-width chapters, each = headline + picture + data + one button */
+:root{color-scheme:dark;--bg:#232323;--ink:#f4f4f4;--mute:#b6b6b6;--card:#2f2f2f;--card2:#383838;--line:#4a4a4a;--peri:#a9b8ff;--blue:#2f5fe0;--lav:#8b7cf2;--mint:#b6e8d8;--dark:#1b1410;--coral:#ff5a36;--sun:#ffd23f;--rose:#ffd6c9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,4.8vw,56px);margin-bottom:12px}
+h3{font-size:22px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px;max-width:60ch}
+a{color:inherit}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,16px);position:relative;overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.lead{font-size:20px;color:var(--mute);max-width:52ch}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--mint);color:var(--dark);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:99px}
+nav.top a:hover{background:var(--card)}
+nav.top a.on{background:var(--mint);color:var(--dark)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--peri),var(--sun))}
+/* hero */
+.hero{background:var(--coral);color:var(--dark);padding:clamp(34px,5vw,72px) max(5vw,16px) clamp(34px,4vw,56px);overflow:hidden}
+.goal{display:inline-flex;gap:10px;align-items:center;background:var(--dark);color:#fff;font-weight:600;font-size:15px;padding:8px 16px;border-radius:99px;margin-bottom:18px}
+.goal i{width:9px;height:9px;border-radius:50%;background:var(--sun);animation:blink 1.6s ease-in-out infinite}
+.hero h1{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(40px,6.4vw,80px);line-height:1.02;max-width:15ch}
+.hero .ask{margin-top:16px;font-size:21px;max-width:44ch;font-weight:500}
+/* ecosystem picture */
+.eco{position:relative;margin-top:clamp(28px,4vw,44px);display:grid;gap:clamp(40px,6vw,70px);justify-items:center}
+.eco svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--dark);stroke-width:2;stroke-dasharray:3 7;opacity:.55;animation:flow 1.2s linear infinite}
+.wires path.nw{stroke:#fff;opacity:.9;stroke-width:2.5}
+.wires circle{fill:var(--sun)}
+.tier{display:grid;justify-items:center;gap:10px;width:100%;position:relative;z-index:1}
+.tier h3{font-size:15px;font-weight:700;background:var(--rose);padding:4px 12px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;background:var(--rose);color:var(--dark);font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.chip.new{background:var(--dark);color:#fff;outline:2px dashed rgba(255,255,255,.6);outline-offset:-5px;animation:glow 2.6s ease-in-out infinite}
+.chip .n{position:absolute;top:-14px;right:-10px;width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--dark);display:grid;place-items:center;font-size:16px;font-weight:800;box-shadow:0 0 0 3px var(--coral);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.author{position:relative;z-index:1;display:flex;align-items:center;gap:14px;background:#fff;color:var(--dark);border-radius:999px;padding:10px 26px 10px 10px;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.author .face{width:64px;height:64px;border-radius:50%;background:var(--blue);position:relative;overflow:hidden;flex:none}
+.author .face::before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--rose);left:19px;top:12px}
+.author .face.lib{background:var(--dark)}
+.author .face.lib::before,.author .face.lib::after{display:none}
+.author .face svg{width:100%;height:100%;display:block}
+.author .face::after{content:"";position:absolute;width:48px;height:40px;border-radius:50%;background:var(--rose);left:8px;top:42px}
+.author .ring{position:absolute;inset:-8px;border-radius:999px;border:3px solid #fff;opacity:0;animation:ripple 2.4s ease-out infinite}
+.author b{display:block;font-size:20px}
+.author>div>span{display:block;font-size:15px;color:#5a4a42}
+.author:has(.authors) .ring{border-radius:36px}
+.author:has(.authors){border-radius:28px;padding:14px 22px 14px 14px;align-items:flex-start;max-width:620px}
+.authors{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.authors a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 12px 3px 3px;border-radius:99px;background:var(--rose);color:var(--dark);text-decoration:none;font-size:14px;font-weight:600}
+.authors a:hover{filter:brightness(.96)}
+.authors i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.aut-note{display:block;margin-top:8px;font-size:13px;color:#5a4a42}
+.askbox{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--dark);color:#fff;border-radius:18px;padding:14px 18px;max-width:780px}
+.askbox p{margin:0;font-size:17px;max-width:none}
+.askbox a{color:var(--sun);font-weight:600;font-size:15px;text-underline-offset:4px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:15px;font-weight:600;margin-top:26px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:18px;height:18px;border-radius:5px;display:inline-block}
+/* why now */
+.why{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.donut{position:relative;width:min(300px,70vw);aspect-ratio:1;margin-inline:auto}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .trk{fill:none;stroke:var(--card2);stroke-width:16}
+.donut .val{fill:none;stroke:var(--coral);stroke-width:16;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1)}
+.donut.in .val{stroke-dasharray:51 100}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .mid b{font-size:clamp(40px,6vw,58px);line-height:1;letter-spacing:-.04em}
+.donut .mid span{font-size:15px;color:var(--mute);max-width:12em;margin-inline:auto}
+.reasons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.reasons b{width:100%;text-align:center;font-size:15px;color:var(--mute);font-weight:600}
+.reasons span{background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.qline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.q{background:var(--card);border-radius:14px;padding:14px 16px;position:relative}
+.q b{display:block;color:var(--mint);font-size:15px}
+.q span{font-size:15px}
+.q.on{background:var(--mint);color:var(--dark)}
+.q.on b{color:var(--dark)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.vs div{border-radius:16px;padding:16px;font-size:15px;min-height:150px;position:relative}
+.vs .no{background:var(--card)}
+.vs .yes{background:var(--peri);color:var(--dark)}
+.vs b{display:block;font-size:18px;margin-bottom:6px}
+.vs svg{width:100%;height:56px;margin-top:6px}
+.lonely{animation:bob 3s ease-in-out infinite}
+/* journey */
+.jlegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:15px;color:var(--mute)}
+.jlegend span{display:inline-flex;align-items:center;gap:8px}
+.jlegend i{display:inline-block;width:26px;border-top:2px dashed var(--sun)}
+.jlegend i.lv{border-color:var(--lav)}
+.jtrack{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.jtrack::before{content:"";position:absolute;left:10%;right:10%;top:34px;height:4px;background:var(--line);border-radius:4px}
+.jtrack::after{content:"";position:absolute;left:10%;right:10%;bottom:17px;border-top:2px dashed var(--sun);opacity:.7}
+.jtrack .dot{position:absolute;top:26px;left:10%;width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(255,210,63,.25);animation:travel 12s cubic-bezier(.6,0,.4,1) infinite;z-index:2}
+.st{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.st .fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:200px;margin-top:2px}
+.st .fm span{display:grid;justify-items:center;gap:3px;background:rgba(139,124,242,.2);color:var(--ink);border-radius:12px;padding:7px 4px;font-size:14px;line-height:1.2}
+.st .fm svg{width:20px;height:20px;flex:none;stroke:var(--lav);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st .ic{width:72px;height:72px;border-radius:50%;background:var(--card2);display:grid;place-items:center;position:relative;z-index:1;animation:lit 12s infinite}
+.st:nth-child(2) .ic{animation-delay:0s}.st:nth-child(3) .ic{animation-delay:2.4s}.st:nth-child(4) .ic{animation-delay:4.8s}.st:nth-child(5) .ic{animation-delay:7.2s}.st:nth-child(6) .ic{animation-delay:9.6s}
+.st.me .ic{background:var(--lav);color:var(--dark);animation:none;box-shadow:0 0 0 6px rgba(139,124,242,.25)}
+.st .ic svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st em{font-style:normal;font-size:14px;font-weight:600;color:var(--sun);margin-top:4px}
+.st.me em{color:var(--lav)}
+.st b{font-size:17px;line-height:1.25}
+.st .d{font-size:14px;color:var(--mute);max-width:17ch}
+.st .rm{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#1f2a44;border:2px dashed var(--sun);border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.3;color:var(--ink);max-width:18ch;text-align:left;margin-top:auto}
+.st .rm svg{width:16px;height:16px;flex:none;stroke:var(--sun);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jloop{position:relative;margin:20px 10% 0;height:40px;border:2px dashed var(--lav);border-top:0;border-radius:0 0 28px 28px}
+.jloop::before{content:"";position:absolute;left:-8px;top:-10px;border:7px solid transparent;border-bottom:10px solid var(--lav);border-top:0}
+.jloop .lp{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:var(--card2);color:var(--ink);border-radius:99px;padding:9px 16px;font-size:15px;line-height:1.3;width:max-content;max-width:90%}
+.jloop .lp svg{width:20px;height:20px;flex:none;stroke:var(--lav);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jend{height:30px}
+/* journey use cases */
+button.st{font:inherit;color:inherit;background:transparent;border:0;margin:0;padding:0 6px 12px;border-radius:18px;cursor:pointer;transition:background .2s,box-shadow .2s}
+button.st:hover{background:rgba(255,255,255,.05)}
+button.st[aria-pressed="true"]{background:rgba(255,210,63,.1);box-shadow:inset 0 0 0 3px var(--sun)}
+button.st:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.tp{margin:0;background:#26324f;border-radius:22px;padding:18px 18px 16px;display:grid;justify-items:center;gap:12px;outline:3px solid transparent;transition:outline-color .2s}
+.tp.hl{outline-color:var(--c)}
+.tp figcaption{display:flex;align-items:center;gap:10px;justify-self:start}
+.tp figcaption>i{width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--dark);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px}
+.tp figcaption b{display:block;font-size:18px;line-height:1.1}
+.tp figcaption small{font-size:13px;color:var(--mute)}
+.ph{position:relative;width:190px;height:300px;border-radius:30px;background:#f6f4ef;border:6px solid #11151f;overflow:hidden;color:var(--dark)}
+.ph .nt{position:absolute;top:8px;left:50%;width:56px;height:14px;border-radius:9px;background:#11151f;transform:translateX(-50%);z-index:2}
+.scr{position:absolute;inset:0;padding:34px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.scr.on{opacity:1;transform:none}
+.mch{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--k)}
+.mt{align-self:flex-start;font-size:16px}
+.mcap{font-size:12px;color:#5a4a42;text-align:center;margin-top:auto}
+.mring{position:relative;width:108px;height:108px;margin-top:6px}
+.mring svg{width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4}
+.mring circle{stroke:#e5e0d6}.mring circle.on{stroke:#3fbf8a;stroke-dasharray:94.2;stroke-dashoffset:94.2;stroke-linecap:round}
+.scr.on .mring circle.on{animation:ringf 1.6s .2s ease forwards}
+@keyframes ringf{to{stroke-dashoffset:0}}
+.mring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:28px;line-height:1}
+.mring small{display:block;font-size:11px;font-weight:600}
+.mday{background:#fff;border-radius:14px;padding:12px;width:100%;display:grid;justify-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.mday b{font-size:22px}.mday span{font-size:12px;color:#5a4a42}
+.fr{display:flex}.fr i{width:28px;height:28px;border-radius:50%;background:var(--k);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;margin-left:-6px;border:2px solid #fff}
+.mbk{display:flex;gap:6px;margin-top:8px}.mbk i{width:42px;height:62px;border-radius:5px;background:linear-gradient(160deg,var(--coral),var(--sun))}
+.mbk i:nth-child(2){background:linear-gradient(160deg,var(--mint),var(--peri));transform:translateY(-8px)}.mbk i:nth-child(3){background:linear-gradient(160deg,var(--lav),var(--blue))}
+.mbk.one i{width:70px;height:100px}
+.mq{align-self:flex-end;background:var(--lav);color:var(--dark);font-size:12px;font-weight:600;border-radius:14px 14px 4px 14px;padding:8px 10px;max-width:90%}
+.mres{display:flex;flex-wrap:wrap;gap:5px;align-self:flex-start}.mres i{font-style:normal;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:#fff;box-shadow:inset 3px 0 0 var(--k)}
+.mplan{display:flex;gap:5px;margin-top:10px}.mplan span{width:24px;height:32px;border-radius:7px;background:#e5e0d6;display:grid;place-items:center;font-size:11px;font-weight:700}.mplan span.d{background:#ffd23f}
+.mtv{width:150px;height:92px;border-radius:8px;background:#1b2540;border-bottom:6px solid #11151f;display:grid;place-items:center;margin-top:10px}
+.mtv i{width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.mtv.sm{width:130px;height:80px;background:linear-gradient(135deg,var(--coral),var(--lav))}
+.tdots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tdots button{font:inherit;font-size:12px;font-weight:600;color:var(--mute);background:transparent;border:0;border-radius:99px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.tdots button i{width:8px;height:8px;border-radius:50%;opacity:.5}
+.tdots button.on{color:var(--ink);background:rgba(255,255,255,.08)}.tdots button.on i{opacity:1}
+.tsv{margin:0;font-size:14px;text-align:center;line-height:1.3}.tsv span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--sun);margin-bottom:2px}
+.trnote{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr);max-width:360px;margin-inline:auto}}
+.ucin{margin-top:72px;font-size:19px;color:var(--ink);max-width:62ch}
+.ucinst{font-size:16px;color:var(--mute);margin-bottom:16px}
+.uc{background:#26324f;border-radius:24px;padding:clamp(18px,2.4vw,28px)}
+.ucb{transition:opacity .09s ease}
+.ucb.fade{opacity:0}
+.uchd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px}
+.uchd h3{margin:0;font-size:24px}
+.uctag{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:99px;background:var(--c);color:var(--dark);font-size:15px;font-weight:600}
+.ucrow{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch}
+.ucar{display:grid;place-items:center;color:var(--sun);font-size:22px;font-weight:600}
+.ucar::before{content:"\2192"}
+.ucc{background:#2f3b5c;border-radius:16px;padding:16px;font-size:15px;line-height:1.45;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.ucc h4{margin:0;font-size:15px;font-weight:600;color:var(--sun)}
+.ucc p{margin:0}
+.ucc ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.ucc ol b{display:block}
+.ucc .rm{display:inline-flex;align-items:center;gap:6px;background:#1f2a44;border:2px dashed var(--sun);border-radius:12px;padding:6px 10px;font-size:15px;line-height:1.3;align-self:flex-start;margin-top:auto}
+.ucc .rm svg{width:16px;height:16px;flex:none;stroke:var(--sun);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.uchd h3{font-weight:600;color:var(--mute);font-size:19px}
+.uchd .ucp b{font-size:24px}
+.ucst{display:block;font-size:17px;line-height:1.25}
+.ucc .uctag{align-self:flex-start;min-height:26px;font-size:13px;padding:2px 10px}
+.ucsave{background:#eef1fb;color:var(--dark)}
+.ucsave h4{color:var(--dark)!important}
+.ucsave .rm{background:#fff!important;color:var(--dark)}
+.ucnv{margin-top:16px;background:#eef1fb;color:var(--dark);border-radius:14px;padding:14px 18px;font-size:16px;box-shadow:inset 4px 0 0 var(--lav)}
+.ucnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:16px}
+.ucnav .btn{font:inherit;font-weight:600;font-size:16px}
+.ucpos{font-size:16px;color:var(--mute);font-weight:500}
+/* use-case visuals (all decorative, aria-hidden) */
+.ucp{display:flex;align-items:center;gap:10px}
+.ucp i{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--dark);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.ucp b{font-size:16px;line-height:1.2}
+.ucwm{margin-top:auto;align-self:flex-end;width:60px;height:60px;opacity:.5}
+.ucwm svg{width:100%;height:100%;stroke:var(--c);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ucv{flex:1;display:grid;place-items:center;min-height:96px;padding-top:4px}
+.ucv svg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vk{display:flex;align-items:center;gap:10px}
+.vk .cov{width:62px;height:86px;flex:none;border-radius:4px 8px 8px 4px;background:linear-gradient(150deg,var(--peri),var(--lav));box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 5px 0 rgba(0,0,0,.2);position:relative}
+.vk .cov::before{content:"";position:absolute;left:14px;right:9px;top:16px;height:5px;border-radius:3px;background:rgba(27,20,16,.55);box-shadow:0 10px 0 rgba(27,20,16,.35)}
+.vk .cov::after{content:"";position:absolute;left:14px;width:22px;bottom:14px;height:4px;border-radius:2px;background:rgba(27,20,16,.4)}
+.vk small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.vk .tg{display:inline-block;max-width:118px;background:var(--c);color:var(--dark);font-size:13px;font-weight:700;padding:4px 9px;border-radius:10px;line-height:1.25}
+.vj{width:100%;max-width:220px;background:#1f2a44;border-radius:12px;padding:10px;display:grid;gap:7px}
+.vj .hd{font-size:13px;color:var(--mint);font-weight:700;text-align:right;line-height:1}
+.vj .dg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.vj .dg i{aspect-ratio:1;border-radius:3px;background:#3a4770}
+.vj .dg i.d{background:var(--mint);animation:ucd .35s ease-out both}
+@keyframes ucd{from{background:#3a4770;transform:scale(.6)}}
+.vj .rr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;line-height:1.2}
+.vj .rr>span{color:var(--mute);margin-right:2px}
+.vj .rr i{font-style:normal;font-weight:700;padding:3px 8px;border-radius:99px;background:#3a4770}
+.vj .rr i.me{background:var(--lav);color:var(--dark)}
+.vc{display:flex;align-items:center;gap:4px}
+.vc>span{display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute)}
+.vc .vid{width:76px;height:56px;border-radius:8px;background:var(--blue);position:relative;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.vc .vid::after{content:"";position:absolute;left:50%;top:50%;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:translate(-40%,-50%)}
+.vc .bk{width:46px;height:64px;border-radius:3px 7px 7px 3px;background:linear-gradient(135deg,var(--coral),var(--sun));box-shadow:inset 5px 0 0 rgba(0,0,0,.18),0 5px 0 rgba(0,0,0,.2)}
+.vc .ln{width:38px;height:16px;flex:none;margin-bottom:22px}
+.vc .ln path{stroke:var(--sun);stroke-width:3;stroke-dasharray:5 6}
+.vd{width:100%;max-width:220px;display:grid;gap:6px}
+.vd .q{justify-self:end;max-width:88%;background:var(--peri);color:var(--dark);font-size:13px;font-weight:600;line-height:1.3;padding:6px 10px;border-radius:12px 12px 4px 12px}
+.vd .a{justify-self:start;max-width:96%;background:#1f2a44;border-radius:12px 12px 12px 4px;padding:8px;display:flex;flex-wrap:wrap;gap:5px}
+.vd .a b{flex-basis:100%;height:5px;border-radius:3px;background:#46557f}
+.vd .a b+b{flex-basis:70%;margin-bottom:2px}
+.vd .a i{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--dark);font-size:13px;font-weight:700;padding:3px 8px 3px 6px;border-radius:99px;line-height:1.2}
+.vd .a i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.va{width:100%;max-width:220px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.va span{display:grid;justify-items:center;gap:4px;background:#1f2a44;border-radius:10px;padding:9px 2px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
+.va svg{width:22px;height:22px;stroke:var(--peri);stroke-width:2}
+.va span.on{background:var(--c);color:var(--dark);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
+.va span.on svg{stroke:var(--dark)}
+.ucc ol.ucn{list-style:none;padding-left:0;counter-reset:uc}
+.ucc ol.ucn li{counter-increment:uc;position:relative;padding-left:36px;min-height:26px}
+.ucc ol.ucn li::before{content:counter(uc);content:counter(uc) / "";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--dark);font-weight:800;font-size:14px;display:grid;place-items:center;line-height:1}
+.ucfm{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.ucfm span{display:inline-flex;align-items:center;gap:5px;background:rgba(139,124,242,.2);border-radius:10px;padding:5px 9px;font-size:14px;line-height:1.2;color:var(--ink)}
+.ucfm svg{width:18px;height:18px;flex:none;stroke:var(--lav);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ucc h4.lp{display:flex;align-items:center;gap:6px}
+.ucc h4.lp svg{width:18px;height:18px;flex:none;stroke:var(--sun);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1099px){.ucrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ucar{display:none}.ucc:last-child{grid-column:1/-1}.ucfm{margin-top:14px}}
+@media(max-width:900px){.ucin{margin-top:32px}button.st{padding:12px}}
+@media(max-width:600px){.ucrow{grid-template-columns:minmax(0,1fr);gap:0}.ucar{display:grid;height:34px}.ucar::before{content:"\2193"}.ucc:last-child{grid-column:auto}.ucnav{justify-content:center}.ucnav .btn{flex:1 1 100%;justify-content:center}.ucpos{order:-1;width:100%;text-align:center}.ucv{min-height:0;padding:6px 0 2px}.ucwm{width:44px;height:44px}.vj{max-width:290px;position:relative}.vj .hd{position:absolute;right:10px;top:12px}.vj .dg{grid-template-columns:repeat(10,14px)}.vj{padding:8px}.vj .hd{right:8px;top:10px}.vj .rr{gap:3px}.vj .rr>span{margin-right:0}.vj .rr i{padding:3px 6px}.vd{max-width:300px}}
+@media(max-width:900px){.jtrack{grid-template-columns:minmax(0,1fr);gap:22px}.jtrack::before{left:34px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.jtrack::after,.jtrack .dot{display:none}.st{display:grid;grid-template-columns:72px minmax(0,1fr);text-align:left;justify-items:start;align-items:start;column-gap:16px;row-gap:4px}.st .ic{grid-row:span 4}.st.me .ic{grid-row:span 5}.st .fm{max-width:260px}.st .rm{margin-top:6px}.st em{margin-top:0}.st .d,.st .rm{max-width:none}.jloop{margin:22px 0 0;height:auto;border:0}.jloop::before{display:none}.jloop .lp{position:static;transform:none;max-width:none;width:auto}.jend{height:0}}
+/* data band */
+.data{background:var(--peri);color:var(--dark)}
+.data .lead{color:#2b2f45}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.grp{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.grp .tile:only-of-type{grid-column:1/-1}
+.grp.wide{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grp.wide.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp h3{grid-column:1/-1;margin:8px 0 0;font-size:20px;line-height:1.25;font-weight:700}
+.grp h3 span{display:block;font-size:15px;font-weight:400;color:#2b2f45;margin-top:2px}
+.tile{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.tile .num{font-size:clamp(38px,4.4vw,56px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--blue);white-space:nowrap}
+.tile p{margin:0;font-size:15px;line-height:1.35}
+.tile small{margin-top:auto;font-size:13px;color:#4b5070}
+.tile .meter{height:8px;background:#e6e9ff;border-radius:99px;overflow:hidden}
+.tile .meter i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.data .btn{background:var(--dark);color:#fff}
+.data .btn.ghost{background:transparent;color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+/* steps */
+.steps{display:grid;gap:18px;margin-top:36px;position:relative}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--card);border-radius:24px;padding:clamp(20px,3vw,36px);position:relative}
+.step .top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.step .big{font-size:clamp(56px,6vw,80px);font-weight:800;line-height:.85;color:var(--sun);letter-spacing:-.05em}
+.step .when{font-size:14px;font-weight:700;color:var(--dark);background:var(--mint);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.step h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.step p{color:var(--mute);margin:0 0 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.fact{background:var(--card2);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.3}
+.fact b{display:block;font-size:22px;color:var(--peri);white-space:nowrap}
+.uses{font-size:14px;color:var(--mint);font-weight:600;margin-bottom:12px}
+.vis{background:var(--bg);border-radius:18px;min-height:250px;padding:20px;display:grid;place-items:center;position:relative;overflow:hidden}
+/* step 1 goal */
+.goalv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;width:100%;max-width:400px}
+.goalv .ringv{width:130px;height:130px;position:relative}
+.goalv svg{width:100%;height:100%;transform:rotate(-90deg)}
+.goalv .r1{fill:none;stroke:var(--card2);stroke-width:12}
+.goalv .r2{fill:none;stroke:var(--mint);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;animation:fill 5s ease-in-out infinite}
+.goalv .ringv div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--mute)}
+.goalv .ringv div b{font-size:26px;color:var(--ink);line-height:1}
+.week{display:flex;gap:6px;margin-top:10px}
+.week i{width:28px;height:28px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:var(--mute);animation:tick 5s infinite}
+.week i:nth-child(2){animation-delay:.5s}.week i:nth-child(3){animation-delay:1s}.week i:nth-child(4){animation-delay:1.5s}.week i:nth-child(5){animation-delay:2s}
+.bookline{font-size:15px}
+.bookline b{display:block;font-size:17px}
+/* step 2 challenge */
+.chalv{width:100%;max-width:410px;display:grid;gap:12px}
+.chalv .chd{background:var(--card2);border-radius:16px;padding:14px;display:grid;gap:12px}
+.chalv .cht{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chalv .cht b{display:block;font-size:17px;line-height:1.25}
+.chalv .cht span{font-size:14px;color:var(--mute)}
+.join{flex:none;background:var(--mint);color:var(--dark);font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;animation:joinp 2.6s ease-in-out infinite}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.days i{aspect-ratio:1;border-radius:6px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:transparent}
+.days i.d{background:var(--mint);color:var(--dark);animation:dayk 7s infinite both}
+.chalv .cnt{font-size:15px}
+.chalv .cnt b{font-size:22px;color:var(--mint)}
+.rt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+.rt>span{color:var(--mute);margin-right:2px}
+.rt i{font-style:normal;font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--card2)}
+.rt i.me{background:var(--lav);color:var(--dark)}
+@keyframes dayk{0%,8%{background:var(--bg);color:transparent}16%,92%{background:var(--mint);color:var(--dark)}100%{background:var(--bg);color:transparent}}
+@keyframes joinp{50%{box-shadow:0 0 0 6px rgba(182,232,216,.3)}}
+/* step 3 seek */
+.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tag{position:relative;background:var(--rose);color:var(--dark);font-weight:800;font-size:24px;padding:12px 18px;border-radius:10px 22px 22px 10px}
+.tag::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:4px;background:var(--coral);transform:scaleX(0);transform-origin:left;animation:strike 5s infinite}
+.tag:nth-child(2)::after{animation-delay:.3s}.tag:nth-child(3)::after{animation-delay:.6s}
+.stamp{margin-top:18px;background:var(--mint);color:var(--dark);font-weight:800;font-size:22px;padding:10px 22px;border-radius:99px;transform:scale(0);animation:stamp 5s infinite;text-align:center}
+.seekv{display:grid;justify-items:center}
+.vwel{display:flex;align-items:center;gap:12px;background:#fff;color:var(--dark);border-radius:14px;padding:10px 16px 10px 10px;box-shadow:0 6px 0 rgba(0,0,0,.2);margin-bottom:14px}
+.vwel .v2ply{width:64px;height:44px;flex:none}
+.vwel b{display:block;font-size:16px}
+.vwel span{font-size:13px;color:#5a4a42}
+.vopts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vopts .v2c{width:118px}
+.vopts .v2cov{height:52px}
+.seekv small{margin-top:10px;color:var(--mute);font-size:14px;text-align:center}
+/* step 4 AI */
+.aiv{width:100%;display:grid;gap:14px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.door{background:var(--card2);border-radius:14px;padding:12px;font-size:14px}
+.door b{display:block;font-size:15px;margin-bottom:6px;color:var(--peri)}
+.bubble{background:var(--peri);color:var(--dark);border-radius:14px 14px 14px 4px;padding:8px 10px;font-size:14px;display:inline-block}
+.typing{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--dark);animation:dots 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips i{font-style:normal;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--bg);animation:pick 4s infinite}
+.tchips i:nth-child(2){animation-delay:1.3s}.tchips i:nth-child(3){animation-delay:2.6s}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.res{background:#fff;color:var(--dark);border-radius:10px;padding:10px 8px;font-size:13px;font-weight:700;text-align:center;animation:slidein 4s infinite both}
+.res:nth-child(2){animation-delay:.25s}.res:nth-child(3){animation-delay:.5s}.res:nth-child(4){animation-delay:.75s}
+.res i{display:block;height:26px;border-radius:5px;margin-bottom:6px}
+.same{text-align:center;font-size:14px;color:var(--mute)}
+/* step 5 plans */
+.planv{width:100%;max-width:420px}
+.planv .hd{background:var(--lav);color:var(--dark);border-radius:14px 14px 0 0;padding:12px 14px}
+.planv .hd b{display:block;font-size:17px}
+.cyc{display:grid;height:24px;overflow:hidden}
+.cyc b{grid-area:1/1;opacity:0;animation:cyc 12s infinite}
+.cyc b:nth-child(2){animation-delay:3s}.cyc b:nth-child(3){animation-delay:6s}.cyc b:nth-child(4){animation-delay:9s}
+@keyframes cyc{0%{opacity:0;transform:translateY(10px)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-10px)}}
+.planv .hd span{font-size:14px}
+.day{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;background:var(--card2);border-top:1px solid var(--line);font-size:14px}
+.day:last-child{border-radius:0 0 14px 14px}
+.day .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;animation:check 6s infinite}
+.day:nth-child(3) .ck{animation-delay:.8s}.day:nth-child(4) .ck{animation-delay:1.6s}.day:nth-child(5) .ck{animation-delay:2.4s}
+.day em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.cmp div{border-radius:14px;padding:12px 14px;font-size:14px;background:var(--card2)}
+.cmp div.us{background:var(--lav);color:var(--dark)}
+.cmp b{display:block;font-size:15px;margin-bottom:4px}
+.cmp ul{margin:0;padding-left:18px}
+/* step 6 movies */
+.tvv{display:grid;justify-items:center;gap:14px}
+.tv{width:220px;height:136px;border-radius:12px;background:#111;border:8px solid #3d3d3d;position:relative;overflow:hidden}
+.tv::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--blue),var(--lav),var(--coral));background-size:300% 300%;animation:screen 6s ease-in-out infinite}
+.tv::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;transform:translate(-40%,-50%)}
+.stand{width:70px;height:10px;background:#3d3d3d;border-radius:0 0 8px 8px;margin-top:-14px}
+.cast{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cast i{font-style:normal;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--card2)}
+.fam{display:flex;gap:6px;align-items:flex-end}
+.fam i{display:block;border-radius:50% 50% 10px 10px;background:var(--rose);animation:bob 3s ease-in-out infinite}
+.spot{background:var(--lav);color:var(--dark)}
+.spot .lead{color:#2b2650}
+.spot-tag{display:inline-block;background:var(--dark);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:14px}
+.spath{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.spath li{position:relative;background:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.spath li b{font-size:19px;line-height:1.2}
+.spath li em{font-style:normal;font-size:13px;font-weight:700;color:var(--blue);margin-top:auto}
+.spath li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:700;z-index:2}
+.sn{width:36px;height:36px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800;animation:spotlit 8s infinite}
+.spath li:nth-child(2) .sn{animation-delay:2s}.spath li:nth-child(3) .sn{animation-delay:4s}.spath li:nth-child(4) .sn{animation-delay:6s}
+@keyframes spotlit{0%,4%{box-shadow:0 0 0 0 rgba(255,210,63,.7);transform:scale(1)}10%{box-shadow:0 0 0 10px rgba(255,210,63,.35);transform:scale(1.15)}22%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0);transform:scale(1)}}
+.sstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.sstats div{border-top:2px solid var(--dark);padding-top:10px;font-size:15px}
+.sstats b{display:block;font-size:clamp(32px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+@media(max-width:900px){.spath,.sstats{grid-template-columns:repeat(2,minmax(0,1fr))}.spath li:nth-child(2)::after{display:none}}
+@media(max-width:560px){.spath{grid-template-columns:minmax(0,1fr)}.spath li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%);display:grid}}
+.wf{background:var(--card2);border-radius:16px;padding:14px 16px;margin:0 0 14px;border-left:4px solid var(--sun)}
+.wf>b{display:block;font-size:15px;color:var(--sun);margin-bottom:8px}
+.wf ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;color:var(--mute)}
+.wf li b{display:block;color:var(--ink);font-size:16px}
+.wf.gate{border-left-color:var(--peri)}.wf.gate>b{color:var(--peri)}.wf.gate ol{color:var(--ink)}
+.sh-body ol{padding-left:20px;margin:0 0 12px}.sh-body ol li{margin-bottom:6px}
+/* asks */
+.decide{background:var(--mint);color:var(--dark)}
+.asks{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:a}
+.asks li{background:#fff;border-radius:16px;padding:18px;counter-increment:a;font-size:15px}
+.asks li::before{content:counter(a);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;font-weight:800;margin-bottom:10px}
+.asks b{display:block;font-size:18px;margin-bottom:4px}
+.sum{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.sum li{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 18px 8px 8px;font-weight:600;font-size:16px}
+.backlog{margin-top:22px;max-width:900px;background:rgba(255,255,255,.55);border:2px dashed #2f4a40;border-radius:18px;padding:18px 20px;display:grid;gap:6px}
+.backlog>b{font-size:19px}.backlog>span{font-size:16px;color:#2f4a40}
+.backlog ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.backlog li{background:#fff;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:600}
+.sum b{width:32px;height:32px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800}
+.quiet{margin-top:34px;font-size:15px}
+.quiet a{color:#2f4a40;text-underline-offset:4px}
+.invite{position:relative;background:#dcf25a;color:#1e1e1e;border:2px solid #1e1e1e;border-radius:28px;padding:24px 24px 28px}
+.invite .it{display:inline-block;background:#1e1e1e;color:#fff;font-weight:700;font-size:13px;padding:7px 14px;border-radius:10px;margin-bottom:12px}
+.invite h2{max-width:11ch;margin-bottom:8px}
+.invite p{margin:0;font-size:16px;max-width:30ch}
+.ip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ip i{font-style:normal;font-weight:700;font-size:15px;padding:7px 16px;border:2px solid #1e1e1e;border-radius:12px}
+.ip i:nth-child(1){transform:rotate(3deg)}.ip i:nth-child(2){transform:rotate(-3deg)}.ip i:nth-child(3){transform:rotate(2deg)}
+.bub{position:absolute;right:20px;top:58px;background:#f3a6c0;border:2px solid #1e1e1e;border-radius:18px;padding:12px 16px;font-weight:700;font-size:15px;transform:rotate(-4deg);animation:bob 3s ease-in-out infinite}
+.agenda{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.agenda li{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}
+.agenda li b{display:block;font-size:16px}
+.agenda li span{color:var(--mute)}
+.agenda .t{color:var(--mint);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(max-width:640px){.bub{position:static;display:inline-block;margin-top:14px}}
+footer{padding:34px max(5vw,16px) 56px;font-size:13px;color:var(--mute)}
+footer p{max-width:110ch}
+/* sheets */
+dialog.sheet{border:0;padding:0;margin:0 0 0 auto;width:min(720px,100vw);max-width:100vw;height:100%;max-height:100%;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#d-data{width:min(1100px,100vw);background:var(--peri);color:var(--dark)}
+#d-data .sh-top a{color:var(--dark)}
+dialog.sheet::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
+dialog.sheet[open]{animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+.sh-top{position:sticky;top:0;z-index:2;padding:12px 20px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sh-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);text-decoration:none;font-weight:600;font-size:15px}
+.sh-body{padding:26px clamp(20px,4vw,40px) 48px}
+.sh-body h2{font-size:clamp(30px,4vw,42px)}
+.sh-body h4{font-size:17px;margin:26px 0 10px}
+.sh-body ul{padding-left:20px;margin:0 0 12px}
+.sh-body li{margin-bottom:6px}
+.sh-body .src{border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+.sh-body .facts .fact{background:var(--card)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--mint);color:var(--dark);margin-bottom:10px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;background:var(--card);border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:var(--peri)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.ok{color:var(--mint);font-weight:700}
+.nextprev{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+/* steps: block overview that zooms into each step */
+.zoom{background:#1f2a44;color:#fff}
+.zwrap{position:relative;height:calc(6.6 * 130vh + 100vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,26px);padding:74px max(5vw,16px) 24px;will-change:transform}
+.ovh{max-width:900px;width:100%;margin:0 auto}
+.ovh h2{margin-bottom:6px}
+.ovh p{margin:0;color:#c9d2ea;font-size:18px}
+.wall{width:100%;max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 14px;padding-top:12px}
+.blk{--c:#3fbf8a;position:relative;min-height:clamp(70px,12vh,124px);border:0;border-radius:10px;background:transparent;color:var(--c);box-shadow:inset 0 0 0 3px var(--c);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:12px 16px;text-align:left;font:inherit;cursor:pointer;transition:background .35s,color .35s,box-shadow .35s}
+.blk::before{content:"";position:absolute;left:14px;right:14px;top:-13px;height:13px;background:radial-gradient(ellipse 13px 13px at 50% 100%,var(--c) 96%,transparent 100%) 0 0/var(--sc,25%) 100% repeat-x;opacity:.45;transition:opacity .35s}
+.blk .bn{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1}
+.blk b{font-size:clamp(14px,1.5vw,18px);line-height:1.2}
+.blk small{font-size:13px;font-weight:600;opacity:.85}
+.blk.on{background:var(--c);color:#1b1410;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.3)}
+.blk.on::before{opacity:1;filter:brightness(.95)}
+.blk.on::after{content:"✓";position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:50%;background:#1b1410;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.blk.next{animation:nextb 1.6s ease-in-out infinite}
+.blk:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes nextb{50%{box-shadow:inset 0 0 0 3px var(--c),0 0 0 7px color-mix(in srgb,var(--c) 35%,transparent)}}
+.b1{grid-area:3/1/4/7;--sc:12.5%}.b2{grid-area:2/1/3/4}.b3{grid-area:2/4/3/7}.b4{grid-area:1/1/2/3;--sc:50%}.b5{grid-area:1/3/2/5;--sc:50%}.b6{grid-area:1/5/2/7;--sc:50%}
+.ovs{max-width:900px;width:100%;margin:0 auto;color:#c9d2ea;font-size:15px;font-weight:600}
+.pan{position:absolute;inset:0;background:var(--c);color:#1b1410;visibility:hidden;display:grid;place-items:center;padding:78px max(5vw,16px) 28px;overflow:hidden}
+.pan::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 90% 90%,rgba(0,0,0,.12),transparent 40%);pointer-events:none}
+.pin{position:relative;width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;opacity:0}
+.ptop{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.pbig{font-size:clamp(90px,13vw,170px);font-weight:800;line-height:.8;letter-spacing:-.06em}
+.pst{background:#1b1410;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.pan h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(32px,4.2vw,54px);line-height:1.04;margin:10px 0 10px}
+.pan p{font-size:clamp(17px,1.6vw,20px);font-weight:500;max-width:34ch;margin:0 0 16px}
+.pf{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pf span{background:rgba(255,255,255,.88);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.3;max-width:15em}
+.pf b{display:block;font-size:24px;letter-spacing:-.02em}
+.pan .btn{background:#1b1410;color:#fff}
+.pan .vis{color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.za{position:absolute;left:0;width:1px;height:1px}
+@media(max-width:760px){.pin{grid-template-columns:minmax(0,1fr)}.pan .vis{display:none}.wall{gap:20px 10px}.blk{padding:10px 12px}.blk small{display:none}.blk.on::after{width:22px;height:22px;font-size:12px;top:8px;right:8px}}
+@media(max-height:640px){.pan .vis{display:none}.ovh p{display:none}}
+.zoom.static .zwrap{height:auto}.zoom.static .stage{position:static;height:auto;overflow:visible}.zoom.static .ov{position:static}.zoom.static .pan{position:relative;visibility:visible;clip-path:none!important;min-height:0;padding:56px max(5vw,16px)}.zoom.static .pin{opacity:1!important}
+.v2{display:flex;align-items:center;gap:6px}
+.v2c{width:132px;background:#fff;color:var(--dark);border-radius:14px;padding:10px;display:grid;gap:4px;font-size:13px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.v2c b{font-size:15px}
+.v2c span{color:#5a4a42}
+.v2cov{display:block;height:70px;border-radius:6px;background:linear-gradient(135deg,var(--coral),var(--sun))}
+.v2ply{display:block;height:70px;border-radius:6px;background:var(--blue);position:relative}
+.v2ply::after{content:"";position:absolute;left:50%;top:50%;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;transform:translate(-40%,-50%);animation:plyp 1.8s ease-in-out infinite}
+@keyframes plyp{50%{transform:translate(-40%,-50%) scale(1.25)}}
+.v2l{width:56px;height:20px;flex:none}
+.v2l path{stroke:var(--sun);stroke-width:4;stroke-linecap:round;stroke-dasharray:6 8;animation:flow 1s linear infinite;fill:none}
+.churn{background:var(--card);border-radius:20px;padding:20px 22px;display:grid;gap:9px}
+.churn .ch-h{font-size:18px}
+.churn .ch-s{font-size:14px;color:var(--mute);margin-bottom:6px}
+.crow{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.crow .bar{height:14px;border-radius:7px;background:var(--card2);overflow:hidden}
+.crow .bar i{display:block;height:100%;width:0;background:#8d8d8d;border-radius:7px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.crow.hot .bar i{background:var(--coral)}
+.crow.hot span:first-child{font-weight:700}
+.in .crow .bar i{width:var(--w)}
+.reasonsc .crow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em}
+.reasonsc{margin-bottom:12px}
+.chsum.one{grid-template-columns:minmax(0,1fr);margin:0 0 14px}
+.crow b{text-align:right}
+.chsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.chsum div{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.chsum b{display:block;font-size:28px;color:var(--ink);letter-spacing:-.02em}
+.q4{background:var(--rose);color:var(--dark)}
+.q4 .lead{color:#5a3a2e}
+.q4 h2{max-width:24ch}
+.q4g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.q4g div{background:#fff;border-radius:18px;padding:18px 18px 20px;display:grid;gap:6px;align-content:start;box-shadow:0 6px 0 rgba(27,20,16,.12)}
+.q4g b{font-size:19px}
+.q4g span{color:#5a4a42;font-size:15px}
+.pers{position:relative;border:3px dashed var(--dark);border-radius:36px;padding:clamp(30px,4vw,44px) clamp(12px,3vw,34px) clamp(20px,3vw,30px);margin-top:clamp(34px,4vw,50px)}
+.pers-l{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;font-weight:700;padding:7px 16px;border-radius:99px;font-size:15px;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.pers .eco{margin-top:0}
+.cluster{margin-top:22px;background:#fff;border-radius:18px;padding:18px 20px;display:grid;gap:8px;max-width:780px}
+.cluster b{font-size:19px}
+.cluster span{color:#3b3560}
+.cchips{display:flex;flex-wrap:wrap;gap:8px}
+.cchips i{font-style:normal;font-weight:700;font-size:14px;background:var(--dark);color:#fff;padding:6px 12px;border-radius:99px}
+.cluster .need{font-size:14px;border-top:1px dashed #b9b2df;padding-top:8px}
+@media(max-width:900px){.q4g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.q4g{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:7.2em minmax(0,1fr) 3.2em;font-size:13px}.pers-l{white-space:normal;text-align:center;width:max-content;top:-22px}.pers{padding-top:62px}.crow{grid-template-columns:8.2em minmax(0,1fr) 3.2em}}
+@media(max-width:520px){.reasonsc .crow{grid-template-columns:9.5em minmax(0,1fr) 2.8em}}
+@media(prefers-reduced-motion:reduce){.crow .bar i{transition:none;width:var(--w)}}
+/* keyframes */
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,210,63,.35)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes ripple{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes travel{0%,6%{left:10%}20%,26%{left:30%}40%,46%{left:50%}60%,66%{left:70%}80%,96%{left:90%}100%{left:10%}}
+@keyframes lit{0%,4%{background:var(--card2);color:var(--ink);transform:scale(1)}6%,24%{background:var(--sun);color:var(--dark);transform:scale(1.12)}30%,100%{background:var(--card2);color:var(--ink);transform:scale(1)}}
+@keyframes fill{0%{stroke-dasharray:0 100}60%,90%{stroke-dasharray:80 100}100%{stroke-dasharray:0 100}}
+@keyframes tick{0%,10%{background:var(--card2);color:var(--mute)}20%,90%{background:var(--mint);color:var(--dark)}100%{background:var(--card2)}}
+@keyframes strike{0%,15%{transform:scaleX(0)}30%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes stamp{0%,35%{transform:scale(0) rotate(-8deg)}45%{transform:scale(1.15) rotate(-4deg)}50%,90%{transform:scale(1) rotate(-4deg)}100%{transform:scale(0)}}
+@keyframes dots{50%{transform:translateY(-4px);opacity:.4}}
+@keyframes pick{0%,25%{background:var(--sun);color:var(--dark)}35%,100%{background:var(--bg);color:var(--ink)}}
+@keyframes slidein{0%,20%{transform:translateY(14px);opacity:0}35%,90%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes check{0%,15%{background:transparent;border-color:var(--line)}25%,90%{background:var(--mint);border-color:var(--mint)}100%{background:transparent}}
+@keyframes screen{50%{background-position:100% 100%}}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+@media(max-width:900px){.grp{grid-column:1/-1}.grp.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.asks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.qline{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.doors,.cmp{grid-template-columns:minmax(0,1fr)}.asks{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 2.6em}.bar .tr{grid-column:1/-1;grid-row:2}.chip{font-size:15px;padding:9px 14px}.hero .ask,.lead{font-size:18px}.goalv{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+@media(max-width:420px){.tiles,.grp,.grp.wide,.grp.wide.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wires circle{display:none}.cyc b:first-child{opacity:1}.stamp{transform:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Chapters"><div class="wrap"><a href="#why">The problem</a><a href="#q4">Q4 now</a><a href="#top">Where we're heading</a><a href="#spotlight">Authors</a><a href="#journey">How it works</a><a href="#d-data" class="ws">The data</a><a href="#recap">Recap</a><a href="#d-workshop" class="ws">Workshop</a></div><div class="prog"><i></i></div></nav>
+
+
+
+<section class="band" id="why"><div class="wrap why">
+  <div>
+    <span class="spot-tag" style="background:var(--coral);color:var(--dark)">The problem</span>
+    <h2>Members leave when they run out of reasons to open the app.</h2>
+    <p class="lead">About half of members who cancel say they weren't using it enough. It's the top reason every year, and it's up to 52% since October. So engagement is our highest-leverage retention work. The fix isn't one more feature on its own. It's more reasons to come back, all connected.</p>
+    <div class="vs">
+      <div class="no"><b>One more feature</b>Video added on its own, apart from everything else.<svg viewBox="0 0 200 56"><rect class="lonely" x="80" y="10" width="40" height="34" rx="6" fill="#4a4a4a"/><path d="M70 8l60 40M130 8l-60 40" stroke="#ff5a36" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div class="yes"><b>One connected app</b>Every format and every habit in one app.<svg viewBox="0 0 200 56"><g stroke="#1b1410" stroke-width="2" stroke-dasharray="3 5"><path d="M100 28L30 12M100 28L30 44M100 28L170 12M100 28L170 44M100 28L65 50M100 28L135 6"/></g><g fill="#1b1410"><circle cx="30" cy="12" r="7"/><circle cx="30" cy="44" r="7"/><circle cx="170" cy="12" r="7"/><circle cx="170" cy="44" r="7"/><circle cx="65" cy="50" r="5"/><circle cx="135" cy="6" r="5"/></g><circle cx="100" cy="28" r="12" fill="#2f5fe0"/></svg></div>
+    </div>
+  </div>
+  <div>
+    <div id="donut">
+    <div class="churn reasonsc" role="img" aria-label="Why members cancel: not using it enough 48%, too expensive 17%, no reason given 11%, other 7%, not enough content I'm interested in 7%, technical difficulties 5%, 3 smaller reasons 4%">
+      <b class="ch-h">Why members cancel</b><span class="ch-s">Reason given at cancellation (16,361 cancellations)</span>
+      <div class="crow hot"><span>Not using it enough</span><span class="bar"><i style="--w:100.0%"></i></span><b>48%</b></div><div class="crow"><span>Too expensive</span><span class="bar"><i style="--w:35.9%"></i></span><b>17%</b></div><div class="crow"><span>No reason given</span><span class="bar"><i style="--w:22.7%"></i></span><b>11%</b></div><div class="crow"><span>Other</span><span class="bar"><i style="--w:15.5%"></i></span><b>7%</b></div><div class="crow"><span>Not enough content I'm interested in</span><span class="bar"><i style="--w:14.6%"></i></span><b>7%</b></div><div class="crow"><span>Technical difficulties</span><span class="bar"><i style="--w:10.7%"></i></span><b>5%</b></div><div class="crow"><span>3 smaller reasons</span><span class="bar"><i style="--w:7.9%"></i></span><b>4%</b></div>
+    </div>
+    <div class="chsum one"><div><b>Nearly half</b>of members who cancel say "not using it enough", year after year (49%, 49%, 48%), and 52–53% since October. With "not enough content" (7%), 55% give a reason a connected app answers. "Too expensive" is rising too: 23–25% since October, up from 15–20% in the first half of the year.</div></div>
+    <p class="lead" style="font-size:17px;margin-top:14px;text-align:center">Some members will always leave because life changes. We won't get this to zero, but every member who builds a habit is one less "not using it enough". The goal is to bring that 52–53% down, step by step.</p>
+    </div>
+    <p class="src" style="text-align:center">Not every member who leaves chooses to: 38–45% of paid churn is a failed payment (about 580–770 a month), a billing fix, not an engagement one. The reasons above are from members who cancelled themselves.</p>
+    <p class="src" style="text-align:center">Chargebee retention analysis, cancellations by reason, Jan 1 to Dec 7, 2026 (16,361; 14,700 in 2025, 5,570 in 2024). Recent shares and failed payments: State of Product, Dec 15, 2026 (Payment Error Summary, DBA-562).</p>
+    <div class="btns" style="justify-content:center"><a class="btn ghost" href="#d-today">Where members are today →</a></div>
+  </div>
+</div></section>
+
+<section class="band q4" id="q4"><div class="wrap">
+  <span class="spot-tag">Q4 · now</span>
+  <h2>Q4 is about building the foundations for retention.</h2>
+  <p class="lead">Personalization, notifications and daily engagement are how we raise retention. They're also tools marketing can use to keep members engaged.</p>
+  <div class="q4g">
+    <div><b>Personalization</b><span>Home and recommendations shaped around what each member reads, listens to and likes.</span></div>
+    <div><b>Notifications</b><span>Timely reminders that bring members back, like progress nudges and a heads-up before renewal.</span></div>
+    <div><b>Daily engagement</b><span>Small reasons to open Bookshelf every day, so the habit forms before members drift away.</span></div>
+    <div><b>Tools for marketing</b><span>Details like a member's birthdate let marketing reach out at the right moment, with the right message.</span></div>
+  </div>
+</div></section>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="spot-tag">Where we're heading</span>
+  <h1>One ecosystem. Every day.</h1>
+  <p class="ask">4,000+ clean, family-friendly gospel books, plus the authors members trust. Goals come first, then challenges, so there's a reason to open Bookshelf every day.</p>
+  <div class="pers"><span class="pers-l">Personalization: everything shaped around each member</span>
+  <div class="eco" id="eco">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="tier"><h3>What's in Bookshelf</h3><div class="chips" id="c1"></div></div>
+    <div class="author" id="hub"><span class="ring"></span><span class="face lib"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="16" width="9" height="34" rx="2" fill="#ffd23f"/><rect x="25" y="12" width="9" height="38" rx="2" fill="#ffd6c9"/><rect x="36" y="18" width="8" height="32" rx="2" fill="#b6e8d8"/><rect x="45" y="20" width="8" height="30" rx="2" fill="#a9b8ff" transform="rotate(10 49 50)"/><rect x="10" y="50" width="46" height="4" rx="2" fill="#fff"/></svg></span><div><b>One ecosystem</b><span>Everything in Bookshelf and the authors you trust</span><nav class="authors" aria-label="Example authors"><a href="#spotlight"><i>EF</i>Freeman</a><a href="#spotlight"><i>SW</i>S. M. Wilcox</a><a href="#spotlight"><i>JW</i>Wright</a><a href="#spotlight"><i>KM</i>Muhlestein</a><a href="#spotlight"><i>CO</i>Olson</a></nav><small class="aut-note">Examples: teachers with 10+ titles in Bookshelf and a Seek course</small></div></div>
+    <div class="tier"><div class="chips" id="c2"></div><h3>What brings members back every day</h3></div>
+  </div></div>
+  <div class="key"><span><i style="background:var(--rose)"></i>In Bookshelf today</span><span><i style="background:var(--dark);outline:2px dashed rgba(255,255,255,.7);outline-offset:-4px"></i>Early focus</span><span><i style="background:var(--sun);border-radius:50%"></i>Build order</span></div>
+</div></header>
+
+<section class="band spot" id="spotlight"><div class="wrap">
+  <span class="spot-tag">Personalization</span>
+  <h2>Because you like this author: a path each member's reading shapes</h2>
+  <p class="lead">We don't promote one author over another. Each member's path starts from the authors they already read and like, and grows from there. Here's how it could go for a member who just finished a book by an author she loves. Card 1 builds on what's in Bookshelf today; cards 2–4 are proposed.</p>
+  <ol class="spath">
+    <li><span class="sn">1</span><b>Finds her author's book</b><span>Picked for her, because of what she has read and liked, not because the author is promoted</span><em>Foundation · personalization</em></li>
+    <li><span class="sn">2</span><b>Sets a goal with that book</b><span>15 minutes a day, with reminders on the days she picks</span><em>Step 1 · goals</em></li>
+    <li><span class="sn">3</span><b>Finds there's more from her author</b><span>A lesson, a book trailer, other books and audiobooks, linked from the book she's reading</span><em>Step 3 · video</em></li>
+    <li><span class="sn">4</span><b>Asks, and keeps discovering</b><span>Gospel AI suggests more from that author, or a new author she's likely to enjoy</span><em>Steps 4–5 · proposed</em></li>
+  </ol>
+  <div class="sstats"><div><b>4,000+</b>eBooks in Bookshelf</div><div><b>8 of 12</b>trusted teachers have 10+ titles in Bookshelf</div><div><b>31</b>Seek courses, 1–2 per teacher</div><div><b>Same rules</b>for every author: what comes up is driven by the member</div></div>
+  <div class="cluster"><b>First: group the catalog around the people members already read</b><span>Cluster titles by author, course and topic, so each member's own reading decides which author comes up next. Every author gets the same treatment.</span><div class="cchips"><i>By author</i><i>By course</i><i>By topic</i></div><span class="need">May need: an author detail page that gathers an author's books, audio, courses and talks in one place.</span></div>
+  <p class="src" style="color:#2b2650">deseretbook.com and seek.deseretbook.com, checked Dec 4–10, 2026. Counts come from the website, not the app. An example to show the idea, not a partnership or a promotion of any author.</p>
+</div></section>
+
+<section class="band" id="journey" style="background:#1f2a44;padding-bottom:0"><div class="wrap">
+  <span class="spot-tag" style="background:var(--sun);color:var(--dark)">Early focus</span>
+  <h2>One app, six reasons to come back</h2>
+  <p class="lead">How it could work once all six steps exist. Personalization finds something they'll like, it grows into a daily plan, and reminders bring members back on the days they choose.</p>
+  <div class="jlegend"><span><i></i>Reminders on every step, on the days they choose</span><span><i class="lv"></i>Every step teaches personalization the next pick</span></div>
+  <div class="jtrack" id="jtrack" aria-label="A member's journey"><span class="dot"></span></div>
+  <div class="jloop"><span class="lp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span><b>Everything they do shapes the next pick,</b> so there's always a reason to come back.</span></span></div>
+  <p class="ucin">Three friends, one book club, one app that adapts to each of them.</p>
+  <div class="trio" id="trio" aria-label="Three members, three paths"></div>
+  <p class="trnote">Illustrative members. Gospel AI finds and recommends sources; it never writes the lesson.</p>
+  <div class="jend"></div>
+</div></section>
+
+
+
+<section class="zoom" id="path" aria-label="The 6 steps"><div class="zwrap" id="zwrap">
+  <div class="stage" id="stage">
+    <div class="ov" id="ov">
+      <div class="ovh"><h2>Why this order? Each step builds on the last.</h2><p>Scroll to build it, one block at a time.</p></div>
+      <div class="wall" id="wall"></div>
+      <p class="ovs" id="ovs">Scroll to place the first block</p>
+    </div>
+    <div id="panels"></div>
+  </div>
+</div></section>
+
+
+
+<section class="band decide" id="recap"><div class="wrap">
+  <h2>Start with goals, then challenges. Decide the rest step by step.</h2>
+  <p class="lead" style="color:#2f4a40">Each step adds a reason to open Bookshelf, and each one makes the others stronger.</p>
+  <ol class="sum">
+    <li><b>1</b>Goals</li><li><b>2</b>Challenges and Read Together</li><li><b>3</b>Video</li><li><b>4</b>Gospel AI</li><li><b>5</b>Smarter AI plans</li><li><b>6</b>Movies</li>
+  </ol>
+  <div class="backlog"><b>In the backlog</b><span>Ideas we'll weigh as each step lands. They aren't part of the six steps yet.</span>
+   <ul><li>More video: talks and author channels</li><li>User-made content, like more virtual tours of Church history sites</li></ul></div>
+</div></section>
+
+<dialog class="sheet" id="d-today" data-from="why"><div class="sh-top"><a href="#why">← Back to the story</a></div><div class="sh-body">
+  <h2>Where members are today</h2>
+  <p>A member's reading and study life is spread across apps. Gospel Library is the official Church app. YouTube has weekly teacher shows. Seek courses sit behind a separate login. For a daily habit there's the Bible App (reading plans) and Hallow (guided prayer), and Libby lends books and audiobooks through local libraries. Bookshelf holds only the books, audio and music.</p>
+  <p class="src" style="margin-top:0">These are the options open to readers. We don't know yet how many of our members use each one.</p>
+  <div class="facts"><div class="fact"><b>50,100</b>active members</div><div class="fact"><b>55%</b>of cancellations say "not using it enough" (48%) or "not enough content" (7%)</div><div class="fact"><b>48%</b>of cancellations say "not using it enough" (49% in each of the two years before; 52–53% since October)</div><div class="fact"><b>1 of 14</b>apps checked has books, audio and video fully together (hoopla); the Bible App in part, for the Bible only</div></div>
+  <h4>The 14 apps we checked</h4>
+  <div class="tbl"><table><thead><tr><th>App</th><th>eBooks</th><th>Audiobooks</th><th>Video</th></tr></thead><tbody id="grid"></tbody></table></div>
+  <p class="src">Sources: Chargebee billing data (50,100 active members in mid-December 2026, down about 3,300 since January, per the State of Product, Dec 15, 2026; cancellations by reason, Jan 1 to Dec 7, 2026); US App Store listings and official help pages, Dec 9, 2026. "Part" = some content only. Bible App, Hallow and Libby checked on their US App Store listings, Dec 11, 2026. Bible App downloads and daily users: YouVersion's 2026 year-end announcement (Dec 3, 2026). Libby lends through local libraries and has eBooks, audiobooks and magazines; library video (Kanopy) is a separate app.</p>
+  <h4>Faith apps already built on a daily habit</h4>
+  <div class="tbl"><table><thead><tr><th>App</th><th>Daily habit features</th><th>Reach</th></tr></thead><tbody><tr><td><b>Bible App (YouVersion)</b></td><td>Thousands of reading plans, reminders, plans with friends, video clips (The Chosen, BibleProject)</td><td>1B+ downloads; 18.5M people a day; 14M US ratings</td></tr><tr><td><b>Hallow</b></td><td>10,000+ guided audio sessions, prayer challenges (Lent, Advent), reminders, journaling</td><td>393K US ratings; calls itself the #1 Catholic app</td></tr><tr><td><b>Gospel Library</b></td><td>Study plans, the weekly lesson</td><td>Official Church app</td></tr></tbody></table></div>
+  <p>Daily plans and reminders are a proven pattern in faith apps, and Hallow shows a whole app can be built around one. What we add: a goal or plan on any eBook or audiobook in Bookshelf, from authors members already trust.</p>
+  
+</div></dialog>
+
+<dialog class="sheet" id="d-data" data-from="recap"><div class="sh-top"><a href="#recap">← Back to the story</a></div><div class="sh-body data">
+  <h2>The data we had: a deep dive if you have questions</h2>
+  <p class="lead">Billing data, other faith apps and market checks. Every number shows its source, and its sample where we have it. Early test results and our reading of the reader profiles are in the research, marked as such.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="btns"><a class="btn" href="#d-research">See all the research →</a><a class="btn ghost" href="#d-people">Who we build for →</a></div>
+</div></dialog>
+
+<dialog class="sheet" id="d-research" data-from="d-data"><div class="sh-top"><a href="#d-data">← Back to the data</a></div><div class="sh-body">
+  <h2>All the research, in one place</h2>
+  <h4>Goals</h4>
+  <div class="facts"><div class="fact"><b>3M+</b>people started a one-year Bible plan on New Year's Day. Daily reading is what faith readers come back for. Our goals work on any title in Bookshelf, with reminders, so they never run out.</div><div class="fact"><b>48%</b>of cancellations say "not using it enough", the top reason year after year, and 52–53% since October</div></div>
+  <h4>Challenges and Read Together</h4>
+  <div class="facts"><div class="fact"><b>3.7M</b>people joined the Bible App's 30-day challenge (YouVersion's own figure)</div><div class="fact"><b>1.9M</b>about this many joined Hallow's Pray40 for Lent (Hallow's own figure)</div><div class="fact"><b>1.08M</b>have joined Hallow's 2026 Advent challenge, built around the family film <i>It's a Wonderful Life</i>, with 10 days still to go (Hallow app, Dec 15, 2026)</div><div class="fact"><b>Up to 40%</b>more goals were met when skip days were built in (Sharif and Shu, peer-reviewed)</div><div class="fact"><b>22%</b>more likely to finish the daily lesson with one Friend Streak (Duolingo's own claim)</div></div>
+  <p class="src" style="margin-top:0">No app publishes how many people finish a challenge, or whether groups finish more often than people on their own. That's what we'll measure.</p>
+  <h4>Gospel AI</h4>
+  <div class="facts"><div class="fact"><b>67%</b>of people surveyed call AI an appropriate study aid (n=1,797; who was surveyed is still to confirm)</div><div class="fact"><b>83%</b>worry AI could misread scripture (research report; sample to confirm)</div></div>
+  <p>That 83% is why our AI answers with sourced books, videos and episodes, not essays, and why step 4 needs a named content owner and a review process before it starts.</p>
+  <p class="src" style="margin-top:0">Early signal, not a finding: 3 usability testers rated "would use it regularly" 4.3 out of 5. Too few people to plan on.</p>
+  <h4>Video and authors</h4>
+  <div class="facts"><div class="fact"><b>240K</b>people follow Don't Miss This on YouTube, the largest of the 3 weekly scripture study shows we checked on YouTube (followHIM 173K, Unshaken 134K)</div><div class="fact"><b>8 of 12</b>trusted teachers have 10+ titles in Bookshelf</div><div class="fact"><b>31</b>Seek courses in total, 1–2 per teacher</div></div>
+  <p><b>Strongest examples</b>, each with a deep shelf and a Seek course: Emily Belle Freeman (30 titles), S. Michael Wilcox (37), Jason F. Wright (19), Kerry Muhlestein (11) and Camille Fronk Olson (11).</p>
+  <p><b>Gaps we're upfront about:</b> none of these teachers has a podcast in the app yet (their weekly shows are on YouTube), only about a third of some authors' titles have an audiobook, and Seek alone is a small start for video.</p>
+  <h4>How we read the 5 reader profiles (our interpretation)</h4>
+  <p>The profiles don't mention video apps, Seek or Deseret Video. These counts are how we matched what each profile says to these ideas, not what readers told us. Treat them as a hypothesis to test.</p>
+  <div class="bars" id="fit"></div>
+  <p class="src">Sources: Bookshelf Knowledge Document (Notion, "Study Plans"); Chargebee billing data (Aug 2026 analysis); research report, Dec 3, 2026 (survey and Barna figures); GospelAI Test 1 findings (Useberry, 3 testers each, preliminary); Barna, cited in the Dec 3 report; YouTube, deseretbook.com and seek.deseretbook.com, Dec 2026; Customer Profiles 2026 (profile counts are our interpretation); YouVersion via Christianity.com, Nov 2026; Hallow, 2026; Sharif and Shu (2019), via UCLA Anderson Review; Duolingo blog, Friend Streaks.</p>
+</div></dialog>
+
+<dialog class="sheet" id="d-people" data-from="d-data"><div class="sh-top"><a href="#d-data">← Back to the data</a></div><div class="sh-body">
+  <h2>Who we build for</h2>
+  <p>Five reader profiles from Deseret Book's customer research. One reader is 60, and all five are served by large buttons, text labels and no surprises.</p>
+  <div class="tbl"><table><thead><tr><th>Reader</th><th>What they need</th><th>Steps</th></tr></thead><tbody id="ppl"></tbody></table></div>
+  <p class="src">Source: Deseret Book Customer Profiles and Journeys (March 29, 2026), segments 1–5.</p>
+</div></dialog>
+<dialog class="sheet" id="d-workshop" data-from="recap"><div class="sh-top"><a href="#recap">← Back to the story</a></div><div class="sh-body">
+  <div class="invite"><span class="it">Team workshop · 1 hour</span><h2>Let's figure out the path, together</h2><p>A hands-on session for Bookshelf. Just bring your ideas.</p><div class="ip"><i style="background:#f7a68e">Watch</i><i style="background:#8fd6cf">Imagine</i><i style="background:#a3b8ff">Decide</i></div><span class="bub">Every idea counts</span></div>
+  <p style="margin-top:20px">If this plan doesn't feel right, we don't push it. We sit down with the right people and decide together, starting from our members' lives, not from slides.</p>
+  <h4>A sneak peek of the hour</h4>
+  <ol class="agenda" id="agenda"></ol>
+  <h4>What we leave with</h4>
+  <div class="facts"><div class="fact"><b>Goal</b>Why we're doing this, and the number that shows it worked</div><div class="fact"><b>Picture</b>What it is for our members, and what it isn't</div><div class="fact"><b>Scope</b>What's in first, what waits, what depends on an answer</div><div class="fact"><b>Owners</b>A name and a date for every open question</div></div>
+  <p class="src">No pre-read and no slides. Everyone joins a shared FigJam board from a laptop. A short follow-up finishes the scope and confirms who's in.</p>
+</div></dialog>
+<dialog class="sheet" id="d-open" data-from="top"><div class="sh-top"><a href="#top">← Back to the story</a></div><div class="sh-body">
+  <h2>What we're still confirming</h2>
+  <p>Every open number and owner, in one place. The first two are needed to sign off step 1. The rest come back with the step they belong to.</p>
+  <div class="tbl"><table><thead><tr><th>Item</th><th>Why it matters</th><th>Status</th><th>Who confirms</th></tr></thead><tbody><tr><td><b>Step 1 effort range</b></td><td>Needed to plan step 1</td><td>Not sized yet</td><td>Engineering (owner to be named)</td></tr><tr><td><b>Engineering owner for step 1</b></td><td>Needed to plan step 1</td><td>To be named</td><td>Product</td></tr><tr><td><b>Survey: 67% (n=1,797)</b></td><td>Who was surveyed: members or not</td><td>To confirm</td><td>Research report author</td></tr><tr><td><b>83% worry AI could misread scripture</b></td><td>Survey or Barna, and the sample</td><td>To confirm</td><td>Research report author</td></tr><tr><td><b>Reader profile counts</b></td><td>Our reading of the profiles, not readers' words</td><td>Hypothesis</td><td>Test after step 1 launches</td></tr><tr><td><b>Teacher agreements, Seek streaming rights and the weekly <i>Sunday on Monday</i> video</b></td><td>Step 3 checkpoint: confirmed by the end of step 2, or Gospel AI goes first</td><td>Not started / unknown</td><td>To be named</td></tr><tr><td><b>Gospel AI content owner and review process</b></td><td>Step 4</td><td>Owner to be named; process proposed</td><td>To be named</td></tr><tr><td><b>Church permission for Church content</b></td><td>Steps 4 and 5</td><td>Unknown</td><td>To be named</td></tr><tr><td><b>Church History Department permission for the virtual tour</b></td><td>Step 2 (the tour only)</td><td>Not asked yet</td><td>To be named</td></tr><tr><td><b>AI plan in about a minute</b></td><td>Step 5 target</td><td>Not tested</td><td>Design and data</td></tr><tr><td><b>Film rights cost</b></td><td>Step 6</td><td>Not costed</td><td>To be named</td></tr><tr><td><b>Feature value survey results (video and movies)</b></td><td>Shows whether members want movies in Bookshelf (DBA-598)</td><td>Not found yet</td><td>Research</td></tr><tr><td><b>Cancellation reasons dashboard</b></td><td>Replaces the earlier reasons data</td><td>Received: Chargebee retention analysis</td><td>Tom</td></tr><tr><td><b>Bible App reading plan usage</b></td><td>Backs steps 1 and 2: how many people use daily plans and challenges in a faith app</td><td>Found: YouVersion's own figures (sign-ups, not completions). Share of users on plans not published</td><td>Design</td></tr><tr><td><b>Which other apps members use</b></td><td>Shows who we compete with for daily time</td><td>Not asked yet</td><td>Research (a survey question)</td></tr></tbody></table></div>
+</div></dialog>
+<div id="stepSheets"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const svgI={me:'<path d="M14 3l2.2 5.8L22 11l-5.8 2.2L14 19l-2.2-5.8L6 11l5.8-2.2z"/><path d="M6 19l.9 2.1L9 22l-2.1.9L6 25l-.9-2.1L3 22l2.1-.9z"/>',book:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M24 5h-7a3 3 0 0 0-3 3"/><path d="M14 8v12"/>',goal:'<circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="5"/><circle cx="14" cy="14" r="1"/>',play:'<rect x="3" y="6" width="22" height="16" rx="3"/><path d="M12 10l6 4-6 4z"/>',ai:'<path d="M5 6h18v12H12l-5 4v-4H5z"/><path d="M10 12h.01M14 12h.01M18 12h.01"/>',plan:'<rect x="5" y="4" width="18" height="20" rx="3"/><path d="M9 10l2 2 4-4M9 17h10"/>'};
+const ic=k=>`<svg viewBox="0 0 28 28">${svgI[k]}</svg>`;
+/* ecosystem chips */
+const C1=[['eBooks'],['Audiobooks'],['Podcasts'],['Music'],['Video',3],['Movies',6]];
+const C2=[['Goals',1],['Challenges',2],['Gospel AI',4],['Smarter AI plans',5]];
+const chip=(c,i)=>`<a class="chip${c[1]?' new':''}" href="${c[1]?'#d-step'+c[1]:'#path'}" style="animation-delay:${i*.2}s">${c[1]?`<span class="n" style="animation-delay:${.3+c[1]*.15}s">${c[1]}</span>`:''}${c[0]}</a>`;
+$('#c1').innerHTML=C1.map(chip).join('');$('#c2').innerHTML=C2.map(chip).join('');
+const eco=$('#eco'),wires=$('#wires'),hub=$('#hub');
+const draw=()=>{const E=eco.getBoundingClientRect(),H=hub.getBoundingClientRect();const hx=H.left+H.width/2-E.left,hy=H.top+H.height/2-E.top;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ wires.innerHTML=[...eco.querySelectorAll('.chip')].map((c,i)=>{const r=c.getBoundingClientRect();const x=r.left+r.width/2-E.left,up=r.top<H.top,y=up?r.bottom-E.top:r.top-E.top;const sy=up?H.top-E.top:H.bottom-E.top;const my=(sy+y)/2;const d=`M${hx.toFixed(1)} ${sy.toFixed(1)} C${hx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;const nw=c.classList.contains('new');return `<path class="${nw?'nw':''}" d="${d}"/>${reduce?'':`<circle r="${nw?5:3.5}"><animateMotion dur="${(2.4+i%3*.5).toFixed(1)}s" begin="${(i*.35).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`}`}).join('')};
+const ro=new ResizeObserver(draw);ro.observe(eco);document.fonts&&document.fonts.ready.then(draw);
+/* journey */
+const J=[['me','Starts here','Finds something picked for them','A book, audiobook, song or podcast, shaped by what they read, hear and like','Early access to their author\'s next book'],['goal','Wants to keep going','Sets a goal or joins a challenge','15 minutes a day on that book or audiobook, on the days they choose','Your 15 minutes for today'],['play','Likes this author','Watches the author\'s lesson','Their Seek lessons, found from the books they read','Their next lesson is ready'],['ai','Curious about a verse','Asks Gospel AI','Answers that point to books, talks and episodes','More on what you asked'],['plan','Wants to know more','Follows a plan that mixes it all','Books, audio, music and lessons on the topic, sized to their time','Day 3 of your plan']];
+const FM=[['eBooks','<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2"/><path d="M20 5v12h-6a2 2 0 0 0-2 2"/>'],['Audiobooks','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'],['Music','<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'],['Podcasts','<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>']];
+const fmH=`<span class="fm">${FM.map(f=>`<span><svg viewBox="0 0 24 24" aria-hidden="true">${f[1]}</svg>${f[0]}</span>`).join('')}</span>`;
+const bellI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+$('#jtrack').insertAdjacentHTML('beforeend',J.map((j,n)=>`<button type="button" class="st${n?'':' me'}" data-i="${n}" aria-pressed="${n?'false':'true'}" aria-controls="trio"><span class="ic">${ic(j[0])}</span><em>${j[1]}</em><b>${j[2]}</b><span class="d">${j[3]}</span>${n?'':fmH}<span class="rm">${bellI}<span>${j[4]}</span></span></button>`).join(''));
+{const sts=[...document.querySelectorAll('#jtrack .st')],trio=$('#trio');
+const CL={pe:['Picked for you','#a9b8ff'],go:['Goal','#3fbf8a'],ch:['Book club','#f3a6c0'],vi:['Video','#5b84ff'],ai:['Gospel AI','#8b7cf2'],pl:['Plan','#ffd23f']};
+const fr=`<span class="fr"><i style="--k:#3fbf8a">A</i><i style="--k:#8b7cf2">M</i><i style="--k:#5b84ff">C</i></span>`;
+const P=[
+ {n:'Anna',a:45,c:'#3fbf8a',t:'Loves a routine',sv:'15 minutes that fit her drive',st:[1],
+  sc:[['go','Daily goal',`<div class="mring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="on" cx="18" cy="18" r="15"/></svg><b>15<small>min</small></b></div><span class="mcap">Audiobook · in the car ✓</span>`],
+      ['ch','Book club challenge',`<div class="mday"><b>Day 16</b><span>Read today</span>${fr}</div><span class="mcap">Her 15 minutes count here</span>`],
+      ['ch','Finished together',`<div class="mday"><b>✓ Done</b><span>25 of 30 days</span>${fr}</div><span class="mcap">The club picks its next book</span>`]]},
+ {n:'Mark',a:42,c:'#8b7cf2',t:'Busy, likes tech',sv:'Lesson prep in minutes, not an evening',st:[3,4],
+  sc:[['ai','Ask',`<span class="mq">Help me teach Matthew 5–7 to my kids</span><div class="mres"><i style="--k:var(--coral)">Chapter</i><i style="--k:var(--sun)">Talk</i><i style="--k:var(--blue)">Video</i></div>`],
+      ['pl','This week',`<div class="mplan">${['M','T','W','T','F'].map((d,k)=>`<span${k<3?' class="d"':''}>${d}</span>`).join('')}</div><span class="mcap">10 min a day</span>`],
+      ['vi','Family night',`<div class="mtv"><i></i></div><span class="mcap">Cast to TV with the kids</span>`]]},
+ {n:'Crystal',a:35,c:'#5b84ff',t:'Always after the next read',sv:'Her next read, without the hunting',st:[0,2],
+  sc:[['pe','For you',`<div class="mbk one"><i></i></div><span class="mcap">Same author, next book</span>`],
+      ['vi','Book trailer',`<div class="mtv sm"><i></i></div><span class="mcap">From the book page</span>`],
+      ['ai','More like this',`<span class="mq">Who else would I like?</span><div class="mres"><i style="--k:var(--lav)">New author ✨</i></div>`]]}];
+trio.innerHTML=P.map((p,i)=>`<figure class="tp" data-p="${i}" style="--c:${p.c}"><figcaption><i>${p.n[0]}</i><span><b>${p.n}, ${p.a}</b><small>${p.t}</small></span></figcaption><div class="ph"><span class="nt"></span>${p.sc.map((x,k)=>`<div class="scr${k?'':' on'}"><span class="mch" style="--k:${CL[x[0]][1]}">${CL[x[0]][0]}</span><b class="mt">${x[1]}</b>${x[2]}</div>`).join('')}</div><div class="tdots">${p.sc.map((x,k)=>`<button type="button" class="${k?'':'on'}" data-k="${k}" aria-label="${p.n}: ${x[1]}"><i style="background:${CL[x[0]][1]}"></i>${x[1]}</button>`).join('')}</div><p class="tsv"><span>Saves</span>${p.sv}</p></figure>`).join('');
+let step=0,tm;const set=k=>{step=k;trio.querySelectorAll('.tp').forEach(f=>{f.querySelectorAll('.scr').forEach((e,j)=>e.classList.toggle('on',j===k));f.querySelectorAll('.tdots button').forEach((e,j)=>e.classList.toggle('on',j===k))})};
+const auto=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>set((step+1)%3),2800)};
+trio.addEventListener('click',e=>{const b=e.target.closest('.tdots button');if(b){set(+b.dataset.k);auto()}});
+const hl=i=>{trio.querySelectorAll('.tp').forEach((f,j)=>f.classList.toggle('hl',j===i));sts.forEach((b,k)=>b.setAttribute('aria-pressed',P[i].st.includes(k)?'true':'false'))};
+const MAP=[2,0,2,1,1];sts.forEach((b,k)=>b.addEventListener('click',()=>{hl(MAP[k]);trio.querySelector(`[data-p="${MAP[k]}"]`).scrollIntoView({behavior:'smooth',block:'nearest'})}));
+hl(0);auto()}
+/* data tiles: [value, prefix, suffix, decimals, text, source, meter %] */
+const T=[[48,'','%',0,'of cancellations say "not using it enough", the top reason year after year (49%, 49%, 48%). Since October it\'s 52–53%. Add "not enough content" (7%) and 55% give a reason a connected app answers','Chargebee retention analysis, Jan 1 to Dec 7, 2026 (16,361 cancellations); State of Product, Dec 15, 2026',48,0],[17,'up to ','%',0,'of new members leave in their first month (10–17% for each month\'s new members this year). A goal gives them a reason to open the app in those first weeks','Chargebee retention cohorts, Jan to Nov 2026 (State of Product, Dec 15, 2026)',17,0],[3.7,'','M',1,'people joined the Bible App\'s 30-day reading challenge. Challenges and reminders: the same pattern as steps 1 and 2','YouVersion year-end announcement, Dec 3, 2026 (sign-ups, YouVersion\'s own figure)',0,2],[3,'','M+',0,'people started a one-year Bible plan on New Year\'s Day, up 18% on the year before','YouVersion, Jan 2025 (YouVersion\'s own figure)',0,2],[2.2,'','M',1,'Church members live in Utah, 62% of the state\'s 3.5M people (2,206,370 of 3,538,904). Our 50,100 members are a small share of who Bookshelf could reach','Church Newsroom, Utah facts and statistics (2025); U.S. Census Bureau, July 1, 2025 estimate',62,1],[50100,'','',0,'active members, down about 3,300 since January (53,402): the people we\'re working to keep','Chargebee active paid subscriptions, mid-December 2026 (State of Product, Dec 15, 2026)',0,3],[4000,'','+',0,'eBooks, plus every audiobook Bookshelf carries: a goal works on any of them','Bookshelf App Store listing (the support FAQ says 2,500+)',0,3],[8,'',' of 12',0,'trusted teachers have 10+ titles in Bookshelf','deseretbook.com, Dec 10, 2026',67,3],[1,'',' of 14',0,'apps we checked put books, audio and video fully together (hoopla). The Bible App does it in part, for the Bible only','App Store and help pages, Dec 9–11, 2026',7,3]];
+const TG=[['Why they leave','Most members who cancel tell us why, and it\'s a reason we can answer.'],['Room to grow','Most of the people Bookshelf is for aren\'t members yet.'],['Daily plans work','Faith readers already build a daily habit this way, by the millions.'],['We already have the pieces','The members, the content and the teachers are in Bookshelf today.']];
+const fmt=(v,t)=>t[1]+(+v).toLocaleString('en-US',{minimumFractionDigits:t[3]||0,maximumFractionDigits:t[3]||0})+t[2];
+const tileH=(t,i)=>`<div class="tile"><span class="num" data-i="${i}">${fmt(t[0],t)}</span><p>${t[4]}</p>${t[6]?`<span class="meter"><i data-w="${t[6]}"></i></span>`:''}<small>${t[5]}</small></div>`;
+$('#tiles').innerHTML=TG.map((g,gi)=>`<div class="grp${gi===2?' wide two':gi===3?' wide':''}"><h3>${g[0]}<span>${g[1]}</span></h3>${T.map((t,i)=>t[7]===gi?tileH(t,i):'').join('')}</div>`).join('');
+const countUp=el=>{const t=T[+el.dataset.i];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1400),e=1-(1-p)**3;el.textContent=fmt(t[0]*e,t);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;if(el.id==='donut')el.classList.add('in');if(el.classList.contains('tiles')){el.querySelectorAll('.num').forEach(countUp);el.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%')}io.unobserve(el)}),{threshold:.3});
+io.observe($('#donut'));io.observe($('#tiles'));
+/* steps */
+const S=[
+ {n:1,when:'First',t:'Goals',one:'Members set their own goal on any eBook or audiobook in Bookshelf, from a novel to scripture, like 15 minutes a day, and get reminders on the days they pick. Minutes count, so listening counts too. The aim: people read more and open the app more often.',f:[['3M+','people started a one-year Bible plan in the Bible App on New Year\'s Day 2025, 18% more than the year before. Daily reading is what faith readers come back for.'],['2.2M','Church members live in Utah alone. Our 50,100 members are a small share of who goals could reach.']],uses:'Uses what we have: eBooks, audiobooks, push reminders',vis:'goal',first:[['Answers why people leave','"Not using it enough" and "can\'t find content" are top reasons to cancel. A goal gives members a reason to open the app every day, using content already in the app.'],['Fewest dependencies','No AI, data or content team, and no Church dependency. It fits the near-term criteria. Effort isn\'t sized yet: engineering gives a range before work starts.'],['Everything else builds on it','The goals, reminders and progress it creates are what challenges (step 2) and AI plans (step 5) plug into.']],
+  why:'It answers two top reasons people cancel ("not using it enough", "can\'t find content") with content already in Bookshelf. It has the shortest list of dependencies: no AI, data or content team, no Church permission. And it builds the goals, reminders and progress that later steps plug into. Goals work on any title, so members never run out of things to read. It follows a pattern faith readers already use every day: the Bible App and Hallow are built around plans, challenges and reminders. We\'ve had goals before: the old app ran a goals feature for 4 years, buried behind Account, and about 2K members used it with no marketing. This time goals are easy to find and come with reminders.',dep:['Push reminders and opt-in','Goal storage and sync','Minutes read and listened: an eBook and audiobook timer'],
+  extra:`<h4>Cost and effort</h4><p><b>Not sized yet.</b> Engineering (owner to be named) gives a range for the scope below before work starts.</p><ul><li>Set a goal on any eBook or audiobook, like 15 minutes a day</li><li>Reminders on the days the member picks (the Habit Builder idea lives here now)</li><li>Progress in minutes, read or listened, so listening counts</li><li>Goals saved and synced across devices</li></ul>`,
+  sig:'Target: about 5% of active users set a goal (1% of active users made one with the old feature). The number that matters: the 90-day cancellation rate of members with a goal vs members without one. A days-active target is set once step 1 gives us a baseline.'},
+ {n:2,when:'Next',t:'Challenges and Read Together',one:'One curated challenge at a time, like 30 days in the scriptures, built on the same engine as goals. Members join with one tap, and reading on 25 of 30 days counts as finished. A challenge can be themed around a season like Christmas or Easter, a book, or a clean family film, the way Hallow built its Advent challenge around <i>It\'s a Wonderful Life</i>. <b>Read Together</b> is how book clubs live in Bookshelf: a private, invite-only group for family, friends, a ward or an existing book club. The group picks a book or a challenge, reads on one shared schedule, sees who read today, and gets one discussion question a week to talk about. The first virtual tour launches as a challenge: one stop a day along the handcart trail, built from audiobooks Bookshelf already carries.',f:[['3.7M','joined the Bible App\'s 30-day challenge (company figure)'],['22%','more likely to finish the daily lesson with one Friend Streak (Duolingo)']],uses:'Uses the step 1 goals engine and audiobooks Bookshelf already carries',vis:'chal',gate:['Church History Department permission, for the virtual tour only'],
+  why:'Goals depend on willpower. Challenges add something more: "I\'m part of something, and my group sees me." Faith readers already join challenges like this by the millions. A challenge is a goal with a start date and company, so it reuses everything step 1 builds. It depends only on us; only the virtual tour needs Church History Department permission. Missed days are allowed, because goals with built-in skip days are met more often. Groups show who read today, never a ranking.',dep:['One curated challenge at a time: a start date and a day-by-day list','Read Together book clubs: invite-only groups the owner manages, a shared book or challenge, a shared schedule and a weekly discussion question','The tour: one stop a day, built from audiobooks Bookshelf carries'],
+  extra:`<h4>What the research says</h4><div class="facts"><div class="fact"><b>3.7M</b>people joined YouVersion\'s 30-day Bible challenge (company figure)</div><div class="fact"><b>1.9M</b>about this many joined Hallow\'s Pray40 for Lent (company figure)</div><div class="fact"><b>1.08M</b>have joined Hallow\'s 2026 Advent challenge, built around the family film <i>It\'s a Wonderful Life</i>, with 10 days still to go (Hallow app, Dec 15, 2026)</div><div class="fact"><b>Up to 40%</b>more goals were met when skip days were built in (Sharif and Shu, peer-reviewed)</div><div class="fact"><b>22%</b>more likely to finish the daily lesson with one Friend Streak (Duolingo, company claim)</div></div><p class="src" style="margin-top:0">No app publishes how many people finish a challenge, or whether groups finish more often. We\'ll measure it ourselves.</p>`,
+  sig:'Measure: joins, finishes (25 of 30 days counts) and the 90-day cancellation rate of challenge members vs other members.'},
+ {n:3,when:'Next · checkpoint',t:'Video, a new content type next to the books',one:'Video joins eBooks, audiobooks and podcasts, and it can start small: Seek lessons, short author intros and book trailers, and shows from faith creators members already follow, like a weekly <i>Sunday on Monday</i>. Each video sits next to its author\'s books. Cast to the TV, captions, downloads.',f:[['547K','people follow the 3 biggest weekly scripture shows on YouTube. Their hosts all have books in Bookshelf'],['Book + video','from the same author, side by side in one app']],uses:'Ties every format to the same author',vis:'seek',gate:['Teacher agreements and streaming rights, with an owner','Checkpoint: if the Seek rights and the <i>Sunday on Monday</i> video aren\'t confirmed by the end of step 2, Gospel AI goes first'],
+  why:'People want the teachers they trust in one place, and video doesn\'t have to mean full courses. Seek has only 31 courses, 1–2 per teacher, so shorter videos fill the gaps: an author introducing a book, a trailer, or a weekly show from a creator members already watch. Video as one more content type, next to the books, makes the whole app richer. No faith app we checked puts video next to the books.',dep:['More video beyond Seek: Time Out for Women and Education Week talks, the Deseret Video catalog','Video player, captions, casting to TV, downloads','Seek purchases unlocking in Bookshelf (separate login today)'],
+  extra:`<h4>Status today</h4><div class="tbl"><table><thead><tr><th>Item</th><th>Status</th><th>Owner</th></tr></thead><tbody><tr><td>Teacher agreements for Bookshelf</td><td>Not started</td><td>To be named</td></tr><tr><td>Rights to stream Seek courses in Bookshelf</td><td>Unknown</td><td>To be named</td></tr><tr><td>Weekly <i>Sunday on Monday</i> video</td><td>Not confirmed</td><td>To be named</td></tr></tbody></table></div>`,
+  sig:'Members who watch every week, and courses started from a book page.'},
+ {n:4,when:'Needs an owner',t:'Gospel AI: help for Sunday, and for any question',one:'Two ways in, on one engine. <b>This week\'s lesson:</b> Gospel AI knows this week\'s Come, Follow Me reading and brings cited chapters, audiobook passages, podcast episodes and a few questions to explore, as a companion to Gospel Library. <b>What\'s on your mind:</b> type any question. <b>Topics:</b> tap one, like Faith, Grace or Temples. <b>Time Out for Women:</b> explore its talks and speakers once they\'re in Bookshelf. Each one gets a short, sourced framing, Church sources first, then resources to open, listen to or save as a plan. It finds and cites. It doesn\'t write the lesson.',f:[['Every Sunday','members already get ready for a lesson each week. Gospel AI meets them there'],['4,000+ titles','searched for you. Every answer shows its source, so members can check it']],uses:'Recommends from everything in steps 1 to 3',vis:'ai',gate:['A named owner for Gospel AI content','A doctrinal review process, agreed before launch','Church permission status for any Church content'],
+  why:'Because every format lives in one app, AI can point a member from one title to the next. Answers lead with sources, not essays. A tester in our Gospel AI study called it “a Sunday school teacher all my own, available 24/7.” But 83% worry AI could misread scripture, so this step doesn\'t launch without an owner and a review process. It\'s built while video ships: the data team refines the prompt, outcomes and guardrails until Deseret Book trusts the answers.',dep:['An AI backend owner on the data team','Topic tags across the catalog','Author rights for AI use','A content owner and doctrinal review (below)'],
+  extra:`<h4>Doctrinal safety: proposed review process</h4><ol><li>Answers only point to titles in Bookshelf, with the source shown. The AI doesn't write doctrine of its own.</li><li>Ready-made topics are written and approved by Deseret Book editors before they go live.</li><li>Sensitive questions (a list the owner keeps) get a set, reviewed answer that points to trusted titles.</li><li>A sample of real answers is reviewed every week, and readers can report an answer in one tap.</li><li>Nothing launches until the owner signs off.</li></ol><div class="facts"><div class="fact"><b>Owner</b>To be named</div><div class="fact"><b>Review process</b>Proposed, not agreed</div><div class="fact"><b>Church permission</b>Status unknown</div></div>`,
+  sig:'Resources opened, titles started from answers, members returning within 7 days, and answers reported as wrong.'},
+ {n:5,when:'Needs a decision',t:'Smarter plans: Gospel AI + goals',one:'Curated plans, generated by AI. From here on, a goal is the member\'s own target and a plan is a curated day-by-day sequence. Pick any topic and get a day-by-day plan of eBooks, audiobooks, podcasts, music and video, sized to your time. This week\'s Come, Follow Me is one example.',f:[['1 of 14','apps we checked put books, audio and video fully together, and it isn\'t a faith app. A plan that mixes them on any topic would be new.'],['5 formats','in one plan: eBooks, audiobooks, podcasts and music today, plus video from step 3']],uses:'Combines step 1 goals with step 4 AI',vis:'plan',gate:['Results from step 1 and step 4','Church permission status for manuals and curriculum','The same content owner and review as step 4'],
+  why:'Once goals and AI are both in the app, together they make plans smarter. Gospel Library has offered study plans for years, and the Bible App offers thousands, so we don\'t compete on plans alone. We add what it can\'t: trusted authors, audio, video and AI that builds the plan for you.',dep:['An owner for the weekly lesson feed','Church permission for manuals and curriculum','Links into a chapter or a video moment'],
+  sig:'Target set from step 1 and 4 results. First idea to test: about 30% of early users come back 3 of 4 weeks.'},
+ {n:6,when:'Parked',t:'Movies: clean, faith and family films',one:'More to watch in the same app, like a family movie night on the TV. But most faith movies are already free elsewhere, in apps with far bigger libraries, so movies need a clear reason to be here.',f:[['10 of 13','faith video apps we checked are free, including Angel Studios (most of its library), Gospel Stream and RedeemTV'],['294K','US App Store ratings for Angel Studios, the biggest faith video app. Bookshelf has 11K']],uses:'Would reuse the step 3 player, casting and downloads',vis:'tv',gate:['A cost range for film rights','A case that movies keep members, not just add titles'],
+  why:'People enjoy movies, but free is the norm for faith video: 10 of the 13 options we checked cost nothing, and Angel Studios is about 27 times our size on the App Store. We can\'t compete with a free, bigger library. Only one reader profile fits movies (our reading). Our edge is the authors and teachers behind the books, which is why video next to their books comes first in step 3, and movies stay last until film rights are understood.',dep:['Film rights, costed','Family settings later'],sig:'Weekly watching; movies cast to the TV.'}];
+const V={
+ goal:`<div class="goalv"><div class="ringv"><svg viewBox="0 0 40 40"><circle class="r1" cx="20" cy="20" r="15.9" pathLength="100" style="stroke-width:3.4"/><circle class="r2" cx="20" cy="20" r="15.9" pathLength="100" style="stroke-width:3.4"/></svg><div><b>15</b>min a day</div></div><div><div class="bookline"><b>My goal</b>15 minutes a day on this eBook</div><div class="week"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i></div></div></div>`,
+ chal:`<div class="chalv"><div class="chd"><div class="cht"><div><b>30 Days in the Scriptures</b><span>Read on 25 of 30 days to finish</span></div><span class="join">Join</span></div><div class="days" aria-hidden="true">${Array.from({length:30},(_,i)=>[4,11,17,23,28].includes(i)?'<i></i>':`<i class="d" style="animation-delay:${(i*.12).toFixed(2)}s">✓</i>`).join('')}</div><div class="cnt"><b>25 of 30</b> days read · finished</div></div><div class="rt"><span>Read Together:</span><i>Ann ✓</i><i>Mark ✓</i><i class="me">You</i></div></div>`,
+ seek:`<div class="seekv"><div class="vwel"><i class="v2ply"></i><div><b>Welcome to Video</b><span>New in Bookshelf, next to the books</span></div></div><div class="vopts"><div class="v2c"><i class="v2cov"></i><b>Book trailers</b><span>1–2 min</span></div><div class="v2c"><i class="v2cov" style="background:linear-gradient(135deg,var(--mint),var(--peri))"></i><b>Creator videos</b><span>Faith creators</span></div><div class="v2c"><i class="v2cov" style="background:linear-gradient(135deg,var(--lav),var(--blue))"></i><b>Seek lessons</b><span>From the teachers</span></div></div><div class="cast" style="margin-top:16px"><i>Cast to TV</i><i>Captions</i><i>Download</i></div><small>Every video sits next to its author's books</small></div>`,
+ ai:`<div class="aiv"><div class="doors"><div class="door"><b>This week's lesson</b><div class="tchips"><i>Matthew 5–7</i><i>3 questions</i></div></div><div class="door"><b>What's on your mind</b><span class="bubble">How can I feel more peace?<span class="typing"><i></i><i></i><i></i></span></span></div><div class="door"><b>Topics</b><div class="tchips"><i>Faith</i><i>Grace</i><i>Temples</i></div></div><div class="door"><b>Time Out for Women</b><div class="tchips"><i>Talks</i><i>Speakers</i></div></div></div><div class="same">Church sources first, then go deeper</div><div class="results"><div class="res"><i style="background:var(--sun)"></i>Church source</div><div class="res"><i style="background:var(--coral)"></i>Chapter</div><div class="res"><i style="background:var(--mint)"></i>Audiobook</div><div class="res"><i style="background:var(--lav)"></i>Podcast</div></div></div>`,
+ plan:`<div style="width:100%;display:grid;gap:12px;justify-items:center"><div class="planv"><div class="hd"><div class="cyc"><b>Finding peace · 7 days</b><b>Supporting a missionary · 14 days</b><b>This week's Come, Follow Me</b><b>The life of Christ · 4 weeks</b></div><span>A plan built by Gospel AI, sized to your time</span></div>${[['Read a chapter','eBook'],['Watch a lesson','Video'],['Listen on the drive','Podcast'],['Listen to a song','Music']].map(d=>`<div class="day"><span class="ck"></span><span>${d[0]}</span><em>${d[1]}</em></div>`).join('')}</div><div class="cmp" style="width:100%;max-width:420px"><div><b>Gospel Library</b>The lesson and plans</div><div class="us"><b>Bookshelf adds</b>Audio, music, video and AI</div></div></div>`,
+ tv:`<div class="tvv"><div class="tv"></div><div class="stand"></div><div class="fam"><i style="width:26px;height:44px"></i><i style="width:22px;height:36px;animation-delay:.3s"></i><i style="width:16px;height:26px;animation-delay:.6s"></i><i style="width:24px;height:40px;animation-delay:.9s"></i></div><div class="cast"><i>Cast to TV</i><i>Download</i><i>Watch together</i></div></div>`};
+/* steps zoom */
+{const ZC=['#3fbf8a','#f3a6c0','#5b84ff','#8b7cf2','#ffd23f','#ff6a45'],ZN=['Goals','Challenges and Read Together','Video, a new way into the books','Gospel AI','Smarter AI plans','Movies'],ZS=['','','','','',''],
+ZL=['Members set their own goal on any eBook or audiobook, like 15 minutes a day, and get reminders on the days they pick. Minutes count, so listening counts.','Join one curated challenge, like 30 days in the scriptures, alone or with your book club or family.','Video arrives in Bookshelf, starting small: book trailers, videos from faith creators members already follow, and Seek lessons. Each one sits next to its author\'s books.','Get ready for Sunday in minutes, explore a topic or Time Out for Women, or ask what\'s on your mind. Gospel AI starts with Church sources, then brings chapters, audiobook passages and podcast episodes to go deeper. It finds and cites. It never writes the lesson for you.','Pick a topic and get a day-by-day plan of eBooks, audiobooks, podcasts, music and video, sized to your time.','Clean, gospel and family films in the same app.'];
+const N=S.length,U=N+.6,zw=$('#zwrap'),stage=$('#stage'),ov=$('#ov'),ovs=$('#ovs'),sect=$('#path');
+$('#wall').innerHTML=S.map((x,i)=>`<button type="button" class="blk b${i+1}" style="--c:${ZC[i]}" data-i="${i}" aria-label="Step ${i+1}: ${ZN[i]}${ZS[i]?', '+ZS[i]:''}"><span class="bn">${i+1}</span><b>${ZN[i]}</b>${ZS[i]?`<small>${ZS[i]}</small>`:''}</button>`).join('');
+$('#panels').innerHTML=S.map((x,i)=>`<article class="pan" style="--c:${ZC[i]}"><div class="pin"><div><div class="ptop"><span class="pbig">${x.n}</span>${ZS[i]?`<span class="pst">${ZS[i]}</span>`:''}</div><h3>${x.t}</h3><p>${ZL[i]}</p><div class="pf">${x.f.map(f=>`<span><b>${f[0]}</b>${f[1]}</span>`).join('')}</div><a class="btn" href="#d-step${x.n}">Why step ${x.n} →</a></div><div class="vis">${V[x.vis]}</div></div></article>`).join('');
+zw.insertAdjacentHTML('afterbegin',S.map(x=>`<span class="za" id="step${x.n}"></span>`).join(''));
+const blks=[...document.querySelectorAll('.blk')],pans=[...document.querySelectorAll('.pan')],zas=[...document.querySelectorAll('.za')];let R=[],tick=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const span=()=>zw.offsetHeight-innerHeight;
+const measure=()=>{ov.style.transform='';const s0=stage.getBoundingClientRect();R=blks.map(b=>{const r=b.getBoundingClientRect();return{t:r.top-s0.top,l:r.left-s0.left,w:r.width,h:r.height}});zas.forEach((z,i)=>{z.style.top=((i+.6)/U*span()+innerHeight*.15)+'px'});upd()};
+const upd=()=>{tick=0;const r=zw.getBoundingClientRect(),H=span();const p=Math.min(1,Math.max(0,-r.top/H)),u=p*U,k=Math.floor(u),f=u-k;let fill=N,act=-1,e=0;
+ if(k<N){fill=f>=.42?k+1:k;if(f>=.2&&f<.42){act=k;e=(f-.2)/.22}else if(f>=.42&&f<.78){act=k;e=1}else if(f>=.78){act=k;e=1-(f-.78)/.22}}
+ const E=e<.5?2*e*e:1-(-2*e+2)**2/2,W=stage.clientWidth,Hs=stage.clientHeight;
+ blks.forEach((b,i)=>{b.classList.toggle('on',i<fill);b.classList.toggle('next',i===fill&&act<0)});
+ ovs.textContent=fill===0?'Scroll to place the first block':fill<N?`${fill} of ${N} blocks in place. Keep scrolling.`:`All ${N} blocks in place.`;
+ pans.forEach((pn,i)=>{if(i!==act||!R[i]){pn.style.visibility='hidden';return}const b=R[i],q=1-E;pn.style.visibility='visible';pn.style.clipPath=`inset(${(b.t*q).toFixed(1)}px ${((W-b.l-b.w)*q).toFixed(1)}px ${((Hs-b.t-b.h)*q).toFixed(1)}px ${(b.l*q).toFixed(1)}px round ${(10*q).toFixed(1)}px)`;pn.firstElementChild.style.opacity=Math.max(0,(E-.55)/.45).toFixed(3)});
+ if(act>=0&&R[act]){const b=R[act];ov.style.transformOrigin=`${b.l+b.w/2}px ${b.t+b.h/2}px`;ov.style.transform=`scale(${(1+E*.3).toFixed(3)})`}else ov.style.transform=''};
+blks.forEach((b,i)=>b.addEventListener('click',()=>{const top=zw.getBoundingClientRect().top+scrollY+(i+.6)/U*span();scrollTo({top,behavior:reduce?'auto':'smooth'})}));
+if(reduce){sect.classList.add('static');blks.forEach(b=>b.classList.add('on'));ovs.textContent=`All ${N} blocks.`}
+else{addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);measure()}}
+$('#stepSheets').innerHTML=S.map((s,i)=>`<dialog class="sheet" id="d-step${s.n}" data-from="step${s.n}"><div class="sh-top"><a href="#step${s.n}">← Back to the story</a></div><div class="sh-body"><span class="pill">Step ${s.n}</span><h2>${s.t}</h2><p>${s.one}</p><h4>Why here, in this order</h4><p>${s.why}</p>${s.gate?`<h4>Before it goes ahead</h4><ul>${s.gate.map(g=>`<li>${g}</li>`).join('')}</ul>`:''}<h4>What it needs</h4><ul>${s.dep.map(d=>`<li>${d}</li>`).join('')}</ul>${s.extra||''}<h4>How we'll know it works</h4><p>${s.sig}</p><div class="nextprev">${i?`<a class="btn ghost" href="#d-step${s.n-1}">← Step ${s.n-1}</a>`:'<span></span>'}${i<S.length-1?`<a class="btn" href="#d-step${s.n+1}">Step ${s.n+1} →</a>`:''}</div></div></dialog>`).join('');
+/* sheet content */
+const G=[['Deseret Bookshelf','Yes','Yes','Not yet'],['hoopla','Yes','Yes','Yes'],['Bible App (YouVersion)','Part (Bible only)','Part (audio Bible, some versions)','Yes (clips)'],['Hallow','–','Yes (guided audio)','–'],['Libby','Yes','Yes','– (Kanopy is a separate app)'],['Gospel Library','Part','Part','Yes'],['ScripturePlus','Part','–','Yes'],['Apple Books','Yes','Yes','–'],['Spotify','–','Yes','Part (video podcasts)'],['Amazon (Kindle, Audible, Prime Video)','Separate apps','Separate apps','Separate apps'],['Seek (web only)','–','–','Yes'],['Living Scriptures','–','–','Yes'],['Angel Studios','–','–','Yes'],['Gospel Stream','–','–','Yes']];
+$('#grid').innerHTML=G.map(r=>`<tr>${r.map((c,i)=>i?`<td class="${c==='Yes'?'ok':''}">${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+$('#fit').innerHTML=[['Easier than YouTube',4],['Teachers next to their books',4],['Gifts and family sharing',4],['Movies',1]].map(r=>`<div class="bar"><span>${r[0]}</span><div class="tr"><i style="width:${r[1]*20}%"></i></div><span class="v">${r[1]}</span></div>`).join('');
+$('#ppl').innerHTML=[['Kacee, 50','Busy; wants to read more; clean, uplifting content','1, 2, 3, 6'],['Julie, 60','Cancelled once; loses her place; trusts Deseret Book','1, 2, 3, 4'],['Amber, 30','Questions everything; short content; an easy way in','4, 5'],['David, 55','Church leader; little time; wants sourced content','1, 2, 3, 5'],['Crystal, 40','Youth leader; needs lesson help; trusts named teachers','3, 4, 5']].map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td style="white-space:nowrap">${p[2]}</td></tr>`).join('');
+/* workshop */
+$('#agenda').innerHTML=[['10 min','Last thing I watched','Start from our own lives: what, where, with whom, why that app'],['15 min','Think like our customers','The 5 reader profiles: what would they use, and what would frustrate them'],['15 min','Would be / would not be','What this is for Bookshelf, what it isn\'t, and the number that should go up'],['12 min','Speedboat','What pushes us forward, what holds us back, the risks ahead'],['5 min','Dot vote and owners','What we\'d ship first, and a name for every open question'],['Follow-up','In / Not now / Depends on','Scope, then green or red cards to confirm']].map(a=>`<li><span class="t">${a[0]}</span><div><b>${a[1]}</b><span>${a[2]}</span></div></li>`).join('');
+/* hash routing */
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));document.querySelectorAll('dialog.sheet[open]').forEach(d=>{if(d.id!==h)d.close()});const d=h&&document.getElementById(h);if(d&&d.tagName==='DIALOG'&&!d.open){d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}};
+document.querySelectorAll('dialog.sheet').forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();location.hash=d.dataset.from});d.addEventListener('click',e=>{if(e.target===d)location.hash=d.dataset.from})});
+addEventListener('hashchange',route);if(document.readyState==='complete')route();else addEventListener('load',route);
+/* nav */
+const prog=$('.prog i'),navA=[...document.querySelectorAll('nav.top a:not(.ws)')];
+const onScroll=()=>{const h=document.documentElement;prog.style.width=Math.min(100,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';let cur=navA[0];for(const a of navA){const t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=a}navA.forEach(a=>a.classList.toggle('on',a===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
