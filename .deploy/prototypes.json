@@ -93,5 +93,25 @@
       "#/account",
       "#/help"
     ]
+  },
+  "dbd-47-version-a": {
+    "artifact": "https://claude.ai/artifact/XvrQ1j7GyJRWyYmo8KV2Wx",
+    "title": "DBD-47 Gift Guide, version A",
+    "entry": "index.html",
+    "plain": true,
+    "qa_routes": [
+      "#",
+      "#/info/christmas-gift-guide"
+    ]
+  },
+  "dbd-47-version-b": {
+    "artifact": "https://claude.ai/artifact/7ZRWjpUEFw5JH9JecovNpA",
+    "title": "DBD-47 Gift Guide, version B",
+    "entry": "index.html",
+    "plain": true,
+    "qa_routes": [
+      "#",
+      "#/info/christmas-gift-guide"
+    ]
   }
 }
