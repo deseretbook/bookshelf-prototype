@@ -74,5 +74,24 @@
       "#",
       "#/info/gift-a-subscription"
     ]
+  },
+  "wholesale-orders-portal": {
+    "artifact": "https://claude.ai/artifact/7ZKUN8UHbcjKBjuZiQAWMp",
+    "title": "Wholesale Orders Portal",
+    "entry": "index.html",
+    "plain": true,
+    "note": "Copied with --plain, then the Tweaks panel, Babel and the phone/tablet preview are removed and the Tweaks defaults baked into window.WOP_TWEAKS in index.html.",
+    "qa_routes": [
+      "#/",
+      "#/sign-in/sm",
+      "#/home",
+      "#/catalog",
+      "#/p/P5183500",
+      "#/cart",
+      "#/checkout",
+      "#/orders",
+      "#/account",
+      "#/help"
+    ]
   }
 }
