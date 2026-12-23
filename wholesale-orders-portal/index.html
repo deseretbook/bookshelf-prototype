@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Wholesale Orders Portal</title>
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
 <meta name="claude:search" content="Clickable prototype of a wholesale ordering portal for Shadow Mountain and Deseret Book buyers such as libraries, schools and bookstores. Buyers sign in from a branded welcome page, browse a catalog with wholesale prices and percent off, build an order with PO numbers and split shipments, check out, and track orders. Styled with the Deseret Book design system; a B2B ordering site, trade portal or wholesale storefront.">
 <meta name="description" content="First draft of the Shadow Mountain and Deseret Book wholesale ordering portal: sign-in, catalog with wholesale pricing, cart, checkout, orders and account.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="ds/deseret-book/tokens.css">
 <link rel="stylesheet" href="ds/deseret-book/components/bundle.css">
 <!-- Icon font subset: the DS stylesheet loads the whole Material Symbols Rounded font (5.4 MB). This later @font-face serves only the glyphs the portal uses. Add every new icon name to icon_names (see CLAUDE.md). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=account_balance,add,arrow_back,arrow_forward,badge,call,cancel,chat_add_on,check,check_circle,chevron_left,chevron_right,close,content_copy,credit_card,delete,description,desktop_windows,done,download,edit,edit_note,error,event,expand_less,expand_more,favorite,filter_list,grid_view,group,help,info,inventory_2,keyboard_arrow_down,keyboard_arrow_up,landscape,library_books,local_shipping,location_on,lock,login,logout,mail,mark_email_read,menu,menu_book,new_releases,open_in_new,package_2,person,print,radio_button_unchecked,receipt_long,remove,replay,schedule,school,search,sell,send,shopping_bag,shopping_cart,smartphone,sort,star,storefront,support_agent,tablet,tune,undo,upload_file,view_list,visibility,visibility_off,warning&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=account_balance,add,arrow_back,arrow_forward,arrow_outward,autorenew,badge,call,cancel,chat_add_on,check,check_circle,chevron_left,chevron_right,close,content_copy,credit_card,delete,description,desktop_windows,done,download,edit,edit_note,error,event,expand_less,expand_more,favorite,filter_list,grid_view,group,help,info,inventory_2,keyboard_arrow_down,keyboard_arrow_up,landscape,library_books,local_shipping,location_on,lock,login,logout,mail,mark_email_read,menu,menu_book,new_releases,notifications,open_in_new,package_2,person,playlist_add,print,radio_button_unchecked,receipt_long,remove,replay,schedule,school,search,sell,send,shopping_bag,shopping_cart,smartphone,sort,star,storefront,support_agent,tablet,tune,undo,upload_file,view_list,visibility,visibility_off,warning&display=block">
 <link rel="stylesheet" href="css/wop.css">
 <link rel="stylesheet" href="css/screens.css">
 </head>
@@ -23,8 +24,8 @@
 <script src="ds/deseret-book/components/bundle.js"></script>
 <script src="src/no-underline-icons.js"></script>
 <script src="src/icon-hover-fill.js"></script>
-<script src="src/data.js"></script>
 <script>window.WOP_TWEAKS={"brand": "sm", "welcome": "both", "indicator": "both", "signinMethod": "code", "signinResult": "success", "payment": "terms", "splitShip": false, "smLook": "db", "smHue": "blue", "smTint": 45, "viewport": "desktop"};</script>
+<script src="src/data.js"></script>
 <script src="src/core.js"></script>
 <script src="src/build/app.js"></script>
 <!-- SCREENS-BEGIN: one built file per screen module (tools/build.sh keeps this list) -->

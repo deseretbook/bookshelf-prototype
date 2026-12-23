@@ -115,6 +115,23 @@
     shipped: 2,
     delivered: 3
   };
+  /* Every status has its own icon, so the pill never relies on color alone. */
+  const ST_ICON = /*icons*/{
+    placed: "receipt_long",
+    processing: "autorenew",
+    backordered: "schedule",
+    shipped: "local_shipping",
+    delivered: "check_circle"
+  };
+  const Status = ({
+    s
+  }) => /*#__PURE__*/React.createElement("span", {
+    className: "wop-status oh-st wop-status-" + s
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: ST_ICON[s] || "receipt_long",
+    size: 14,
+    "aria-hidden": "true"
+  }), W().statusLabel[s]);
 
   /* Every order for the current brand, newest first, each with its lines and money worked out. */
   function allOrders() {
@@ -280,9 +297,9 @@
     }, w.money(o.total)), /*#__PURE__*/React.createElement("td", {
       "data-l": "Status",
       className: "oh-stcell"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "wop-status wop-status-" + o.status
-    }, w.statusLabel[o.status]), o.status === "shipped" && /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement(Status, {
+      s: o.status
+    }), o.status === "shipped" && /*#__PURE__*/React.createElement("a", {
       className: "oh-track",
       href: trackUrl(trackingFor(o)),
       target: "_blank",
@@ -468,9 +485,9 @@
     }, /*#__PURE__*/React.createElement("h2", {
       className: "wop-h3",
       id: "oh-st"
-    }, "Status"), /*#__PURE__*/React.createElement("span", {
-      className: "wop-status wop-status-" + o.status
-    }, w.statusLabel[o.status])), /*#__PURE__*/React.createElement(ProgressTracker, {
+    }, "Status"), /*#__PURE__*/React.createElement(Status, {
+      s: o.status
+    })), /*#__PURE__*/React.createElement(ProgressTracker, {
       steps: ["Order placed", "Processing", "Shipped", "Delivered"],
       current: STEP[o.status] || 0,
       label: "Order progress",
@@ -710,7 +727,6 @@
       open: !!del,
       size: "sm",
       tone: "warning",
-      icon: "delete",
       title: "Delete This Draft?",
       onClose: () => setDel(null),
       footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Button, {
@@ -888,12 +904,15 @@
       open: move,
       onClose: () => setMove(false),
       title: "Your Cart Already Has Items",
-      size: "md",
+      size: "sm",
+      tone: "info",
       footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Button, {
         variant: "secondary",
+        fullWidth: true,
         onClick: () => toCart(true)
       }, "Replace Cart"), /*#__PURE__*/React.createElement(Button, {
         variant: "primary",
+        fullWidth: true,
         onClick: () => toCart(false)
       }, "Add to Cart"))
     }, /*#__PURE__*/React.createElement("p", {

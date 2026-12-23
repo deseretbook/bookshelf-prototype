@@ -348,14 +348,16 @@
       href: "#/catalog?group=" + g,
       className: "cat-chip" + (group === g ? " is-on" : ""),
       "aria-current": group === g ? "page" : undefined
-    }, W.groupLabel[g])), /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement(Tag, {
+      selected: group === g
+    }, W.groupLabel[g]))), /*#__PURE__*/React.createElement("a", {
       role: "listitem",
       href: "#/catalog?sale=1",
-      className: "cat-chip cat-chip-sale"
-    }, /*#__PURE__*/React.createElement(Icon, {
+      className: "cat-chip"
+    }, /*#__PURE__*/React.createElement(Tag, null, /*#__PURE__*/React.createElement(Icon, {
       name: "sell",
       size: 16
-    }), "Sale & Clearance")), brand === "sm" && !st.includeDB && /*#__PURE__*/React.createElement("div", {
+    }), "Sale & Clearance"))), brand === "sm" && !st.includeDB && /*#__PURE__*/React.createElement("div", {
       className: "cat-dbprompt",
       role: "note"
     }, /*#__PURE__*/React.createElement(Icon, {
@@ -577,7 +579,7 @@
       className: "cat-price-dl"
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "List price"), /*#__PURE__*/React.createElement("dd", null, W.money(pr.list))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Your discount"), /*#__PURE__*/React.createElement("dd", null, pr.clearance ? pr.pct + "% (clearance)" : pr.pct + "% · your " + a.tier.replace(/\s*\d+%$/, "") + " pricing")), pr.clearance && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Account discount"), /*#__PURE__*/React.createElement("dd", null, tierPct, "% · ", a.tier)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Wholesale price"), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("strong", null, W.money(pr.net)), " per copy"))), /*#__PURE__*/React.createElement("p", {
       className: "wop-caption"
-    }, "Wholesale orders are tax-free. You’re billed when your order ships.")), /*#__PURE__*/React.createElement("div", {
+    }, "Wholesale orders are tax-exempt. You’re billed when your order ships.")), /*#__PURE__*/React.createElement("div", {
       className: "cat-avail"
     }, /*#__PURE__*/React.createElement(UI.Avail, {
       p: p
@@ -601,7 +603,7 @@
       disabled: hidden,
       onClick: () => W.add(p.id, qty)
     }, av.key === "out" ? "Add as Backorder" : "Add to Order")), /*#__PURE__*/React.createElement("p", {
-      className: "wop-caption"
+      className: "wop-caption cat-buy-sum"
     }, qty, " × ", W.money(pr.net), " = ", /*#__PURE__*/React.createElement("strong", null, W.money(pr.net * qty))), W.maxShip(p) > 0 && qty > W.maxShip(p) && /*#__PURE__*/React.createElement("p", {
       className: "cat-maxship",
       role: "status"

@@ -1,5 +1,7 @@
 /* Account (AM4, AM5, AM6, AM7): details and pricing, backorder preference, addresses, who can sign in, payment,
-   notifications and sign out. Route: #/account (sections are anchored: #/account?s=signin scrolls to Who Can Sign In).
+   notifications and sign out. Routes: #/account/<section> (#/account alone opens Account Details, and on phones shows the
+   menu); the old #/account?s=<id> still works. Layout and navigation copy the Improved eComm account page (.acp-*):
+   a Pearl side card with the avatar, the grouped pill navigation and Sign Out, the section in the two columns beside it.
    Users and roles aren't managed here: one account email is shared by everyone who orders, and permissions are set up
    natively in Shopify (Wholesale Briefing, Dec 16).
    Changes made here live in the prototype's store under acc_* keys, per brand account. */
@@ -18,6 +20,19 @@
   ];
   const STATES = ["AZ", "CA", "CO", "ID", "MT", "NV", "NM", "OR", "TX", "UT", "WA", "WY"];
   const SECTIONS = [["details", "Account Details"], ["addresses", "Addresses"], ["signin", "Who Can Sign In"], ["payment", "Payment"], ["notifications", "Notifications"]];
+  /* Account navigation items, in the Improved eComm style. The account sections come first; Orders and Saved Drafts open
+     their own pages, so they sit last, after a divider, with an arrow on the right. */
+  const NAV = [
+    { id: "details", label: "Account Information", icon: "person" },
+    { id: "addresses", label: "Addresses", icon: "location_on" },
+    { id: "payment", label: "Payment", icon: "credit_card" },
+    { id: "signin", label: "Who Can Sign In", icon: "group" },
+    { id: "notifications", label: "Notifications", icon: "notifications" }
+  ];
+  const NAV_OUT = [
+    { id: "orders", label: "Orders", icon: "package_2", href: "#/orders" },
+    { id: "drafts", label: "Saved Drafts", icon: "edit_note", href: "#/drafts" }
+  ];
 
   /* Per-brand value kept in the store under key k. */
   const getB = (k, d) => { const w = W(), v = (w.get()[k] || {})[w.brand()]; return v === undefined ? d : v; };
@@ -29,7 +44,7 @@
     return (
       <section className="acc-sec" id={"acc-" + id} aria-labelledby={"acc-h-" + id}>
         <div className="acc-sec-head">
-          <div><h2 className="wop-h2" id={"acc-h-" + id}>{title}</h2>{intro && <p className="wop-caption acc-intro">{intro}</p>}</div>
+          <div><h1 className="wop-h1 acc-title" id={"acc-h-" + id}>{title}</h1>{intro && <p className="wop-caption acc-intro">{intro}</p>}</div>
           {action}
         </div>
         {children}
@@ -99,7 +114,7 @@
           {list.map((x, i) => (
             <li key={x.id} className="wop-panel">
               <Icon name="location_on" size={20} />
-              <div><strong>{x.label}</strong><span>{x.line}</span>{i === 0 && <span className="acc-pill">Default</span>}</div>
+              <div><strong>{x.label}</strong><span>{x.line}</span>{i === 0 && <span className="acc-pill">DEFAULT</span>}</div>
               {x.added && <IconButton icon="delete" label={"Remove " + x.label} variant="ghost" size="sm" onClick={() => setB("acc_addresses", added.filter((y) => y.id !== x.id))} />}
             </li>
           ))}
@@ -204,39 +219,64 @@
     );
   }
 
-  function Account({ route }) {
-    const w = W(), ui = UI();
-    ui.useWop();
-    const a = w.account();
-    const [cur, setCur] = useState(route.q.s || "details");
-    const jump = (id) => { const el = document.getElementById("acc-" + id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); setCur(id); };
-    useEffect(() => { if (route.q.s) setTimeout(() => jump(route.q.s), 50); }, [route.q.s]);
-    useEffect(() => {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setCur(e.target.id.slice(4)); }), { rootMargin: "-30% 0px -60% 0px" });
-      SECTIONS.forEach(([id]) => { const el = document.getElementById("acc-" + id); if (el) io.observe(el); });
-      return () => io.disconnect();
-    }, []);
-    const signOut = () => { w.set({ signedIn: false }); w.go("#/"); };
+  function AcctNav({ cur, onPick }) {
+    const item = (n) => (
+      <button key={n.id} type="button" className={"acp-it" + (cur === n.id ? " on" : "") + (n.href ? " acp-out" : "")} aria-current={cur === n.id ? "page" : undefined} onClick={() => onPick(n)}>
+        <span className="acp-icw">
+          <Icon name={n.icon} size={20} weight={400} className="acp-ic acp-ic-o" />
+          <Icon name={n.icon} size={20} weight={400} filled className="acp-ic acp-ic-f" />
+        </span>
+        <span className="acp-lb">{n.label}</span>
+        {n.href && <Icon name="arrow_outward" size={18} weight={400} className="acp-ic acp-go hf-skip" aria-hidden="true" />}
+      </button>
+    );
     return (
-      <ui.Page title="Account" eyebrow={"#" + a.number} intro={a.name + " · Signed in as " + a.buyer.email}
-        actions={<Button variant="secondary" icon="logout" onClick={signOut}>Sign Out</Button>}>
-        <div className="acc-layout">
-          <nav className="acc-nav" aria-label="Account sections">
-            <ul>{SECTIONS.map(([id, label]) => <li key={id}><a href={"#/account?s=" + id} aria-current={cur === id ? "true" : undefined} onClick={(e) => { e.preventDefault(); jump(id); }}>{label}</a></li>)}</ul>
-          </nav>
-          <div className="acc-body">
-            <Details />
-            <Addresses />
-            <SignInAccess />
-            <Payment />
-            <Notifications />
-            <div className="acc-signout">
-              <p className="wop-caption">Signed in as {a.buyer.email}.</p>
-              <Button variant="ghost" icon="logout" onClick={signOut}>Sign Out</Button>
-            </div>
-          </div>
+      <nav className="acp-nav" aria-label="Account sections">
+        <div className="acp-grp" role="group" aria-label="Account">
+          <span className="acp-eb">ACCOUNT</span>
+          {NAV.map(item)}
         </div>
-      </ui.Page>
+        <div className="acp-grp acp-grp-out" role="group" aria-label="Orders and drafts">
+          {NAV_OUT.map(item)}
+        </div>
+      </nav>
+    );
+  }
+
+  function Account({ route }) {
+    const w = W();
+    UI().useWop();
+    const a = w.account();
+    /* Phones (below 640px): #/account is the menu alone; a section opens full screen with a back arrow. */
+    const [mob, setMob] = useState(() => !!(window.matchMedia && window.matchMedia("(max-width:639px)").matches));
+    useEffect(() => {
+      if (!window.matchMedia) return;
+      const mq = window.matchMedia("(max-width:639px)"), on = () => setMob(mq.matches);
+      on(); mq.addEventListener ? mq.addEventListener("change", on) : mq.addListener(on);
+      return () => { mq.removeEventListener ? mq.removeEventListener("change", on) : mq.removeListener(on); };
+    }, []);
+    const asked = route.parts[1] || route.q.s || "";
+    const sec = SECTIONS.some(([id]) => id === asked) ? asked : "details";
+    const root = !route.parts[1] && !route.q.s;
+    const signOut = () => { w.set({ signedIn: false }); w.go("#/"); };
+    const pick = (n) => w.go(n.href || "#/account/" + n.id);
+    const initials = (a.buyer.first[0] + a.buyer.last[0]).toUpperCase();
+    const body = { details: <Details />, addresses: <Addresses />, signin: <SignInAccess />, payment: <Payment />, notifications: <Notifications /> }[sec];
+    return (
+      <main className={"acp " + (root ? "is-root" : "is-sec")} id="main" data-screen-label="My Account">
+        <aside className="acp-side" aria-label="My account">
+          <div className="acct-id">
+            <span className="acct-av" aria-hidden="true">{initials}</span>
+            <span className="acct-meta"><strong>{a.buyer.first} {a.buyer.last}</strong><span>{a.name} · #{a.number}</span></span>
+          </div>
+          <AcctNav cur={root && mob ? null : sec} onPick={pick} />
+          <button type="button" className="btn-out acct-signout" onClick={signOut}>Sign out</button>
+        </aside>
+        <div className="acp-main">
+          <div className="acp-back-bar"><Button className="acp-back" variant="ghost" size="sm" icon="arrow_back" onClick={() => w.go("#/account")}>My Account</Button></div>
+          {body}
+        </div>
+      </main>
     );
   }
 

@@ -21,7 +21,7 @@
     c: "schedule",
     d: "check_circle",
     e: "send",
-    f: "receipt_long",
+    f: "storefront",
     g: "arrow_back"
   };
   const TOPICS = [{
@@ -137,7 +137,7 @@
         filled: true
       }), /*#__PURE__*/React.createElement("h1", {
         className: "wop-h1"
-      }, "Your Question Is On Its Way"), /*#__PURE__*/React.createElement("p", {
+      }, "Your Question Is on Its Way"), /*#__PURE__*/React.createElement("p", {
         className: "wop-intro"
       }, "The wholesale team replies within one business day, to ", f.email, "."), /*#__PURE__*/React.createElement("dl", {
         className: "wop-dl hlp-summary"
@@ -167,7 +167,7 @@
     }, !isPublic && /*#__PURE__*/React.createElement("div", {
       className: "hlp-acct"
     }, /*#__PURE__*/React.createElement(Icon, {
-      name: "receipt_long",
+      name: "storefront",
       size: 20
     }), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, a.name), /*#__PURE__*/React.createElement("span", {
       className: "wop-muted"

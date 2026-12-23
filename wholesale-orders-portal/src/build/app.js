@@ -114,8 +114,9 @@ function PubTag({
   p
 }) {
   if (W.brand() !== "sm" || p.pub !== "db") return null;
-  return /*#__PURE__*/React.createElement("span", {
-    className: "wop-pubtag"
+  return /*#__PURE__*/React.createElement(Badge, {
+    className: "wop-pubtag",
+    tone: "dove"
   }, "Deseret Book");
 }
 
@@ -206,6 +207,26 @@ function Planned({
     onClick: () => W.go("#/home")
   }, "Back to Home")));
 }
+
+/* Order status pill: always an icon and words on the DS status soft ground (same icons as the orders screens). */
+const ST_ICON = /*icons*/{
+  placed: "receipt_long",
+  processing: "autorenew",
+  backordered: "schedule",
+  shipped: "local_shipping",
+  delivered: "check_circle"
+};
+function Status({
+  s
+}) {
+  return /*#__PURE__*/React.createElement("span", {
+    className: "wop-status wop-status-" + s
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: ST_ICON[s] || "receipt_long",
+    size: 14,
+    "aria-hidden": "true"
+  }), W.statusLabel[s]);
+}
 window.WOPUI = {
   useWop,
   useRoute,
@@ -215,7 +236,9 @@ window.WOPUI = {
   PubTag,
   ProductTile,
   Page,
-  Planned
+  Planned,
+  Status,
+  StatusPill: Status
 };
 
 /* ---------- Header with the wholesale indicator (DBD-50) ---------- */
@@ -242,7 +265,7 @@ function IndicatorBand() {
     className: "wop-band-num"
   }, "#", a.number), W.brand() === "sm" && /*#__PURE__*/React.createElement("span", {
     className: "wop-band-cat"
-  }, W.get().includeDB ? "Shadow Mountain + Deseret Book catalog" : "Shadow Mountain catalog")), /*#__PURE__*/React.createElement("span", {
+  }, W.get().includeDB ? "Shadow Mountain and Deseret Book catalog" : "Shadow Mountain catalog")), /*#__PURE__*/React.createElement("span", {
     className: "wop-band-meta"
   }, /*#__PURE__*/React.createElement("span", null, a.tier), /*#__PURE__*/React.createElement("a", {
     href: "tel:" + h.phone.replace(/\D/g, "")
@@ -357,19 +380,33 @@ function Header({
     name: "storefront",
     size: 16
   }), a.name), /*#__PURE__*/React.createElement("a", {
-    className: "wop-hdr-link wop-only-lg",
-    href: "#/account"
+    className: "wop-ib wop-ib-acct",
+    href: "#/account",
+    "aria-label": "Account, " + a.buyer.first + " " + a.buyer.last
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "person",
-    size: 20
-  }), /*#__PURE__*/React.createElement("span", null, "Account")), /*#__PURE__*/React.createElement("a", {
-    className: "wop-cart",
+    size: 20,
+    weight: 300,
+    style: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      overflow: "visible",
+      fontSize: 30
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "wop-ib-lab"
+  }, a.buyer.first)), /*#__PURE__*/React.createElement("a", {
+    className: "wop-ib wop-ib-cart",
     href: "#/cart",
     "aria-label": "Cart, " + count + " items"
   }, /*#__PURE__*/React.createElement(CountBadge, {
     variant: "pill",
-    count: count
-  })))), /*#__PURE__*/React.createElement("nav", {
+    count: count,
+    "aria-hidden": "true"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "wop-ib-lab"
+  }, "Cart")))), /*#__PURE__*/React.createElement("nav", {
     className: "wop-nav wop-only-lg",
     "aria-label": "Wholesale"
   }, /*#__PURE__*/React.createElement("div", {
@@ -546,7 +583,7 @@ function Home() {
   }, "Browse the Catalog"), /*#__PURE__*/React.createElement(Button, {
     variant: "secondary",
     size: "lg",
-    icon: "upload_file",
+    icon: "playlist_add",
     onClick: () => W.go("#/quick-order")
   }, "Quick Order"))), /*#__PURE__*/React.createElement("div", {
     className: "wop-home-grid"
@@ -563,7 +600,7 @@ function Home() {
   }, "#", a.number, " · ", a.type))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Pricing"), /*#__PURE__*/React.createElement("dd", null, a.tier)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Payment"), /*#__PURE__*/React.createElement("dd", null, W.hasTerms() ? a.terms + " terms, invoiced when your order ships" : "Card at checkout. You can apply for Net 30 terms after your first order.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Ships to"), /*#__PURE__*/React.createElement("dd", null, a.shipTo.length > 1 ? a.shipTo.length + " addresses on file" : a.shipTo[0].line)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("dt", null, "Order minimum"), /*#__PURE__*/React.createElement("dd", null, W.money(a.minimum), " per order"))), /*#__PURE__*/React.createElement("a", {
     className: "wop-link",
     href: "#/account"
-  }, "Manage account", /*#__PURE__*/React.createElement(Icon, {
+  }, "Manage Account", /*#__PURE__*/React.createElement(Icon, {
     name: "arrow_forward",
     size: 14
   }))), /*#__PURE__*/React.createElement("section", {
@@ -577,7 +614,7 @@ function Home() {
   }, "Recent Orders"), /*#__PURE__*/React.createElement("a", {
     className: "wop-link",
     href: "#/orders"
-  }, "All orders", /*#__PURE__*/React.createElement(Icon, {
+  }, "All Orders", /*#__PURE__*/React.createElement(Icon, {
     name: "arrow_forward",
     size: 14
   }))), /*#__PURE__*/React.createElement("ul", {
@@ -591,9 +628,9 @@ function Home() {
     className: "wop-orow-main"
   }, /*#__PURE__*/React.createElement("strong", null, "PO ", o.po), /*#__PURE__*/React.createElement("span", {
     className: "wop-muted"
-  }, W.date(o.date, true), " · ", o.items, " items · ", o.shipTo)), /*#__PURE__*/React.createElement("span", {
-    className: "wop-status wop-status-" + o.status
-  }, W.statusLabel[o.status]), /*#__PURE__*/React.createElement("span", {
+  }, W.date(o.date, true), " · ", o.items, " items · ", o.shipTo)), /*#__PURE__*/React.createElement(Status, {
+    s: o.status
+  }), /*#__PURE__*/React.createElement("span", {
     className: "wop-orow-total"
   }, W.money(o.total)))))), open[0] && /*#__PURE__*/React.createElement("div", {
     className: "wop-track"
@@ -824,7 +861,7 @@ const PLANNED = {
   },
   "quick-order": {
     title: "Quick Order",
-    items: ["Enter ISBNs and quantities", "CSV and Edelweiss upload"]
+    items: ["Enter ISBNs or SKUs and quantities"]
   },
   checkout: {
     title: "Checkout",
@@ -934,7 +971,7 @@ function App() {
   shellNow = shell;
   pubBrandNow = pubBrand;
   return /*#__PURE__*/React.createElement("div", {
-    className: "wop-app wop-shell-" + shell
+    className: "wop-app wop-shell-" + shell + (shell === "app" && brand === "sm" ? " has-toggle" : "")
   }, shell === "app" && /*#__PURE__*/React.createElement(Header, {
     route: route
   }), shell === "public" && /*#__PURE__*/React.createElement(PublicHeader, {

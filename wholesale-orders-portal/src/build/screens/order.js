@@ -222,7 +222,7 @@ function OrdLimit({
     className: "ord-limit",
     role: "alert"
   }, /*#__PURE__*/React.createElement(Icon, {
-    name: "info",
+    name: "error",
     size: 16
   }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", null, n > 0 ? /*#__PURE__*/React.createElement(React.Fragment, null, "We can ship up to ", /*#__PURE__*/React.createElement("strong", null, n, " ", n === 1 ? "copy" : "copies"), " of this title now.") : /*#__PURE__*/React.createElement(React.Fragment, null, "This title is ", /*#__PURE__*/React.createElement("strong", null, "out of stock"), p.eta ? ", expected " + W.date(p.eta, true) : "", ".")), /*#__PURE__*/React.createElement("div", {
     className: "ord-limit-acts"
@@ -256,7 +256,8 @@ function OrdLine({
   const {
     QuantityStepper,
     IconButton,
-    Select
+    Select,
+    Badge
   } = DS;
   const {
       l,
@@ -286,7 +287,8 @@ function OrdLine({
     p: p
   }), editable && /*#__PURE__*/React.createElement(OrdLimit, {
     x: x
-  }), !editable && x.l.backorder && ordOver(x) && /*#__PURE__*/React.createElement("span", {
+  }), !editable && x.l.backorder && ordOver(x) && /*#__PURE__*/React.createElement(Badge, {
+    tone: "yellow",
     className: "ord-bo-tag"
   }, W.maxShip(p) > 0 ? "Ships " + W.maxShip(p) + " now, " + (l.qty - W.maxShip(p)) + " backordered" : "Backordered"), split && editable && /*#__PURE__*/React.createElement("div", {
     className: "ord-shipto"
@@ -326,7 +328,7 @@ function OrdLine({
   }, /*#__PURE__*/React.createElement("strong", null, W.money(pr.net * l.qty)), editable && /*#__PURE__*/React.createElement(IconButton, {
     icon: "delete",
     label: "Remove " + p.t,
-    variant: "ghost",
+    variant: "outline",
     size: "sm",
     onClick: () => {
       const keep = W.lines();
@@ -439,13 +441,13 @@ function OrdSummary({
     className: "ord-min",
     role: "status"
   }, /*#__PURE__*/React.createElement(Icon, {
-    name: "info",
+    name: "error",
     size: 20
   }), /*#__PURE__*/React.createElement("p", null, "Add ", /*#__PURE__*/React.createElement("strong", null, W.money(a.minimum - t.sub)), " more to reach the ", W.money(a.minimum), " order minimum.")), /*#__PURE__*/React.createElement(OrdPromoField, null), t.backordered.length > 0 && /*#__PURE__*/React.createElement("div", {
     className: "ord-min ord-complete",
     role: "status"
   }, /*#__PURE__*/React.createElement(Icon, {
-    name: "inventory_2",
+    name: "info",
     size: 20
   }), /*#__PURE__*/React.createElement("p", null, "Wholesale orders ship complete. Everything ships together once the backordered copies are in.")), action, /*#__PURE__*/React.createElement("p", {
     className: "ord-note"
@@ -569,7 +571,7 @@ function OrdCart() {
     className: "ord-min ord-min-top",
     role: "status"
   }, /*#__PURE__*/React.createElement(DS.Icon, {
-    name: "info",
+    name: "error",
     size: 20
   }), /*#__PURE__*/React.createElement("p", null, "Your order is under the ", W.money(a.minimum), " minimum. Add ", /*#__PURE__*/React.createElement("strong", null, W.money(a.minimum - t.sub)), " more to check out.")), /*#__PURE__*/React.createElement("section", {
     className: "wop-panel ord-sec",
@@ -650,7 +652,10 @@ function OrdCart() {
     }, "Checkout")
   }, t.undecided.length > 0 && /*#__PURE__*/React.createElement("p", {
     className: "ord-note ord-note-warn"
-  }, /*#__PURE__*/React.createElement("span", null, t.undecided.length === 1 ? "1 title needs" : t.undecided.length + " titles need", " a decision: more copies than we can ship now.")), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement(DS.Icon, {
+    name: "error",
+    size: 16
+  }), /*#__PURE__*/React.createElement("span", null, t.undecided.length === 1 ? "1 title needs" : t.undecided.length + " titles need", " a decision: more copies than we can ship now.")), /*#__PURE__*/React.createElement("a", {
     className: "wop-link ord-cont",
     href: "#/catalog"
   }, "Continue shopping"))), /*#__PURE__*/React.createElement(Dialog, {
@@ -680,7 +685,7 @@ function OrdCart() {
     open: printOpen,
     onClose: () => setPrintOpen(false)
   }, /*#__PURE__*/React.createElement(OrdSheet, {
-    title: "Wholesale order for approval",
+    title: "Wholesale Order for Approval",
     groups: t.groups,
     po: W.field("po"),
     notes: W.field("notes"),
@@ -688,7 +693,7 @@ function OrdCart() {
   })), /*#__PURE__*/React.createElement("div", {
     className: "ord-print-only"
   }, /*#__PURE__*/React.createElement(OrdSheet, {
-    title: "Wholesale order for approval",
+    title: "Wholesale Order for Approval",
     groups: t.groups,
     po: W.field("po"),
     notes: W.field("notes"),
@@ -723,7 +728,8 @@ function OrdQuick() {
     Button,
     Input,
     IconButton,
-    Icon
+    Icon,
+    QuantityStepper
   } = DS;
   UI.useWop();
   const [rows, setRows] = React.useState(ORD_BLANK);
@@ -795,17 +801,17 @@ function OrdQuick() {
       onChange: e => set(i, "key", e.target.value)
     })), /*#__PURE__*/React.createElement("div", {
       className: "ord-qqty"
-    }, /*#__PURE__*/React.createElement(Input, {
-      "aria-label": "Line " + (i + 1) + " quantity",
-      type: "number",
-      min: "1",
-      inputMode: "numeric",
-      value: r.qty,
-      onChange: e => set(i, "qty", e.target.value)
+    }, /*#__PURE__*/React.createElement(QuantityStepper, {
+      size: "md",
+      value: +r.qty || 1,
+      min: 1,
+      max: 999,
+      onChange: v => set(i, "qty", v),
+      label: "Line " + (i + 1) + " quantity"
     })), /*#__PURE__*/React.createElement(IconButton, {
-      icon: "close",
+      icon: "delete",
       label: "Remove line " + (i + 1),
-      variant: "ghost",
+      variant: "outline",
       size: "sm",
       onClick: () => setRows(rows.length > 1 ? rows.filter((_, j) => j !== i) : ORD_BLANK())
     }), r.key.trim() ? /*#__PURE__*/React.createElement("div", {
@@ -815,7 +821,7 @@ function OrdQuick() {
       name: "check_circle",
       size: 16
     }), /*#__PURE__*/React.createElement("span", null, m.t, " · ", W.money(W.price(m).net), " each")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Icon, {
-      name: "error",
+      name: "cancel",
       size: 16
     }), /*#__PURE__*/React.createElement("span", null, "No title matches. Check the number or search the catalog."))) : null);
   })), /*#__PURE__*/React.createElement(Button, {
@@ -1062,7 +1068,7 @@ function OrdCheckout() {
     className: "ord-limit ord-limit-co" + (limitErr ? " ord-err-anchor is-err" : ""),
     role: limitErr ? "alert" : "status"
   }, /*#__PURE__*/React.createElement(Icon, {
-    name: "error",
+    name: limitErr ? "cancel" : "error",
     size: 20
   }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, t.undecided.length === 1 ? "One title needs" : t.undecided.length + " titles need", " a decision before you can order."), " You’ve asked for more copies than we can ship now: ", t.undecided.map(x => x.p.t + " (up to " + W.maxShip(x.p) + ")").join(", "), "."), /*#__PURE__*/React.createElement(Button, {
     variant: "secondary",
@@ -1271,7 +1277,7 @@ function OrdConfirmation({
     className: "ord-conf-ic"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "check_circle",
-    size: 40,
+    size: 28,
     filled: true
   })), /*#__PURE__*/React.createElement("p", {
     className: "wop-eyebrow"
@@ -1310,7 +1316,7 @@ function OrdConfirmation({
   }, W.money(x.total)), /*#__PURE__*/React.createElement("a", {
     className: "wop-link",
     href: "#/orders/" + x.id
-  }, "View order", /*#__PURE__*/React.createElement(Icon, {
+  }, "View Order", /*#__PURE__*/React.createElement(Icon, {
     name: "arrow_forward",
     size: 14
   }))))), /*#__PURE__*/React.createElement("div", {
@@ -1373,7 +1379,7 @@ function OrdConfirmation({
     open: printOpen,
     onClose: () => setPrintOpen(false)
   }, /*#__PURE__*/React.createElement(OrdSheet, {
-    title: "Order confirmation · " + all.map(x => x.id).join(", "),
+    title: "Order Confirmation · " + all.map(x => x.id).join(", "),
     groups: sheetGroups,
     po: all.map(x => x.po).join(", "),
     notes: o.notes,
@@ -1407,7 +1413,8 @@ const ORD_ICONS = /*icons*/{
   q: "close",
   r: "add",
   s: "arrow_forward",
-  t: "content_copy"
+  t: "content_copy",
+  v: "cancel"
 };
 window.WOP_SCREENS.cart = {
   render: OrdCart,

@@ -5,7 +5,7 @@
   const { Button, Icon, Input, Select } = DS;
   const { useState } = React;
   const W = window.WOP;
-  /*icons*/ const ICONS = { a: "call", b: "mail", c: "schedule", d: "check_circle", e: "send", f: "receipt_long", g: "arrow_back" };
+  /*icons*/ const ICONS = { a: "call", b: "mail", c: "schedule", d: "check_circle", e: "send", f: "storefront", g: "arrow_back" };
 
   const TOPICS = [
     { value: "", label: "Choose a topic" },
@@ -58,7 +58,7 @@
           <div className="hlp-grid">
             <div className="hlp-done">
               <Icon name="check_circle" size={56} filled />
-              <h1 className="wop-h1">Your Question Is On Its Way</h1>
+              <h1 className="wop-h1">Your Question Is on Its Way</h1>
               <p className="wop-intro">The wholesale team replies within one business day, to {f.email}.</p>
               <dl className="wop-dl hlp-summary">
                 <div><dt>Topic</dt><dd>{t ? t.label : ""}</dd></div>
@@ -84,7 +84,7 @@
           <form className="hlp-form" onSubmit={submit} noValidate>
             {!isPublic && (
               <div className="hlp-acct">
-                <Icon name="receipt_long" size={20} />
+                <Icon name="storefront" size={20} />
                 <span><strong>{a.name}</strong><span className="wop-muted">Account #{a.number} · {a.buyer.first} {a.buyer.last} · {a.buyer.email}</span></span>
               </div>
             )}

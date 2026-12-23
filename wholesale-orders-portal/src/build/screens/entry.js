@@ -7,6 +7,7 @@
   const DS = window.DeseretBookDesignSystem_609afa || {};
   const {
     Button,
+    IconButton,
     Icon,
     Input,
     Select,
@@ -55,12 +56,12 @@
 
   const COPY = {
     sm: {
-      h: "Libraries, Schools & Bookstores",
+      h: "Libraries, Schools, and Bookstores",
       who: "Order Shadow Mountain titles at your account’s wholesale pricing.",
       points: ["Shadow Mountain frontlist and backlist", "Your account’s wholesale pricing", "Turn on Deseret Book products when you need them"]
     },
     db: {
-      h: "Bookstores & Wholesale Partners",
+      h: "Bookstores and Wholesale Partners",
       who: "Order from the full Deseret Book catalog at your account’s wholesale pricing.",
       points: ["The full Deseret Book and Shadow Mountain catalogs", "Your account’s wholesale pricing", "Order history, tracking, and quick reorders"]
     }
@@ -388,16 +389,16 @@
       value: pw,
       onChange: e => setPw(e.target.value),
       error: err.pw
-    }), /*#__PURE__*/React.createElement("button", {
-      type: "button",
+    }), /*#__PURE__*/React.createElement(IconButton, {
       className: "ent-pw-toggle",
-      onClick: () => setShow(!show),
-      "aria-label": show ? "Hide password" : "Show password",
-      "aria-pressed": show
-    }, /*#__PURE__*/React.createElement(Icon, {
-      name: show ? "visibility_off" : "visibility",
-      size: 20
-    }))), /*#__PURE__*/React.createElement("a", {
+      icon: show ? "visibility_off" : "visibility",
+      label: show ? "Hide password" : "Show password",
+      "aria-pressed": show,
+      variant: "ghost",
+      size: "sm",
+      iconSize: 20,
+      onClick: () => setShow(!show)
+    })), /*#__PURE__*/React.createElement("a", {
       className: "ent-forgot",
       href: "#/help?public=1"
     }, "Forgot your password?"), /*#__PURE__*/React.createElement(Button, {
@@ -656,7 +657,7 @@
         className: "wop-body"
       }, "Reviews usually take a few business days. You’ll hear from us by email either way.")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h1", {
         className: "wop-h1"
-      }, "Your Question Is On Its Way"), /*#__PURE__*/React.createElement("p", {
+      }, "Your Question Is on Its Way"), /*#__PURE__*/React.createElement("p", {
         className: "wop-intro"
       }, "The wholesale team replies within one business day, to ", f.email, ".")), /*#__PURE__*/React.createElement("p", {
         className: "wop-body"
@@ -845,7 +846,7 @@
           className: "wop-caption"
         }, "The wholesale team collects these with your application. Adding them now can speed up the review."), /*#__PURE__*/React.createElement("h3", {
           className: "ent-sub"
-        }, "Billing address"), /*#__PURE__*/React.createElement(Checkbox, {
+        }, "Billing Address"), /*#__PURE__*/React.createElement(Checkbox, {
           label: "Same as the store address",
           checked: f.billingSame,
           onChange: set("billingSame")
@@ -856,7 +857,7 @@
           errors: errors
         }), /*#__PURE__*/React.createElement("h3", {
           className: "ent-sub"
-        }, "Shipping address"), /*#__PURE__*/React.createElement(Checkbox, {
+        }, "Shipping Address"), /*#__PURE__*/React.createElement(Checkbox, {
           label: "Same as the store address",
           checked: f.shippingSame,
           onChange: set("shippingSame")

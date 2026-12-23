@@ -58,6 +58,9 @@
   }
 
   const STEP = { placed: 0, processing: 1, backordered: 1, shipped: 2, delivered: 3 };
+  /* Every status has its own icon, so the pill never relies on color alone. */
+  const ST_ICON = /*icons*/ { placed: "receipt_long", processing: "autorenew", backordered: "schedule", shipped: "local_shipping", delivered: "check_circle" };
+  const Status = ({ s }) => <span className={"wop-status oh-st wop-status-" + s}><Icon name={ST_ICON[s] || "receipt_long"} size={14} aria-hidden="true" />{W().statusLabel[s]}</span>;
 
   /* Every order for the current brand, newest first, each with its lines and money worked out. */
   function allOrders() {
@@ -141,7 +144,7 @@
                     <td data-l="Items" className="oh-num">{o.items}</td>
                     <td data-l="Total" className="oh-num oh-strong">{w.money(o.total)}</td>
                     <td data-l="Status" className="oh-stcell">
-                      <span className={"wop-status wop-status-" + o.status}>{w.statusLabel[o.status]}</span>
+                      <Status s={o.status} />
                       {o.status === "shipped" && <a className="oh-track" href={trackUrl(trackingFor(o))} target="_blank" rel="noopener">Track<Icon name="open_in_new" size={14} /></a>}
                     </td>
                   </tr>
@@ -229,7 +232,7 @@
         <section className="oh-status wop-panel" aria-labelledby="oh-st">
           <div className="oh-status-head">
             <h2 className="wop-h3" id="oh-st">Status</h2>
-            <span className={"wop-status wop-status-" + o.status}>{w.statusLabel[o.status]}</span>
+            <Status s={o.status} />
           </div>
           <ProgressTracker steps={["Order placed", "Processing", "Shipped", "Delivered"]} current={STEP[o.status] || 0} label="Order progress" className="oh-pt" />
           {tracking && <p className="oh-trackline"><Icon name="local_shipping" size={20} /><span>UPS Ground · Tracking <strong>{tracking}</strong></span><a href={trackUrl(tracking)} target="_blank" rel="noopener">Track package<Icon name="open_in_new" size={14} /></a></p>}
@@ -340,7 +343,7 @@
             ))}
           </ul>
         )}
-        <Dialog open={!!del} size="sm" tone="warning" icon="delete" title="Delete This Draft?" onClose={() => setDel(null)}
+        <Dialog open={!!del} size="sm" tone="warning" title="Delete This Draft?" onClose={() => setDel(null)}
           footer={<><Button variant="secondary" fullWidth onClick={() => setDel(null)}>Keep</Button><Button variant="primary" fullWidth onClick={doDelete}>Delete</Button></>}>
           <p className="wop-body">“{del && del.name}” and its {del && del.items} items will be removed. Your cart doesn’t change.</p>
         </Dialog>
@@ -393,8 +396,8 @@
             </li>); })}
         </ul>
         <div className="oh-draft-foot"><span className="wop-muted">{items} items</span><span>Wholesale subtotal <strong>{w.money(sub)}</strong></span></div>
-        <Dialog open={move} onClose={() => setMove(false)} title="Your Cart Already Has Items" size="md"
-          footer={<><Button variant="secondary" onClick={() => toCart(true)}>Replace Cart</Button><Button variant="primary" onClick={() => toCart(false)}>Add to Cart</Button></>}>
+        <Dialog open={move} onClose={() => setMove(false)} title="Your Cart Already Has Items" size="sm" tone="info"
+          footer={<><Button variant="secondary" fullWidth onClick={() => toCart(true)}>Replace Cart</Button><Button variant="primary" fullWidth onClick={() => toCart(false)}>Add to Cart</Button></>}>
           <p className="wop-body">Your cart has {w.count()} items. Add this draft’s {items} items to them, or replace the cart with this draft?</p>
         </Dialog>
       </ui.Page>

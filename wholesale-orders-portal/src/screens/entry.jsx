@@ -3,7 +3,7 @@
    (DBD-51, AM2, AD2). Styles: css/screens/entry.css (.ent-). */
 (function () {
   const DS = window.DeseretBookDesignSystem_609afa || {};
-  const { Button, Icon, Input, Select, Radio, Checkbox, SegmentedControl, Tabs, Accordion } = DS;
+  const { Button, IconButton, Icon, Input, Select, Radio, Checkbox, SegmentedControl, Tabs, Accordion } = DS;
   const { useState, useEffect, useRef } = React;
   const W = window.WOP;
   const NAMES = { sm: "Shadow Mountain", db: "Deseret Book" };
@@ -15,12 +15,12 @@
 
   const COPY = {
     sm: {
-      h: "Libraries, Schools & Bookstores",
+      h: "Libraries, Schools, and Bookstores",
       who: "Order Shadow Mountain titles at your account’s wholesale pricing.",
       points: ["Shadow Mountain frontlist and backlist", "Your account’s wholesale pricing", "Turn on Deseret Book products when you need them"]
     },
     db: {
-      h: "Bookstores & Wholesale Partners",
+      h: "Bookstores and Wholesale Partners",
       who: "Order from the full Deseret Book catalog at your account’s wholesale pricing.",
       points: ["The full Deseret Book and Shadow Mountain catalogs", "Your account’s wholesale pricing", "Order history, tracking, and quick reorders"]
     }
@@ -193,7 +193,7 @@
               {err.email === "noaccount" && <NoAccount brand={brand} />}
               <div className="ent-pw">
                 <Input id="ent-pw" label="Password" type={show ? "text" : "password"} autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} error={err.pw} />
-                <button type="button" className="ent-pw-toggle" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}><Icon name={show ? "visibility_off" : "visibility"} size={20} /></button>
+                <IconButton className="ent-pw-toggle" icon={show ? "visibility_off" : "visibility"} label={show ? "Hide password" : "Show password"} aria-pressed={show} variant="ghost" size="sm" iconSize={20} onClick={() => setShow(!show)} />
               </div>
               <a className="ent-forgot" href="#/help?public=1">Forgot your password?</a>
               <Button type="submit" variant={brand === "db" ? "dark" : "primary"} size="lg" fullWidth disabled={busy}>{busy ? "Signing In…" : "Sign In"}</Button>
@@ -318,7 +318,7 @@
               </ol>
               <p className="wop-body">Reviews usually take a few business days. You’ll hear from us by email either way.</p>
             </>) : (<>
-              <h1 className="wop-h1">Your Question Is On Its Way</h1>
+              <h1 className="wop-h1">Your Question Is on Its Way</h1>
               <p className="wop-intro">The wholesale team replies within one business day, to {f.email}.</p>
             </>)}
             <p className="wop-body">Questions in the meantime? Call {h.phone}, {h.hours}.</p>
@@ -394,10 +394,10 @@
               <Accordion headingLevel="h2" items={[{ title: "Add more details now (optional)", content: (
                 <div className="ent-more-in">
                   <p className="wop-caption">The wholesale team collects these with your application. Adding them now can speed up the review.</p>
-                  <h3 className="ent-sub">Billing address</h3>
+                  <h3 className="ent-sub">Billing Address</h3>
                   <Checkbox label="Same as the store address" checked={f.billingSame} onChange={set("billingSame")} />
                   {!f.billingSame && <Address prefix="billing" value={f.billing} onChange={setAddr("billing")} errors={errors} />}
-                  <h3 className="ent-sub">Shipping address</h3>
+                  <h3 className="ent-sub">Shipping Address</h3>
                   <Checkbox label="Same as the store address" checked={f.shippingSame} onChange={set("shippingSame")} />
                   {!f.shippingSame && <Address prefix="shipping" value={f.shipping} onChange={setAddr("shipping")} errors={errors} />}
                   <Input id="rq-tax" label="Tax exemption number" value={f.taxId} onChange={set("taxId")} hint="Wholesale orders are tax-free with a valid exemption." />

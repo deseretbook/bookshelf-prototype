@@ -113,7 +113,7 @@ function OrdLimit({ x }) {
   }
   return (
     <div className="ord-limit" role="alert">
-      <Icon name="info" size={16} />
+      <Icon name="error" size={16} />
       <div>
         <p>{n > 0 ? <>We can ship up to <strong>{n} {n === 1 ? "copy" : "copies"}</strong> of this title now.</> : <>This title is <strong>out of stock</strong>{p.eta ? ", expected " + W.date(p.eta, true) : ""}.</>}</p>
         <div className="ord-limit-acts">
@@ -129,7 +129,7 @@ function OrdLimit({ x }) {
 /* ---------- Cart line ---------- */
 function OrdLine({ x, split, editable = true }) {
   const W = window.WOP, DS = window.DeseretBookDesignSystem_609afa, UI = window.WOPUI;
-  const { QuantityStepper, IconButton, Select } = DS;
+  const { QuantityStepper, IconButton, Select, Badge } = DS;
   const { l, p } = x, pr = W.price(p), a = W.account();
   const av = W.availability(p);
   return (
@@ -140,7 +140,7 @@ function OrdLine({ x, split, editable = true }) {
         <span className="wop-muted">{p.by} · {p.fmt} · SKU {p.id}</span>
         <UI.Avail p={p} />
         {editable && <OrdLimit x={x} />}
-        {!editable && x.l.backorder && ordOver(x) && <span className="ord-bo-tag">{W.maxShip(p) > 0 ? "Ships " + W.maxShip(p) + " now, " + (l.qty - W.maxShip(p)) + " backordered" : "Backordered"}</span>}
+        {!editable && x.l.backorder && ordOver(x) && <Badge tone="yellow" className="ord-bo-tag">{W.maxShip(p) > 0 ? "Ships " + W.maxShip(p) + " now, " + (l.qty - W.maxShip(p)) + " backordered" : "Backordered"}</Badge>}
         {split && editable && (
           <div className="ord-shipto">
             <Select label="Ship to" value={l.shipTo || a.shipTo[0].id} options={a.shipTo.map((s) => ({ value: s.id, label: s.label }))}
@@ -157,7 +157,7 @@ function OrdLine({ x, split, editable = true }) {
       </div>
       <div className="ord-line-total">
         <strong>{W.money(pr.net * l.qty)}</strong>
-        {editable && <IconButton icon="delete" label={"Remove " + p.t} variant="ghost" size="sm" onClick={() => { const keep = W.lines(); W.remove(l.id); W.toast({ tone: "undo", message: "Removed from your order", link: { label: "Undo", onClick: () => W.setLines(keep) } }); }} />}
+        {editable && <IconButton icon="delete" label={"Remove " + p.t} variant="outline" size="sm" onClick={() => { const keep = W.lines(); W.remove(l.id); W.toast({ tone: "undo", message: "Removed from your order", link: { label: "Undo", onClick: () => W.setLines(keep) } }); }} />}
       </div>
     </li>
   );
@@ -211,14 +211,14 @@ function OrdSummary({ t, action, children }) {
       </dl>
       {short && t.items > 0 && (
         <div className="ord-min" role="status">
-          <Icon name="info" size={20} />
+          <Icon name="error" size={20} />
           <p>Add <strong>{W.money(a.minimum - t.sub)}</strong> more to reach the {W.money(a.minimum)} order minimum.</p>
         </div>
       )}
       <OrdPromoField />
       {t.backordered.length > 0 && (
         <div className="ord-min ord-complete" role="status">
-          <Icon name="inventory_2" size={20} />
+          <Icon name="info" size={20} />
           <p>Wholesale orders ship complete. Everything ships together once the backordered copies are in.</p>
         </div>
       )}
@@ -277,7 +277,7 @@ function OrdCart() {
       actions={<><Button variant="ghost" icon="print" onClick={() => setPrintOpen(true)}>Print</Button><Button variant="secondary" icon="edit_note" onClick={() => setDraftOpen(true)}>Save as Draft</Button></>}>
       <div className="ord-layout">
         <div className="ord-main">
-          {t.sub < a.minimum && <div className="ord-min ord-min-top" role="status"><DS.Icon name="info" size={20} /><p>Your order is under the {W.money(a.minimum)} minimum. Add <strong>{W.money(a.minimum - t.sub)}</strong> more to check out.</p></div>}
+          {t.sub < a.minimum && <div className="ord-min ord-min-top" role="status"><DS.Icon name="error" size={20} /><p>Your order is under the {W.money(a.minimum)} minimum. Add <strong>{W.money(a.minimum - t.sub)}</strong> more to check out.</p></div>}
           <section className="wop-panel ord-sec" aria-labelledby="ord-items-h">
             <div className="ord-sec-head">
               <h2 className="wop-h3" id="ord-items-h">{t.items} Items</h2>
@@ -307,7 +307,7 @@ function OrdCart() {
           </section>
         </div>
         <OrdSummary t={t} action={<Button variant="primary" size="lg" fullWidth disabled={t.sub < a.minimum} onClick={() => W.go("#/checkout")}>Checkout</Button>}>
-          {t.undecided.length > 0 && <p className="ord-note ord-note-warn"><span>{t.undecided.length === 1 ? "1 title needs" : t.undecided.length + " titles need"} a decision: more copies than we can ship now.</span></p>}
+          {t.undecided.length > 0 && <p className="ord-note ord-note-warn"><DS.Icon name="error" size={16} /><span>{t.undecided.length === 1 ? "1 title needs" : t.undecided.length + " titles need"} a decision: more copies than we can ship now.</span></p>}
           <a className="wop-link ord-cont" href="#/catalog">Continue shopping</a>
         </OrdSummary>
       </div>
@@ -317,9 +317,9 @@ function OrdCart() {
         <Input label="Draft name" placeholder="Spring branch replenishment" value={draftName} error={draftErr || undefined} onChange={(e) => { setDraftName(e.target.value); setDraftErr(""); }} />
       </Dialog>
       <OrdPrintDialog open={printOpen} onClose={() => setPrintOpen(false)}>
-        <OrdSheet title="Wholesale order for approval" groups={t.groups} po={W.field("po")} notes={W.field("notes")} totals={t} />
+        <OrdSheet title="Wholesale Order for Approval" groups={t.groups} po={W.field("po")} notes={W.field("notes")} totals={t} />
       </OrdPrintDialog>
-      <div className="ord-print-only"><OrdSheet title="Wholesale order for approval" groups={t.groups} po={W.field("po")} notes={W.field("notes")} totals={t} /></div>
+      <div className="ord-print-only"><OrdSheet title="Wholesale Order for Approval" groups={t.groups} po={W.field("po")} notes={W.field("notes")} totals={t} /></div>
     </UI.Page>
   );
 }
@@ -334,7 +334,7 @@ function ordMatch(q) {
 const ORD_BLANK = () => [{ key: "", qty: 1 }, { key: "", qty: 1 }, { key: "", qty: 1 }];
 function OrdQuick() {
   const W = window.WOP, UI = window.WOPUI, DS = window.DeseretBookDesignSystem_609afa;
-  const { Button, Input, IconButton, Icon } = DS;
+  const { Button, Input, IconButton, Icon, QuantityStepper } = DS;
   UI.useWop();
   const [rows, setRows] = React.useState(ORD_BLANK);
   const set = (i, k, v) => setRows(rows.map((r, j) => j === i ? Object.assign({}, r, { [k]: v }) : r));
@@ -363,11 +363,11 @@ function OrdQuick() {
                 return (
                   <li key={i} className="ord-qrow">
                     <div className="ord-qkey"><Input aria-label={"Line " + (i + 1) + ": ISBN, SKU, or title"} placeholder="6073624 or Wendy’s Ever After" value={r.key} onChange={(e) => set(i, "key", e.target.value)} /></div>
-                    <div className="ord-qqty"><Input aria-label={"Line " + (i + 1) + " quantity"} type="number" min="1" inputMode="numeric" value={r.qty} onChange={(e) => set(i, "qty", e.target.value)} /></div>
-                    <IconButton icon="close" label={"Remove line " + (i + 1)} variant="ghost" size="sm" onClick={() => setRows(rows.length > 1 ? rows.filter((_, j) => j !== i) : ORD_BLANK())} />
+                    <div className="ord-qqty"><QuantityStepper size="md" value={+r.qty || 1} min={1} max={999} onChange={(v) => set(i, "qty", v)} label={"Line " + (i + 1) + " quantity"} /></div>
+                    <IconButton icon="delete" label={"Remove line " + (i + 1)} variant="outline" size="sm" onClick={() => setRows(rows.length > 1 ? rows.filter((_, j) => j !== i) : ORD_BLANK())} />
                     {r.key.trim() ? (
                       <div className={"ord-qmatch" + (m ? " is-ok" : " is-miss")} role="status">
-                        {m ? <><Icon name="check_circle" size={16} /><span>{m.t} · {W.money(W.price(m).net)} each</span></> : <><Icon name="error" size={16} /><span>No title matches. Check the number or search the catalog.</span></>}
+                        {m ? <><Icon name="check_circle" size={16} /><span>{m.t} · {W.money(W.price(m).net)} each</span></> : <><Icon name="cancel" size={16} /><span>No title matches. Check the number or search the catalog.</span></>}
                       </div>
                     ) : null}
                   </li>
@@ -473,7 +473,7 @@ function OrdCheckout() {
         <div className="ord-main">
           {t.undecided.length > 0 && (
             <div className={"ord-limit ord-limit-co" + (limitErr ? " ord-err-anchor is-err" : "")} role={limitErr ? "alert" : "status"}>
-              <Icon name="error" size={20} />
+              <Icon name={limitErr ? "cancel" : "error"} size={20} />
               <div>
                 <p><strong>{t.undecided.length === 1 ? "One title needs" : t.undecided.length + " titles need"} a decision before you can order.</strong> You’ve asked for more copies than we can ship now: {t.undecided.map((x) => x.p.t + " (up to " + W.maxShip(x.p) + ")").join(", ")}.</p>
                 <Button variant="secondary" size="sm" onClick={() => W.go("#/cart")}>Fix in Cart</Button>
@@ -561,7 +561,7 @@ function OrdConfirmation({ route }) {
   return (
     <main className="wop-page ord-conf" id="main">
       <div className="ord-conf-head">
-        <span className="ord-conf-ic"><Icon name="check_circle" size={40} filled /></span>
+        <span className="ord-conf-ic"><Icon name="check_circle" size={28} filled /></span>
         <p className="wop-eyebrow">ORDER PLACED</p>
         <h1 className="wop-h1">Thank You, {a.buyer.first}</h1>
         <p className="wop-intro">{all.length > 1 ? "Your order is split into " + all.length + " orders, one for each address." : "Your order is in, and the warehouse has it."}</p>
@@ -582,7 +582,7 @@ function OrdConfirmation({ route }) {
                 <li key={x.id}>
                   <span className="ord-cf-t"><strong>Order {x.id}</strong><span className="wop-muted">PO {x.po} · {x.shipTo} · {x.items} items</span></span>
                   <strong className="ord-cf-n">{W.money(x.total)}</strong>
-                  <a className="wop-link" href={"#/orders/" + x.id}>View order<Icon name="arrow_forward" size={14} /></a>
+                  <a className="wop-link" href={"#/orders/" + x.id}>View Order<Icon name="arrow_forward" size={14} /></a>
                 </li>
               ))}
             </ul>
@@ -619,13 +619,13 @@ function OrdConfirmation({ route }) {
         </aside>
       </div>
       <OrdPrintDialog open={printOpen} onClose={() => setPrintOpen(false)}>
-        <OrdSheet title={"Order confirmation · " + all.map((x) => x.id).join(", ")} groups={sheetGroups} po={all.map((x) => x.po).join(", ")} notes={o.notes} totals={{ sub: all.reduce((s, x) => s + x.subtotal, 0), promo: all.reduce((s, x) => s + (x.promoAmount || 0), 0), promoCode: o.promo, ship, total }} />
+        <OrdSheet title={"Order Confirmation · " + all.map((x) => x.id).join(", ")} groups={sheetGroups} po={all.map((x) => x.po).join(", ")} notes={o.notes} totals={{ sub: all.reduce((s, x) => s + x.subtotal, 0), promo: all.reduce((s, x) => s + (x.promoAmount || 0), 0), promoCode: o.promo, ship, total }} />
       </OrdPrintDialog>
     </main>
   );
 }
 
-const ORD_ICONS = /*icons*/ { a: "shopping_cart", b: "replay", u: "inventory_2", c: "print", d: "edit_note", e: "lock", f: "credit_card", g: "location_on", h: "receipt_long", i: "mail", j: "local_shipping", k: "schedule", l: "check_circle", m: "error", n: "info", o: "description", p: "delete", q: "close", r: "add", s: "arrow_forward", t: "content_copy" };
+const ORD_ICONS = /*icons*/ { a: "shopping_cart", b: "replay", u: "inventory_2", c: "print", d: "edit_note", e: "lock", f: "credit_card", g: "location_on", h: "receipt_long", i: "mail", j: "local_shipping", k: "schedule", l: "check_circle", m: "error", n: "info", o: "description", p: "delete", q: "close", r: "add", s: "arrow_forward", t: "content_copy", v: "cancel" };
 
 window.WOP_SCREENS.cart = { render: OrdCart, shell: "app" };
 window.WOP_SCREENS["quick-order"] = { render: OrdQuick, shell: "app" };

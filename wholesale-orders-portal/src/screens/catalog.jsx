@@ -150,9 +150,9 @@
         {!q && !sale && (
           <div className="cat-groups" role="list" aria-label="Categories">
             {Object.keys(W.groupLabel).filter((g) => W.products().some((p) => p.group === g)).map((g) => (
-              <a key={g} role="listitem" href={"#/catalog?group=" + g} className={"cat-chip" + (group === g ? " is-on" : "")} aria-current={group === g ? "page" : undefined}>{W.groupLabel[g]}</a>
+              <a key={g} role="listitem" href={"#/catalog?group=" + g} className={"cat-chip" + (group === g ? " is-on" : "")} aria-current={group === g ? "page" : undefined}><Tag selected={group === g}>{W.groupLabel[g]}</Tag></a>
             ))}
-            <a role="listitem" href="#/catalog?sale=1" className="cat-chip cat-chip-sale"><Icon name="sell" size={16} />Sale & Clearance</a>
+            <a role="listitem" href="#/catalog?sale=1" className="cat-chip"><Tag><Icon name="sell" size={16} />Sale & Clearance</Tag></a>
           </div>
         )}
 
@@ -261,7 +261,7 @@
                 {pr.clearance && <div><dt>Account discount</dt><dd>{tierPct}% · {a.tier}</dd></div>}
                 <div><dt>Wholesale price</dt><dd><strong>{W.money(pr.net)}</strong> per copy</dd></div>
               </dl>
-              <p className="wop-caption">Wholesale orders are tax-free. You’re billed when your order ships.</p>
+              <p className="wop-caption">Wholesale orders are tax-exempt. You’re billed when your order ships.</p>
             </section>
 
             <div className="cat-avail">
@@ -274,7 +274,7 @@
               <QuantityStepper size="lg" value={qty} min={1} max={999} onChange={setQty} label="Quantity" />
               <Button variant="primary" size="lg" icon="add" disabled={hidden} onClick={() => W.add(p.id, qty)}>{av.key === "out" ? "Add as Backorder" : "Add to Order"}</Button>
             </div>
-            <p className="wop-caption">{qty} × {W.money(pr.net)} = <strong>{W.money(pr.net * qty)}</strong></p>
+            <p className="wop-caption cat-buy-sum">{qty} × {W.money(pr.net)} = <strong>{W.money(pr.net * qty)}</strong></p>
             {W.maxShip(p) > 0 && qty > W.maxShip(p) && <p className="cat-maxship" role="status"><Icon name="info" size={16} /><span>We can ship up to {W.maxShip(p)} copies now; the rest can be backordered.</span></p>}
 
             <h2 className="wop-h3 cat-pdp-sh">About This Title</h2>

@@ -1,7 +1,9 @@
 /* BUILT from src/screens/account.jsx by tools/build.js. Edit the source, then rebuild. */
 (function () {
 /* Account (AM4, AM5, AM6, AM7): details and pricing, backorder preference, addresses, who can sign in, payment,
-   notifications and sign out. Route: #/account (sections are anchored: #/account?s=signin scrolls to Who Can Sign In).
+   notifications and sign out. Routes: #/account/<section> (#/account alone opens Account Details, and on phones shows the
+   menu); the old #/account?s=<id> still works. Layout and navigation copy the Improved eComm account page (.acp-*):
+   a Pearl side card with the avatar, the grouped pill navigation and Sign Out, the section in the two columns beside it.
    Users and roles aren't managed here: one account email is shared by everyone who orders, and permissions are set up
    natively in Shopify (Wholesale Briefing, Dec 16).
    Changes made here live in the prototype's store under acc_* keys, per brand account. */
@@ -37,6 +39,40 @@
   }];
   const STATES = ["AZ", "CA", "CO", "ID", "MT", "NV", "NM", "OR", "TX", "UT", "WA", "WY"];
   const SECTIONS = [["details", "Account Details"], ["addresses", "Addresses"], ["signin", "Who Can Sign In"], ["payment", "Payment"], ["notifications", "Notifications"]];
+  /* Account navigation items, in the Improved eComm style. The account sections come first; Orders and Saved Drafts open
+     their own pages, so they sit last, after a divider, with an arrow on the right. */
+  const NAV = [{
+    id: "details",
+    label: "Account Information",
+    icon: "person"
+  }, {
+    id: "addresses",
+    label: "Addresses",
+    icon: "location_on"
+  }, {
+    id: "payment",
+    label: "Payment",
+    icon: "credit_card"
+  }, {
+    id: "signin",
+    label: "Who Can Sign In",
+    icon: "group"
+  }, {
+    id: "notifications",
+    label: "Notifications",
+    icon: "notifications"
+  }];
+  const NAV_OUT = [{
+    id: "orders",
+    label: "Orders",
+    icon: "package_2",
+    href: "#/orders"
+  }, {
+    id: "drafts",
+    label: "Saved Drafts",
+    icon: "edit_note",
+    href: "#/drafts"
+  }];
 
   /* Per-brand value kept in the store under key k. */
   const getB = (k, d) => {
@@ -68,8 +104,8 @@
       "aria-labelledby": "acc-h-" + id
     }, /*#__PURE__*/React.createElement("div", {
       className: "acc-sec-head"
-    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
-      className: "wop-h2",
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
+      className: "wop-h1 acc-title",
       id: "acc-h-" + id
     }, title), intro && /*#__PURE__*/React.createElement("p", {
       className: "wop-caption acc-intro"
@@ -187,7 +223,7 @@
       size: 20
     }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, x.label), /*#__PURE__*/React.createElement("span", null, x.line), i === 0 && /*#__PURE__*/React.createElement("span", {
       className: "acc-pill"
-    }, "Default")), x.added && /*#__PURE__*/React.createElement(IconButton, {
+    }, "DEFAULT")), x.added && /*#__PURE__*/React.createElement(IconButton, {
       icon: "delete",
       label: "Remove " + x.label,
       variant: "ghost",
@@ -389,77 +425,121 @@
       onChange: tog("promos")
     })));
   }
+  function AcctNav({
+    cur,
+    onPick
+  }) {
+    const item = n => /*#__PURE__*/React.createElement("button", {
+      key: n.id,
+      type: "button",
+      className: "acp-it" + (cur === n.id ? " on" : "") + (n.href ? " acp-out" : ""),
+      "aria-current": cur === n.id ? "page" : undefined,
+      onClick: () => onPick(n)
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "acp-icw"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: n.icon,
+      size: 20,
+      weight: 400,
+      className: "acp-ic acp-ic-o"
+    }), /*#__PURE__*/React.createElement(Icon, {
+      name: n.icon,
+      size: 20,
+      weight: 400,
+      filled: true,
+      className: "acp-ic acp-ic-f"
+    })), /*#__PURE__*/React.createElement("span", {
+      className: "acp-lb"
+    }, n.label), n.href && /*#__PURE__*/React.createElement(Icon, {
+      name: "arrow_outward",
+      size: 18,
+      weight: 400,
+      className: "acp-ic acp-go hf-skip",
+      "aria-hidden": "true"
+    }));
+    return /*#__PURE__*/React.createElement("nav", {
+      className: "acp-nav",
+      "aria-label": "Account sections"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "acp-grp",
+      role: "group",
+      "aria-label": "Account"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "acp-eb"
+    }, "ACCOUNT"), NAV.map(item)), /*#__PURE__*/React.createElement("div", {
+      className: "acp-grp acp-grp-out",
+      role: "group",
+      "aria-label": "Orders and drafts"
+    }, NAV_OUT.map(item)));
+  }
   function Account({
     route
   }) {
-    const w = W(),
-      ui = UI();
-    ui.useWop();
+    const w = W();
+    UI().useWop();
     const a = w.account();
-    const [cur, setCur] = useState(route.q.s || "details");
-    const jump = id => {
-      const el = document.getElementById("acc-" + id);
-      if (el) el.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-      setCur(id);
-    };
+    /* Phones (below 640px): #/account is the menu alone; a section opens full screen with a back arrow. */
+    const [mob, setMob] = useState(() => !!(window.matchMedia && window.matchMedia("(max-width:639px)").matches));
     useEffect(() => {
-      if (route.q.s) setTimeout(() => jump(route.q.s), 50);
-    }, [route.q.s]);
-    useEffect(() => {
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) setCur(e.target.id.slice(4));
-      }), {
-        rootMargin: "-30% 0px -60% 0px"
-      });
-      SECTIONS.forEach(([id]) => {
-        const el = document.getElementById("acc-" + id);
-        if (el) io.observe(el);
-      });
-      return () => io.disconnect();
+      if (!window.matchMedia) return;
+      const mq = window.matchMedia("(max-width:639px)"),
+        on = () => setMob(mq.matches);
+      on();
+      mq.addEventListener ? mq.addEventListener("change", on) : mq.addListener(on);
+      return () => {
+        mq.removeEventListener ? mq.removeEventListener("change", on) : mq.removeListener(on);
+      };
     }, []);
+    const asked = route.parts[1] || route.q.s || "";
+    const sec = SECTIONS.some(([id]) => id === asked) ? asked : "details";
+    const root = !route.parts[1] && !route.q.s;
     const signOut = () => {
       w.set({
         signedIn: false
       });
       w.go("#/");
     };
-    return /*#__PURE__*/React.createElement(ui.Page, {
-      title: "Account",
-      eyebrow: "#" + a.number,
-      intro: a.name + " · Signed in as " + a.buyer.email,
-      actions: /*#__PURE__*/React.createElement(Button, {
-        variant: "secondary",
-        icon: "logout",
-        onClick: signOut
-      }, "Sign Out")
+    const pick = n => w.go(n.href || "#/account/" + n.id);
+    const initials = (a.buyer.first[0] + a.buyer.last[0]).toUpperCase();
+    const body = {
+      details: /*#__PURE__*/React.createElement(Details, null),
+      addresses: /*#__PURE__*/React.createElement(Addresses, null),
+      signin: /*#__PURE__*/React.createElement(SignInAccess, null),
+      payment: /*#__PURE__*/React.createElement(Payment, null),
+      notifications: /*#__PURE__*/React.createElement(Notifications, null)
+    }[sec];
+    return /*#__PURE__*/React.createElement("main", {
+      className: "acp " + (root ? "is-root" : "is-sec"),
+      id: "main",
+      "data-screen-label": "My Account"
+    }, /*#__PURE__*/React.createElement("aside", {
+      className: "acp-side",
+      "aria-label": "My account"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "acc-layout"
-    }, /*#__PURE__*/React.createElement("nav", {
-      className: "acc-nav",
-      "aria-label": "Account sections"
-    }, /*#__PURE__*/React.createElement("ul", null, SECTIONS.map(([id, label]) => /*#__PURE__*/React.createElement("li", {
-      key: id
-    }, /*#__PURE__*/React.createElement("a", {
-      href: "#/account?s=" + id,
-      "aria-current": cur === id ? "true" : undefined,
-      onClick: e => {
-        e.preventDefault();
-        jump(id);
-      }
-    }, label))))), /*#__PURE__*/React.createElement("div", {
-      className: "acc-body"
-    }, /*#__PURE__*/React.createElement(Details, null), /*#__PURE__*/React.createElement(Addresses, null), /*#__PURE__*/React.createElement(SignInAccess, null), /*#__PURE__*/React.createElement(Payment, null), /*#__PURE__*/React.createElement(Notifications, null), /*#__PURE__*/React.createElement("div", {
-      className: "acc-signout"
-    }, /*#__PURE__*/React.createElement("p", {
-      className: "wop-caption"
-    }, "Signed in as ", a.buyer.email, "."), /*#__PURE__*/React.createElement(Button, {
-      variant: "ghost",
-      icon: "logout",
+      className: "acct-id"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "acct-av",
+      "aria-hidden": "true"
+    }, initials), /*#__PURE__*/React.createElement("span", {
+      className: "acct-meta"
+    }, /*#__PURE__*/React.createElement("strong", null, a.buyer.first, " ", a.buyer.last), /*#__PURE__*/React.createElement("span", null, a.name, " · #", a.number))), /*#__PURE__*/React.createElement(AcctNav, {
+      cur: root && mob ? null : sec,
+      onPick: pick
+    }), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "btn-out acct-signout",
       onClick: signOut
-    }, "Sign Out")))));
+    }, "Sign out")), /*#__PURE__*/React.createElement("div", {
+      className: "acp-main"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "acp-back-bar"
+    }, /*#__PURE__*/React.createElement(Button, {
+      className: "acp-back",
+      variant: "ghost",
+      size: "sm",
+      icon: "arrow_back",
+      onClick: () => w.go("#/account")
+    }, "My Account")), body));
   }
   window.WOP_SCREENS.account = {
     render: Account,

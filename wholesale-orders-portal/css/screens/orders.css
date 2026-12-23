@@ -8,9 +8,9 @@
 .oh-table th{text-align:left;font-weight:var(--db-weight-sans-regular);color:var(--db-ink-muted);padding:0 var(--db-space-3) var(--db-space-2) 0;box-shadow:0 1px 0 var(--db-hairline);white-space:nowrap}
 .oh-table td{padding:var(--db-space-4) var(--db-space-3) var(--db-space-4) 0;box-shadow:0 1px 0 var(--db-hairline);vertical-align:middle}
 .oh-table .oh-num{text-align:right;padding-right:var(--db-space-6)}
-.oh-strong{font-weight:var(--db-weight-sans-medium)}
-.oh-olink{font-weight:var(--db-weight-sans-medium)}
 .oh-stcell{white-space:nowrap}
+.oh-st{gap:var(--db-space-1)}
+.oh-st .db-ic{flex:none}
 .oh-track{display:inline-flex;align-items:center;gap:2px;margin-left:var(--db-space-3)}
 .oh-pager{margin-top:var(--db-space-6)}
 @media (max-width:767px){
@@ -40,7 +40,6 @@
 .oh-status-head .wop-h3{margin:0}
 .oh-trackline,.oh-backnote{display:flex;align-items:center;flex-wrap:wrap;gap:var(--db-space-2) var(--db-space-3);margin:var(--db-space-4) 0 0;font-size:var(--db-text-caption)}
 .oh-trackline a{display:inline-flex;align-items:center;gap:2px}
-.oh-trackline strong{font-weight:var(--db-weight-sans-medium)}
 .oh-backnote{align-items:flex-start;flex-wrap:nowrap}
 .oh-backnote .db-ic{flex-shrink:0}
 .oh-grid{display:grid;gap:var(--db-space-6);grid-template-columns:1fr}
@@ -54,23 +53,23 @@
 .oh-cover{grid-area:cov;display:block;width:56px}
 .oh-cover img{display:block;width:56px;height:auto;max-height:84px;object-fit:contain;object-position:left top;border-radius:var(--db-radius-sm)}
 .oh-line-main{grid-area:main;display:flex;flex-direction:column;gap:2px;min-width:0}
-.oh-line-t{color:var(--db-ink);font-size:var(--db-text-caption);font-weight:var(--db-weight-sans-medium)}
+.oh-line-t{color:var(--db-ink);font-size:var(--db-text-caption);font-weight:var(--db-weight-sans-regular)}
 .oh-line-t:hover{color:var(--db-ink)}
-.oh-bo{display:inline-flex;align-items:center;gap:4px;font-size:var(--db-text-caption);color:var(--db-yellow-600)}
+.oh-bo{display:inline-flex;align-items:center;gap:var(--db-space-1);font-size:var(--db-text-caption);color:var(--db-yellow-600)}
 .oh-line-qty{grid-area:qty;display:flex;align-items:center;gap:var(--db-space-2);font-size:var(--db-text-caption)}
 .oh-lbl{color:var(--db-ink-muted)}
 @media (min-width:768px){.oh-line-qty .oh-lbl{display:none}}
 .oh-line-price{grid-area:price;display:flex;flex-direction:column;font-size:var(--db-text-caption);text-align:right}
 @media (min-width:768px){.oh-line-price{text-align:left}}
-.oh-off{color:var(--db-teal-600);font-weight:var(--db-weight-sans-medium)}
-.oh-line-tot{grid-area:tot;font-size:var(--db-text-caption);font-weight:var(--db-weight-sans-medium);text-align:right}
+.oh-off{color:var(--db-teal-600);font-weight:var(--db-weight-sans-regular)}
+.oh-line-tot{grid-area:tot;font-size:var(--db-text-caption);font-weight:var(--db-weight-sans-regular);text-align:right}
 .oh-tot{margin:0;display:grid;gap:var(--db-space-2);font-size:var(--db-text-caption)}
 .oh-tot>div{display:flex;justify-content:space-between;gap:var(--db-space-3)}
 .oh-tot dt{color:var(--db-ink-muted)}
 .oh-tot dd{margin:0;text-align:right}
 .oh-grand{padding-top:var(--db-space-3);box-shadow:0 -1px 0 var(--db-hairline);font-size:var(--db-text-body)}
 .oh-grand dt{color:var(--db-ink)}
-.oh-grand dd{font-weight:var(--db-weight-sans-medium)}
+.oh-grand dd{font-weight:var(--db-weight-sans-black)}
 .oh-tot-dlg{margin-top:var(--db-space-4)}
 .oh-saved{margin:var(--db-space-3) 0 0}
 .oh-dl>div{grid-template-columns:84px 1fr}
@@ -86,10 +85,10 @@
 .oh-covers{display:flex;gap:var(--db-space-2);margin-top:var(--db-space-3)}
 .oh-covers img{width:40px;height:56px;object-fit:contain;object-position:left bottom;border-radius:var(--db-radius-sm)}
 .oh-draft-tot{display:flex;flex-direction:column;font-size:var(--db-text-caption)}
-.oh-draft-tot strong{font-size:var(--db-text-body);font-weight:var(--db-weight-sans-medium)}
+.oh-draft-tot strong{font-size:var(--db-text-body);font-weight:var(--db-weight-sans-black)}
 .oh-draft-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--db-space-2)}
 .oh-draft-foot{display:flex;justify-content:flex-end;align-items:baseline;gap:var(--db-space-5);padding:var(--db-space-4) 0;font-size:var(--db-text-caption)}
-.oh-draft-foot strong{font-size:var(--db-text-body);font-weight:var(--db-weight-sans-medium);margin-left:var(--db-space-2)}
+.oh-draft-foot strong{font-size:var(--db-text-body);font-weight:var(--db-weight-sans-black);margin-left:var(--db-space-2)}
 .oh-list-edit .oh-line-qty{flex-wrap:nowrap}
 
 /* Print view: a clean sheet; the browser's print command prints it as it looks */
@@ -106,7 +105,7 @@
 .oh-sheet-addr h2{font-size:var(--db-text-eyebrow);font-weight:var(--db-weight-sans-bold);letter-spacing:var(--db-tracking-eyebrow);margin:0 0 var(--db-space-2);color:var(--db-ink-muted)}
 .oh-sheet-addr p{margin:0}
 .oh-sheet-table{width:100%;border-collapse:collapse}
-.oh-sheet-table th{text-align:left;font-weight:var(--db-weight-sans-medium);padding:var(--db-space-2) var(--db-space-2) var(--db-space-2) 0;box-shadow:0 1px 0 var(--db-charcoal)}
+.oh-sheet-table th{text-align:left;font-weight:var(--db-weight-sans-regular);padding:var(--db-space-2) var(--db-space-2) var(--db-space-2) 0;box-shadow:0 1px 0 var(--db-charcoal)}
 .oh-sheet-table td{padding:var(--db-space-2) var(--db-space-2) var(--db-space-2) 0;box-shadow:0 1px 0 var(--db-hairline);vertical-align:top}
 .oh-sheet-table .oh-num{text-align:right;white-space:nowrap}
 .oh-sheet-by{display:block;color:var(--db-ink-muted)}
@@ -117,7 +116,7 @@
 .oh-sheet-tot dd{margin:0}
 .oh-sheet-grand{padding-top:var(--db-space-2);box-shadow:0 -1px 0 var(--db-charcoal);font-size:var(--db-text-body)}
 .oh-sheet-grand dt{color:var(--db-ink)}
-.oh-sheet-grand dd{font-weight:var(--db-weight-sans-medium)}
+.oh-sheet-grand dd{font-weight:var(--db-weight-sans-black)}
 .oh-sheet-foot{margin:var(--db-space-6) 0 0;color:var(--db-ink-muted)}
 @media (max-width:639px){.oh-sheet{padding:var(--db-space-4)}.oh-sheet-title{text-align:left}.oh-sheet-table th:nth-child(2),.oh-sheet-table td:nth-child(2),.oh-sheet-table th:nth-child(4),.oh-sheet-table td:nth-child(4){display:none}}
 @media print{

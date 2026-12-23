@@ -54,7 +54,7 @@ function Avail({ p }) {
 /* Publisher tag, shown on Deseret Book products a Shadow Mountain buyer toggled on, so they never mix unnoticed (DBD-54). */
 function PubTag({ p }) {
   if (W.brand() !== "sm" || p.pub !== "db") return null;
-  return <span className="wop-pubtag">Deseret Book</span>;
+  return <Badge className="wop-pubtag" tone="dove">Deseret Book</Badge>;
 }
 
 /* Product tile: the DS ProductCard with the wholesale price block and add-to-order under it. */
@@ -103,7 +103,13 @@ function Planned({ title, ticket, items }) {
   );
 }
 
-window.WOPUI = { useWop, useRoute, BrandMark, WPrice, Avail, PubTag, ProductTile, Page, Planned };
+/* Order status pill: always an icon and words on the DS status soft ground (same icons as the orders screens). */
+const ST_ICON = /*icons*/ { placed: "receipt_long", processing: "autorenew", backordered: "schedule", shipped: "local_shipping", delivered: "check_circle" };
+function Status({ s }) {
+  return <span className={"wop-status wop-status-" + s}><Icon name={ST_ICON[s] || "receipt_long"} size={14} aria-hidden="true" />{W.statusLabel[s]}</span>;
+}
+
+window.WOPUI = { useWop, useRoute, BrandMark, WPrice, Avail, PubTag, ProductTile, Page, Planned, Status, StatusPill: Status };
 
 /* ---------- Header with the wholesale indicator (DBD-50) ---------- */
 
@@ -117,7 +123,7 @@ function IndicatorBand() {
           <span className="wop-band-eyebrow">WHOLESALE ACCOUNT</span>
           <span className="wop-band-name">{a.name}</span>
           <span className="wop-band-num">#{a.number}</span>
-          {W.brand() === "sm" && <span className="wop-band-cat">{W.get().includeDB ? "Shadow Mountain + Deseret Book catalog" : "Shadow Mountain catalog"}</span>}
+          {W.brand() === "sm" && <span className="wop-band-cat">{W.get().includeDB ? "Shadow Mountain and Deseret Book catalog" : "Shadow Mountain catalog"}</span>}
         </span>
         <span className="wop-band-meta">
           <span>{a.tier}</span>
@@ -167,8 +173,16 @@ function Header({ route }) {
           </form>
           <div className="wop-hdr-actions">
             {style === "badge" && <span className="wop-acct-chip" title={a.name + " #" + a.number}><Icon name="storefront" size={16} />{a.name}</span>}
-            <a className="wop-hdr-link wop-only-lg" href="#/account"><Icon name="person" size={20} /><span>Account</span></a>
-            <a className="wop-cart" href="#/cart" aria-label={"Cart, " + count + " items"}><CountBadge variant="pill" count={count} /></a>
+            {/* Account and cart follow the Improved eComm header icons (person at the same optical size, CountBadge pill, 9px
+                caps labels under the icons from 1024px), with the buyer's first name under the person icon. */}
+            <a className="wop-ib wop-ib-acct" href="#/account" aria-label={"Account, " + a.buyer.first + " " + a.buyer.last}>
+              <Icon name="person" size={20} weight={300} style={{ display: "flex", alignItems: "center", justifyContent: "center", overflow: "visible", fontSize: 30 }} />
+              <span className="wop-ib-lab">{a.buyer.first}</span>
+            </a>
+            <a className="wop-ib wop-ib-cart" href="#/cart" aria-label={"Cart, " + count + " items"}>
+              <CountBadge variant="pill" count={count} aria-hidden="true" />
+              <span className="wop-ib-lab">Cart</span>
+            </a>
           </div>
         </div>
         <nav className="wop-nav wop-only-lg" aria-label="Wholesale">
@@ -250,7 +264,7 @@ function Home() {
         </div>
         <div className="wop-home-cta">
           <Button variant="primary" size="lg" icon="menu_book" onClick={() => W.go("#/catalog")}>Browse the Catalog</Button>
-          <Button variant="secondary" size="lg" icon="upload_file" onClick={() => W.go("#/quick-order")}>Quick Order</Button>
+          <Button variant="secondary" size="lg" icon="playlist_add" onClick={() => W.go("#/quick-order")}>Quick Order</Button>
         </div>
       </section>
 
@@ -264,17 +278,17 @@ function Home() {
             <div><dt>Ships to</dt><dd>{a.shipTo.length > 1 ? a.shipTo.length + " addresses on file" : a.shipTo[0].line}</dd></div>
             <div><dt>Order minimum</dt><dd>{W.money(a.minimum)} per order</dd></div>
           </dl>
-          <a className="wop-link" href="#/account">Manage account<Icon name="arrow_forward" size={14} /></a>
+          <a className="wop-link" href="#/account">Manage Account<Icon name="arrow_forward" size={14} /></a>
         </section>
 
         <section className="wop-panel" aria-labelledby="orders-h">
-          <div className="wop-panel-head"><h2 className="wop-h3" id="orders-h">Recent Orders</h2><a className="wop-link" href="#/orders">All orders<Icon name="arrow_forward" size={14} /></a></div>
+          <div className="wop-panel-head"><h2 className="wop-h3" id="orders-h">Recent Orders</h2><a className="wop-link" href="#/orders">All Orders<Icon name="arrow_forward" size={14} /></a></div>
           <ul className="wop-olist">
             {orders.map((o) => (
               <li key={o.id}>
                 <a href={"#/orders/" + o.id} className="wop-orow">
                   <span className="wop-orow-main"><strong>PO {o.po}</strong><span className="wop-muted">{W.date(o.date, true)} · {o.items} items · {o.shipTo}</span></span>
-                  <span className={"wop-status wop-status-" + o.status}>{W.statusLabel[o.status]}</span>
+                  <Status s={o.status} />
                   <span className="wop-orow-total">{W.money(o.total)}</span>
                 </a>
               </li>
@@ -381,7 +395,7 @@ const PLANNED = {
   search: { title: "Search Results", ticket: "DBD-53", items: ["Results with wholesale prices", "Filters"] },
   p: { title: "Product", items: ["Pricing breakdown", "Availability and expected date", "Add to order"] },
   cart: { title: "Cart", items: ["PO number and notes", "Shipping options with cost", "Split shipments", "$250 minimum", "Save and print a draft"] },
-  "quick-order": { title: "Quick Order", items: ["Enter ISBNs and quantities", "CSV and Edelweiss upload"] },
+  "quick-order": { title: "Quick Order", items: ["Enter ISBNs or SKUs and quantities"] },
   checkout: { title: "Checkout", items: ["Card on the payment page for a first order", "Net 30 or ACH for established accounts", "Charged when it ships"] },
   orders: { title: "Orders", items: ["Order history", "Status and tracking", "PDF download", "Reorder"] },
   drafts: { title: "Saved Drafts", items: ["Drafts saved over several sessions", "Print and share for approval"] },
@@ -431,7 +445,7 @@ function App() {
   const pubBrand = route.parts[0] === "sign-in" ? route.parts[1] : (wm === "sm" || wm === "db" ? wm : wm === "tab" ? "db" : null);
   shellNow = shell; pubBrandNow = pubBrand;
   return (
-    <div className={"wop-app wop-shell-" + shell}>
+    <div className={"wop-app wop-shell-" + shell + (shell === "app" && brand === "sm" ? " has-toggle" : "")}>
       {shell === "app" && <Header route={route} />}
       {shell === "public" && <PublicHeader brand={pubBrand} />}
       <Boundary k={route.path}>{body}</Boundary>

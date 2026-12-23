@@ -7,11 +7,11 @@
 
 /* Category chips: one row of quick links into the catalog */
 .cat-groups{display:flex;flex-wrap:wrap;gap:var(--db-space-2);margin-bottom:var(--db-space-5)}
-.cat-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:var(--db-radius-pill);box-shadow:var(--db-ring-hairline);color:var(--db-charcoal);font-size:var(--db-text-caption);text-decoration:none;white-space:nowrap;transition:background-color var(--db-duration-fast) var(--db-ease-standard),box-shadow var(--db-duration-fast) var(--db-ease-standard),color var(--db-duration-fast) var(--db-ease-standard)}
-.cat-chip:hover{background:var(--db-pearl);text-decoration:none;color:var(--db-charcoal)}
-.cat-chip.is-on{background:var(--db-charcoal);color:var(--db-white);box-shadow:0 0 0 1px var(--db-charcoal)}
-.cat-chip-sale{padding-left:12px}
-.cat-chip-sale .db-ic{color:var(--db-red-500)}
+/* Each chip is a DS Tag inside a link: outlined chips take a Pearl wash on hover, the current one deepens Charcoal to Black */
+.cat-chip{display:inline-flex;border-radius:var(--db-radius-pill);text-decoration:none;white-space:nowrap}
+.cat-chip:hover{text-decoration:none}
+html:not(#_) .cat-chip:hover>span{background:var(--db-pearl)}
+html:not(#_) .cat-chip.is-on:hover>span{background:var(--db-black)}
 
 /* Shadow Mountain: Deseret Book prompt (DBD-54) */
 .cat-dbprompt{display:flex;align-items:center;gap:var(--db-space-3);flex-wrap:wrap;padding:var(--db-space-3) var(--db-space-4);margin-bottom:var(--db-space-5);border-radius:var(--db-radius-sm);background:var(--wb-soft)}
@@ -56,8 +56,8 @@
 .cat-row-img{grid-area:img;align-self:start}
 .cat-row-img img{display:block;width:64px;height:auto;max-height:96px;object-fit:contain;object-position:left top;border-radius:var(--db-radius-sm)}
 .cat-row-main{grid-area:main;display:flex;flex-direction:column;gap:2px;min-width:0}
-.cat-row-t{font-family:var(--db-font-serif);font-size:1rem;line-height:1.3;color:var(--db-ink);text-decoration:none}
-.cat-row-t:hover{color:var(--db-ink);text-decoration:underline}
+.cat-row-t{font-family:var(--db-font-serif);font-size:var(--db-text-body);line-height:var(--db-lh-tight);color:var(--db-ink);text-decoration:underline;text-decoration-color:transparent}
+.cat-row-t:hover{color:var(--db-ink);text-decoration-color:currentColor}
 .cat-row-meta{font-size:var(--db-text-caption);color:var(--db-ink-muted)}
 .cat-row-tags{display:flex;align-items:center;gap:var(--db-space-2);flex-wrap:wrap;margin-top:2px}
 .cat-row-price{grid-area:price}
@@ -72,23 +72,27 @@
 .cat-dbsec-head .wop-caption{margin:0;max-width:60ch}
 .cat-main nav[aria-label="Catalog pages"],.cat-main .db-pagination{margin-top:var(--db-space-6)}
 
+/* DM Sans runs at 200 / 400 / 900 only: strong is regular unless it marks the one figure that matters */
+.cat-page strong,.cat-pdp strong{font-weight:var(--db-weight-sans-regular)}
+.cat-pdp .cat-buy-sum strong{font-weight:var(--db-weight-sans-black)}
+
 /* Product page */
 .cat-pdp-note{margin-top:var(--db-space-2)}
 .cat-pdp-grid{display:grid;grid-template-columns:1fr;gap:var(--db-space-6);margin-top:var(--db-space-2)}
 @media (min-width:768px){.cat-pdp-grid{grid-template-columns:minmax(220px,380px) 1fr;gap:var(--db-space-7)}}
-.cat-pdp-img{background:var(--db-pearl);border-radius:var(--db-radius-sm);padding:var(--db-space-6);display:flex;align-items:center;justify-content:center;align-self:start}
+.cat-pdp-img{background:var(--db-pearl);border-radius:var(--db-radius-lg);padding:var(--db-space-6);display:flex;align-items:center;justify-content:center;align-self:start}
 .cat-pdp-img img{display:block;max-height:440px;width:auto;border-radius:var(--db-radius-sm);box-shadow:var(--db-shadow-md)}
 @media (max-width:767px){.cat-pdp-img img{max-height:320px}}
 .cat-pdp-info{min-width:0;max-width:640px}
 .cat-pdp-t{font-family:var(--db-font-serif);font-weight:var(--db-weight-serif-regular);font-size:1.75rem;line-height:var(--db-lh-tight);color:var(--db-display);margin:0 0 var(--db-space-2)}
 @media (min-width:1024px){.cat-pdp-t{font-size:2.25rem}}
 .cat-pdp-by{font-size:var(--db-text-body-lg);margin:0 0 var(--db-space-1)}
-.cat-price{margin:var(--db-space-5) 0 var(--db-space-4);padding:var(--db-space-5);border-radius:var(--db-radius-sm);box-shadow:var(--db-ring-hairline);background:var(--db-white)}
+.cat-price{margin:var(--db-space-5) 0 var(--db-space-4);padding:var(--db-space-5);border-radius:var(--db-radius-lg);box-shadow:var(--db-ring-hairline);background:var(--db-white)}
 .cat-price-dl{margin:var(--db-space-4) 0 var(--db-space-3);display:grid;gap:var(--db-space-2);padding-top:var(--db-space-3);box-shadow:0 -1px 0 var(--db-hairline)}
 .cat-price-dl>div{display:flex;justify-content:space-between;gap:var(--db-space-4);font-size:var(--db-text-caption)}
 .cat-price-dl dt{color:var(--db-ink-muted)}
 .cat-price-dl dd{margin:0;text-align:right}
-.cat-price-dl strong{font-weight:var(--db-weight-sans-medium)}
+.cat-price-dl strong{font-weight:var(--db-weight-sans-regular)}
 .cat-price .wop-caption{margin:0}
 .cat-avail{margin-bottom:var(--db-space-4)}
 .cat-avail .wop-caption{margin:var(--db-space-1) 0 0}

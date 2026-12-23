@@ -12,6 +12,7 @@
     if (!h || h.disabled || h.getAttribute('aria-disabled') === 'true') return;
     icons(h).forEach(function (i) {
       if (i.closest('.acp-icw')) return; /* the account nav stacks its own outline and filled pair */
+      if (i.classList.contains('hf-skip')) return; /* glyphs with no filled form (arrows) stay as they are */
       if (on && !i.hasAttribute('data-hf-g')) {
         var v = i.style.fontVariationSettings;
         if (!FILL0.test(v)) return; /* already filled */
