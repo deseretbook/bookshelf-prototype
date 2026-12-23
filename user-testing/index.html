@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>User Testing Dashboard</title>
+<meta name="claude:search" content="A dashboard of usability study results for an online bookstore, one study at a time from a sidebar. Each study shows who took part, the designs tested, and findings by task with a verdict badge, the question asked, quotes from every participant, what we saw and a recommendation. Also called a user research report or UX test results.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="support.js"></script>
 
@@ -223,7 +224,7 @@
                 <div style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; color: #1d1d1f">{{ d.label }}</div>
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8e8e93">{{ d.tasks }}</div>
               </div>
-              <a href="{{ d.src }}" target="_blank" style="display: block; border-radius: 12px; overflow: hidden; border: 1px solid #e8e8ed">
+              <a href="{{ d.src }}" target="_blank" style="{{ d.frameStyle }}">
                 <sc-if value="{{ d.src }}" hint-placeholder-val="{{ false }}">
                   <img src="{{ d.src }}" alt="{{ d.alt }}" loading="lazy" style="display: block; width: 100%; height: auto"></img>
                 </sc-if>
@@ -2288,7 +2289,532 @@ const CD_NEXT_STEPS = [
     body: 'This round asked participants to add items and begin checkout. Use the hypotheses doc’s task (cut the gift to one copy, remove an item, ship to the sister’s address, reach confirmation) with empty checkout fields, and add the 1–5 ease and confidence ratings, so H-02, H-03, H-04, H-06 and H-08 can be scored.', refs: 'H-05, H-07' }
 ];
 
+const MG_P = { 1: 'Vincent, 42 M', 2: 'Lucas, 41 M', 3: 'Debbie, 66 F', 4: 'Kristen, 45 F', 5: 'Nicole, 40 F', 6: 'Stacy, 64 F', 7: 'Caroline, 64 F', 8: 'Ron, 44 M', 9: 'Tori, 62 F', 10: 'Heidi, 42 F' };
+
+const MG_PARTICIPANTS = [
+  { name: 'Vincent', audience: 'Not LDS', line: '42, Male · P1 · Test 6304841A', facts: [
+    { label: 'Household', value: 'Married · son, 18' },
+    { label: 'Faith affiliation', value: 'Roman Catholic' },
+    { label: 'Household income', value: '$100,000 – $124,999' },
+    { label: 'Work', value: 'Insurance · Administrative, entry-level · Employed full-time' },
+    { label: 'Test setup', value: 'Android 17 · Samsung SM-S721U · Average web expertise' }
+  ] },
+  { name: 'Lucas', audience: 'Not LDS', line: '41, Male · P2 · Test 6304841B', facts: [
+    { label: 'Household', value: 'Married' },
+    { label: 'Faith affiliation', value: 'Christian, non-denominational' },
+    { label: 'Household income', value: '$60,000 – $79,999' },
+    { label: 'Work', value: 'Computer software · Quality assurance, senior · Employed part-time' },
+    { label: 'Test setup', value: 'Android 12 · Samsung SM-A125U1 · Advanced web expertise' }
+  ] },
+  { name: 'Debbie', audience: 'Not LDS', line: '66, Female · P3 · Test 6304841C', facts: [
+    { label: 'Household', value: 'Married' },
+    { label: 'Faith affiliation', value: 'Baptist' },
+    { label: 'Household income', value: '$40,000 – $59,999' },
+    { label: 'Work', value: 'Hospital & health care · Healthcare services, senior · Employed full-time' },
+    { label: 'Test setup', value: 'Android 16 · Samsung SM-S156V · Average web expertise' }
+  ] },
+  { name: 'Kristen', audience: 'Not LDS', line: '45, Female · P4 · Test 6304841D', facts: [
+    { label: 'Household', value: 'Married · son, 13' },
+    { label: 'Faith affiliation', value: 'Catholic' },
+    { label: 'Household income', value: '$125,000 – $149,999' },
+    { label: 'Work', value: 'Computer software · Program management, senior · Employed full-time' },
+    { label: 'Test setup', value: 'Android 17 · Google Pixel 9 · Average web expertise' }
+  ] },
+  { name: 'Nicole', audience: 'Not LDS', line: '40, Female · P5 · Test 6304841E', facts: [
+    { label: 'Household', value: 'Married · daughter, 7, and son, 4' },
+    { label: 'Faith affiliation', value: 'Christian' },
+    { label: 'Household income', value: '$100,000 – $124,999' },
+    { label: 'Work', value: 'Retail · Administrative, manager · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 15 Pro · Advanced web expertise' }
+  ] },
+  { name: 'Stacy', audience: 'Not LDS', line: '64, Female · P6 · Test 6304841G', facts: [
+    { label: 'Household', value: 'Married · grandchildren' },
+    { label: 'Faith affiliation', value: 'Jewish' },
+    { label: 'Household income', value: '$200,000+' },
+    { label: 'Work', value: 'Pharmaceuticals · Program management, vice president · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.0.1 · iPhone 17 Pro · Advanced web expertise' }
+  ] },
+  { name: 'Caroline', audience: 'Not LDS', line: '64, Female · P7 · Test 6304841H', facts: [
+    { label: 'Household', value: 'Not married' },
+    { label: 'Faith affiliation', value: 'None; believes in people, and mentioned Buddha’s teaching' },
+    { label: 'Household income', value: '$40,000 – $59,999' },
+    { label: 'Work', value: 'Airlines & aviation · Support, senior · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 16 Pro · Average web expertise' }
+  ] },
+  { name: 'Ron', audience: 'Not stated', line: '44, Male · P8 · Test 6304841I', facts: [
+    { label: 'Household', value: 'Married · children' },
+    { label: 'Faith affiliation', value: 'Preferred not to say' },
+    { label: 'Household income', value: '$200,000+' },
+    { label: 'Work', value: 'Information services · Information technology, senior · Employed full-time' },
+    { label: 'Test setup', value: 'Android 8 · Samsung Galaxy S7 · Average web expertise' }
+  ] },
+  { name: 'Tori', audience: 'Not LDS', line: '62, Female · P9 · Test 6304841J', facts: [
+    { label: 'Household', value: 'Married · daughter, 16 · grandchildren' },
+    { label: 'Faith affiliation', value: 'Russian Orthodox' },
+    { label: 'Household income', value: '$200,000+' },
+    { label: 'Work', value: 'Computer software · Engineering, manager · Employed full-time' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 16 Pro Max · Advanced web expertise' }
+  ] },
+  { name: 'Heidi', audience: 'LDS', line: '42, Female · P10 · Test 6304841K', facts: [
+    { label: 'Household', value: 'Married · sons, 9 and 5' },
+    { label: 'Faith affiliation', value: 'The Church of Jesus Christ of Latter-day Saints' },
+    { label: 'Household income', value: '$125,000 – $149,999' },
+    { label: 'Work', value: 'Stay-at-home parent' },
+    { label: 'Test setup', value: 'iOS 27.2.1 · iPhone 16 · Average web expertise' }
+  ] }
+];
+
+const MG_FINDINGS = [
+  { id: 'H-01', theme: 'Task 2', task: 'Task 2', verdict: 'partial',
+    statement: 'People understand what the page is for from the first screen: a curated mix of stories and products, not a standard product listing.',
+    question: 'Before you click or scroll anything, what is your first impression of this page? Why?',
+    quotes: [
+      { p: 1, text: '“This page looks like a devotion or something… something that I would read for devotion for my religion or to get closer with Jesus.”' },
+      { p: 2, text: '“Cultivate seems like some sort of religious thing… some generic Christian site that has articles and stuff. It looks fine. Doesn’t really explain what it is.”' },
+      { p: 3, text: '“My first impression, I’m not sure really what it is… It looks like an interesting read.”' },
+      { p: 4, text: '“It looks appealing and neat… very neat and appealing to women, because that’s the first word I saw on the page.”' },
+      { p: 5, text: '“Something that’s Christian based… looks like it might have devotions… Maybe things that you can purchase from them, like Christian books, devotionals.”' },
+      { p: 6, text: '“These are all kinds of religious books geared towards women… This is a website that is based on religion, and my first impression is that it’s an interesting concept.”' },
+      { p: 7, text: '“I see New Testament studies and I’m like totally turned off.”' },
+      { p: 8, text: '“I feel this page is engaging, to begin with. I did enjoy reading whatever I read… I would like to read more overall.”' },
+      { p: 9, text: '“This is Cultivate, I can order something, free shipping. I am not sure about what is it… So basically I can order some books here.”' },
+      { p: 10, text: '“Very nice, the coloring is very pretty. Very simple, easy to look at.”' }
+    ],
+    saw: 'Partially validated. Most read it as religious, and four as made for women. Only Nicole and Tori described both something to read and something to buy before scrolling, and Lucas, Debbie and Tori said they couldn’t tell what the page was. Nobody called it a magazine. Ron and Tori read the opening excerpt before answering, and Caroline stopped there.',
+    rec: 'A line under the Cultivate title saying what the page is could help: stories and ideas to read, with things to get along the way.' },
+
+  { id: 'H-02', theme: 'Task 3', task: 'Task 3', verdict: 'risk',
+    statement: 'People are drawn to the content: without being prompted, they open and read at least one article.',
+    question: 'Now take a few minutes to look around this page as you normally would. Click anything you want. Stop when you’d naturally leave or move on.',
+    quotes: [
+      { p: 1, text: '“I see shop now for different books… So what I would do is from this screen, I would do menu and I would see what the website has to offer.”' },
+      { p: 2, text: '“Realistically, I wouldn’t come to a page like this… There’s a lot to read on this page… So this, it’s not just books, this is what, like a church supply store?”' },
+      { p: 3, text: '“If we hit read more… you see the artwork that’s attractive… So it looks like there were different reads. You can shop now.”' },
+      { p: 4, text: '“That reminds me of a very similar story… Looks like there are different books, posters… Oh my gosh, puzzles. I literally have puzzles around me right now.”' },
+      { p: 5, text: '“It’s just different books that kind of go more in depth into certain stories of the Bible… You can shop books based off scriptures, baptism, there’s puzzles, games, art.”' },
+      { p: 6, text: '“I would start here to see what’s here. Christmas… Books. Fiction, gospel, nonfiction… Okay, so lots of spiritual books.”' },
+      { p: 7, text: '“I would naturally leave or move on the minute I saw this.”' },
+      { p: 8, text: '“A modern guide to the New Testament… I was looking for a description here. I wanted to know a little more about the book and I see it here, so that is good.”' },
+      { p: 9, text: '“I would like to read more about this one. So I see some pictures, I see more about this story… Let me just click here and see what is here for Christmas.”' },
+      { p: 10, text: '“I’m gonna see this, Seeing Women in the New Testament… I like to know more about the women in the scriptures… Hummingbird cake. That sounds amazing.”' }
+    ],
+    saw: 'Risk confirmed. Only Debbie and Tori opened an article on their own, both “The Woman Who Reaches” from the top of the page. Reading happened on the page itself: Kristen, Ron and Heidi read the opening excerpt and the section blurbs. Five of ten left Cultivate for the site’s own menu within the first few minutes (Vincent, Lucas, Nicole, Stacy and Tori), and Ron and Heidi went to product pages.',
+    rec: 'The opening excerpt is doing the work an article would. We could make “Read more” easier to spot, or carry more of the story on the page itself.' },
+
+  { id: 'F-01', theme: 'Task 4', task: 'Task 4', verdict: 'mixed',
+    statement: 'How the first impression changed after looking around.',
+    question: 'Now that you’ve looked around, what is your impression of this page? Has it changed? Why?',
+    quotes: [
+      { p: 1, text: '“My thoughts on the page have not really changed, but I do like the fact that I have options on the menu to search different things I can do on this website.”' },
+      { p: 2, text: '“I’m still not a hundred percent sure what this is. It’s a Christian shop of some sort… There is still too much text on the main page.”' },
+      { p: 3, text: '“My impression has changed, and more positive, because there’s a lot, like the Good Stack and stories… It’s not just testament books. There’s also other stories.”' },
+      { p: 4, text: '“It seems a lot more like marketing and offering products… I see there’s a cake here. I’m not a hundred percent sure how that ties into the whole.”' },
+      { p: 5, text: '“Impression is pretty much the same. It looks like it’s just a Christian based bookshop.”' },
+      { p: 6, text: '“I think it’s a really nicely curated website for people who are looking for items that are centered around…”' },
+      { p: 7, text: '“It has not changed. I’m not sure exactly what’s going on here.”' },
+      { p: 8, text: '“No, this is interesting. There are multiple things I would like to click on and read more… I like the descriptions provided.”' },
+      { p: 9, text: '“I had a positive impression of this page. It has not changed… I can buy some gifts… I like that all items are distributed for some themes, like Christmas.”' },
+      { p: 10, text: '“It’s still very, very nice. It’s very to the point and has not changed.”' }
+    ],
+    saw: 'Mixed. Eight of ten said their impression didn’t change, though Kristen added that it now seemed more about marketing and products. Debbie was the only one whose view changed: she warmed to it once she saw the range of books and stories. After browsing, Lucas, Nicole and Tori described it as a shop, and Stacy, the only one, as curated.',
+    rec: 'Nothing to change on its own; it backs up H-01. Several testers described the site menu they had moved to rather than Cultivate.' },
+
+  { id: 'F-02', theme: 'Task 5', task: 'Task 5', verdict: 'partial',
+    statement: 'What testers think the page is about.',
+    question: 'What do you think this page is about?',
+    quotes: [
+      { p: 1, text: '“This page is mostly a devotion… something like reading a scripture every day, something that is about learning about Jesus.”' },
+      { p: 2, text: '“It’s some sort of Christian shop… or at least was originally a bookstore, because it’s deseretbook.com.”' },
+      { p: 3, text: '“I think the page is about being able to order books… The Good Stack, stories, it’s giving you an opportunity to look into what’s available and actually ordering the book.”' },
+      { p: 4, text: '“Hope, finding the Lord… I feel like this page could provide avenues for women to find that stuff.”' },
+      { p: 5, text: '“It looks like it’s an excerpt from the book Seeing Women in the New Testament. So it’s just giving you a little taste of that book… in case you were interested in purchasing.”' },
+      { p: 6, text: '“It is a website that offers you different books, games, information, things for baptism, all in one place.”' },
+      { p: 7, text: '“This page is about something that I don’t believe in, except for being nice to humans, which everyone should do.”' },
+      { p: 8, text: '“Primarily about reading options. Books, stories. You have recipes also here… looking for books, selling books, and maybe digital content.”' },
+      { p: 9, text: '“The page is about selling things related to Jesus, related to holidays, to different age groups… It’s actually a shop, but related to religion.”' },
+      { p: 10, text: '“Different products of the church and things that you can buy.”' }
+    ],
+    saw: 'Partially validated. Six of ten said it’s a place to buy books or church products (Lucas, Debbie, Stacy, Tori, Heidi, and Nicole as a taste of a book before you buy). Vincent and Kristen described it by its topic: devotion, and hope for women. Only Ron named the mix of books, stories and recipes.',
+    rec: 'Same as H-01: the page could say what it is near the top.' },
+
+  { id: 'F-03', theme: 'Task 6', task: 'Task 6', verdict: 'partial',
+    statement: 'What testers think they can do on the page.',
+    question: 'What can you do on this page?',
+    quotes: [
+      { p: 1, text: '“You can shop for anything you want for devotions. Not only devotions, but church resources… Christmas stuff, Bibles.”' },
+      { p: 2, text: '“Buy Christian books and stuff, mainly, and maybe church supplies I guess.”' },
+      { p: 3, text: '“You can read stories of courage… You can order books, you can order eBooks or audiobooks… So there’s a number of things you can do.”' },
+      { p: 4, text: '“I can launch into articles. I can purchase books and puzzles… explore a bunch of different media and also a bunch of different products to purchase.”' },
+      { p: 5, text: '“You can read more about the book, and then it looks like there are some other books that might be very similar.”' },
+      { p: 6, text: '“I can order all different kinds of things. I think I can create a wishlist for people. I can look for different art.”' },
+      { p: 7, text: '“It looks like you could buy books.”' },
+      { p: 8, text: '“I can primarily buy a book on this page, or read or select a book, search for a book, and buy a book.”' },
+      { p: 9, text: '“On this page I can research products. I can order them and buy.”' }
+    ],
+    saw: 'Partially validated. Everyone who answered said you can buy things. Debbie and Kristen were the only ones to say you can also read stories or articles; Heidi said she had already answered.',
+    rec: 'No change needed beyond H-01.' },
+
+  { id: 'F-04', theme: 'Task 7', task: 'Task 7', verdict: 'validated',
+    statement: 'What caught testers’ attention the most.',
+    question: 'What, if anything, caught your attention the most? Why?',
+    quotes: [
+      { p: 1, text: '“Scripture is what catches my attention the most. I like to read the Bible… a verse a day or a verse a week.”' },
+      { p: 2, text: '“Nothing really caught my attention. The big yellow banner at the top says Cultivate… though it doesn’t explain anything… These thumbnails are so small that they’re useless.”' },
+      { p: 3, text: '“There were so many things to choose from… it’s inspirational and it has a large selection… and the fact that you can order straight from here.”' },
+      { p: 4, text: '“This story at the beginning, the story of the woman, all she needed to do was touch Jesus… It immediately grasped my attention because it’s a familiar story.”' },
+      { p: 5, text: '“They give you a new release section here, so you can see what books are currently out and are the newest.”' },
+      { p: 6, text: '“The books and the puzzles. I like that you can find things that are enjoyable that might also have a religious aspect.”' },
+      { p: 7, text: '“Nothing caught my attention. I wanna like, leave this page.”' },
+      { p: 8, text: '“Overall the reading is interesting… at every point it felt engaging and interesting. So content wise, it’s interesting.”' },
+      { p: 9, text: '“The variety of products for different ages. It’s also some stories and pretty nice and long previews of some of the books, so I can get the idea of the book before I decide to buy it.”' },
+      { p: 10, text: '“The women of the New Testament… a book of at least 20 women that you’re able to read about… because it’s the women’s turn.”' }
+    ],
+    saw: 'Validated for the opening story. Kristen, Heidi and Ron named the story or the reading first, and Tori the long previews. Debbie and Tori named the range of things on offer. Lucas and Caroline named nothing, and Lucas found the thumbnails too small to read on a phone.',
+    rec: 'Lead with a story, as the page does now. We could make the product thumbnails larger on phones.' },
+
+  { id: 'H-04', theme: 'Task 9', task: 'Task 9', verdict: 'validated',
+    statement: 'The experience leads to products: people reach a product from an article or a section at least as easily as through the menu.',
+    question: 'Going back to the main Cultivate page: Say you wanted to get something you saw while browsing, for yourself or someone else. Find it.',
+    quotes: [
+      { p: 1, text: '“Let’s do New Testament study… So I would do shop now, where the first one, a companion guide to receiving personal revelation… That’s what I would buy for someone else.”' },
+      { p: 2, text: '“Do I only find products on this page? Need to be a little more clear… I’ll go shop now on this modern guide to the New Testament. Otherwise, I would go up to the hamburger menu.”' },
+      { p: 3, text: '“Let me go back to the Good Stack… I saw Wish on a Willow… So let’s go to Shop Now. And this is Wish on a Willow, it’s got five stars… So I found it.”' },
+      { p: 4, text: '“For myself, I would look for puzzles… So the first thing I probably would do would be to view the puzzles that are available.”' },
+      { p: 5, text: '“I think it’s really interesting, the women in the New Testament, so I’m gonna shop now. I think that would be a very interesting book to read.”' },
+      { p: 6, text: '“I like the children’s books that I saw. So let’s go Family and parenting… Modern Manners for Kids. I love that.”' },
+      { p: 7, text: '“So I would click shop now is what I would do, but I would definitely not do that.”' },
+      { p: 8, text: '“I already have at least two things: the modern guide to the New Testament and also this Seeing Women in the New Testament… I can give this to someone that I have in mind.”' },
+      { p: 9, text: '“I would like to buy this book. I would click on the shop now, and actually, A Modern Guide to the New Testament, I see that I can buy in different formats.”' },
+      { p: 10, text: '“It was the Seeing Women in the New Testament. That’s what I would wanna look at.”' }
+    ],
+    saw: 'Validated. Five tapped through to a product from the page: Vincent and Debbie from a subpage (New Testament Study and The Good Stack), Lucas, Nicole and Tori from the landing page. Kristen, Ron and Heidi pointed to the product on the page without tapping. Only Stacy went through the site’s menu. Median time was 45 seconds.',
+    rec: 'Keep the Shop Now buttons beside each item; they are how people got to products.' },
+
+  { id: 'H-06', theme: 'Task 10', task: 'Task 10', verdict: 'partial',
+    statement: 'The page’s own menu and layout are easy to navigate: people move between articles and shopping pages without getting lost or confused.',
+    question: 'Was anything confusing or hard to find while you were moving around this page? What?',
+    quotes: [
+      { p: 1, text: '“No, nothing was confusing or hard to find. I saw the categories on the very top where it said Cultivate.”' },
+      { p: 2, text: '“Not at all. It’s very easy to navigate.”' },
+      { p: 3, text: '“I don’t think anything was hard to find or confusing. You have a selection at the top to go through.”' },
+      { p: 4, text: '“Nothing. Very straightforward to find what I was looking for… It was very intuitive as to what I would need to click.”' },
+      { p: 5, text: '“I don’t think anything is confusing or hard to find… I clicked on the book, it’s given me the table of contents and a little taste of the first chapter.”' },
+      { p: 6, text: '“There was nothing confusing or hard while I was moving around the page at all.”' },
+      { p: 7, text: '“There was nothing confusing or hard to find. It’s all right there.”' },
+      { p: 8, text: '“Although there is a lot of content here on this page, it’s easy to browse. I go up and down, I know where I am… It doesn’t feel overwhelming or crowded.”' },
+      { p: 9, text: '“Nothing was confusing. I found this page customer friendly… The layout of the page was very intuitive.”' },
+      { p: 10, text: '“Nothing was confusing or hard. It was exactly what I wanted to look for and I found it.”' }
+    ],
+    saw: 'Partially validated. All ten said nothing was confusing, but what they did tells a different story. Five of ten left the page for the site’s menu in Task 3, and when asked for “the submenus” in Task 15, Kristen, Nicole, Stacy, Tori and Ron opened the site’s menu instead of Cultivate’s, and Lucas asked which one was meant. Vincent and Debbie used the Cultivate submenu without being asked.',
+    rec: 'The Cultivate submenu sits right under the site menu and reads as part of it. We could set it apart more, for example with a label or a different style.' },
+
+  { id: 'H-03', theme: 'Task 11', task: 'Task 11', verdict: 'validated',
+    statement: 'People find the experience useful: they describe it in positive, practical terms (helpful, something they’d come back to).',
+    question: 'How useful was this page to you? Why?',
+    quotes: [
+      { p: 1, text: '“Very useful. I find it extremely useful, and I think Seek, a companion guide, would be great for self-teaching about the New Testament.”' },
+      { p: 2, text: '“Not at all, really. I don’t even know what this Cultivate stuff is. None of that’s explained… I would not read this novel of text.”' },
+      { p: 3, text: '“Very useful, because it tells you about the book and it shows you chapter one… previews on the inside, pictures, the back of the book.”' },
+      { p: 4, text: '“Very useful, to aggregate all the different types of media that could help a woman find strength in her faith, get her through tough times.”' },
+      { p: 5, text: '“Very useful, because it gives me a little example of what the book’s about, the writing style the author uses.”' },
+      { p: 6, text: '“I think this is really interesting. Even though I’m not Catholic, I think there might be some really interesting concepts here that apply to anyone.”' },
+      { p: 7, text: '“Not at all useful to me at all.”' },
+      { p: 8, text: '“Absolutely useful. There is a lot of interesting content here… Even the recipes are fun, actually.”' },
+      { p: 9, text: '“Very useful, because I could save a lot of my time just going directly to this website and find some interesting presents… I could get the idea before I buy.”' },
+      { p: 10, text: '“It was useful because it gave me a little summary about the book.”' }
+    ],
+    saw: 'Validated, eight of ten. Most of what they called useful was about shopping: Debbie, Nicole, Tori and Heidi praised the book previews and descriptions. Kristen and Ron were the ones who valued the reading itself, the stories and recipes. Lucas and Caroline found nothing useful.',
+    rec: 'The book previews are a strength worth keeping. Since the stories themselves came up less, we could link each story to the book or product it comes from.' },
+
+  { id: 'F-05', theme: 'Task 12', task: 'Task 12', verdict: 'validated',
+    statement: 'Whether testers would come back, and what would bring them back.',
+    question: 'Would you come back to a page like this? What would bring you back?',
+    quotes: [
+      { p: 1, text: '“Definitely. What would bring me back, first of all it’s spiritual motivation… Number two, it’s testimonies and devotions.”' },
+      { p: 2, text: '“No… If you had better game deals… Otherwise, none of this would bring me here. I will say, what you should do is explain what this Cultivate thing is in this box.”' },
+      { p: 3, text: '“Yes, I would… the availability of all the books that they have, from the New Testament to stories to just regular books.”' },
+      { p: 4, text: '“If I chose a book or a puzzle and I really liked it, or read an article or got a recipe and really liked it, that would make me more likely to come back.”' },
+      { p: 5, text: '“Anytime I would purchase a book, I would like to get a little excerpt… So I definitely would come back to a page like this.”' },
+      { p: 6, text: '“I would come back to a page like this because I’d like to look at books like that for grandchildren.”' },
+      { p: 7, text: '“I would definitely not come back to this page.”' },
+      { p: 8, text: '“Almost everything I see on this page has a little bit of intrigue… I could spend a lot of time on this page. I would come back.”' },
+      { p: 9, text: '“Definitely… I always can find some ideas for gifts. It has a variety of products, not only books but also games and some clothes.”' },
+      { p: 10, text: '“Yes, I would come back to a page like this… because I’m interested in the book.”' }
+    ],
+    saw: 'Validated, eight of ten. What would bring them back is mostly the range of books and gift ideas. Vincent, Kristen and Ron also named the devotions, articles, recipes and reading. Lucas and Caroline said no.',
+    rec: 'New stories, recipes and picks each season could give people a reason to come back.' },
+
+  { id: 'H-05', theme: 'Task 13', task: 'Task 13', verdict: 'validated',
+    statement: 'The experience motivates buying: after browsing, people say they’d consider buying something they found.',
+    question: 'After looking through this page, how likely would you be to buy something from it? Why?',
+    quotes: [
+      { p: 1, text: '“I would definitely consider buying something from this, because this gets you motivated… So I would definitely buy something if the price is right.”' },
+      { p: 2, text: '“Not at all… These thumbnails are so tiny, there’s so much text on this page. But mainly it’s just not stuff I’m interested in.”' },
+      { p: 3, text: '“Very likely, because the prices are good… the descriptions are good and the reviews are good.”' },
+      { p: 4, text: '“About 95% that I would buy something. At this point, it just seems very applicable to my likes.”' },
+      { p: 5, text: '“If I read a little bit more in depth about the table of contents… then I probably would buy something.”' },
+      { p: 6, text: '“I would definitely buy something if I felt that it was less religious… more family minded, and messages that are important.”' },
+      { p: 7, text: '“I would definitely not buy anything on this page.”' },
+      { p: 8, text: '“Very likely. I have multiple things I like here. I’m sure I would find at least one of them that I can buy for myself or someone.”' },
+      { p: 9, text: '“It’s very likely, because I like the prices. I like that I could see all details about each product… I could read customer reviews.”' },
+      { p: 10, text: '“Totally. I would totally buy something from this. They have a lot of great books… and it makes you feel like you’re closer to Christ.”' }
+    ],
+    saw: 'Validated, eight of ten said they would or might buy. This is what they said; the plan didn’t ask anyone to buy. The reasons were mostly the products, prices and reviews. Only Vincent and Heidi tied buying to how the page made them feel.',
+    rec: 'No change needed. A later round could check whether people actually add to cart.' },
+
+  { id: 'F-06', theme: 'Task 15', task: 'Task 15', verdict: 'risk',
+    statement: 'Which Cultivate subpages testers explored when asked, and how they reacted.',
+    question: 'If you haven’t already, explore as many of the submenus on this page as you can. Think out loud as you go.',
+    quotes: [
+      { p: 1, text: '“Easter Preview… There’s only three items though… The Good Stack is like devotional books… The Good Stack and the New Testament Study is what I like the best.”' },
+      { p: 2, text: '“By submenus do you mean the New Testament study, Easter preview, stuff like that under the Cultivate? Or do you mean the hamburger menu?… Wish these had prices on these books.”' },
+      { p: 3, text: '“The New Testament study, that’s where you open doors to deeper insights… The Easter preview… and the stories, that was stories that you can just read.”' },
+      { p: 4, text: '“Oh, I didn’t realize that had all this stuff too… I would probably go to Christmas, since that’s kind of where we’re at now.”' },
+      { p: 5, text: '“So they have Christmas… scriptures… baptism… temple worship… and then there’s Bookshelf Plus, which I think is like a subscription service.”' },
+      { p: 6, text: '“Like what’s temple worship? Temple accessories… So this might be more Mormon… Let’s see what’s on clearance.”' },
+      { p: 7, text: '“So submenus would be these small things, and words to live by.”' },
+      { p: 8, text: '“Easter preview. Okay. I’m not sure exactly… Let me do this. Actually go to submenus here. Books, Christmas.”' },
+      { p: 9, text: '“I already did my research of submenus. So let me just go to some of them where I did not go: missionary… temple worship.”' },
+      { p: 10, text: '“Easter preview, oh my gosh, it is almost Easter… The Good Stack. What is that?… I love that they are giving you an idea of books to read.”' }
+    ],
+    saw: 'Risk confirmed. Only Vincent, Lucas, Debbie and Heidi went through the Cultivate subpages. Kristen, Nicole, Stacy and Tori went into the site’s main menu, and Ron started on Easter Preview before switching to it. Caroline read Small Things. Before this task, only Vincent (New Testament Study) and Debbie (The Good Stack and Stories) had opened a subpage. Lucas wanted prices on The Good Stack and asked what Stories was about, and Heidi asked what The Good Stack was.',
+    rec: 'We could give the four subpage links a short line each saying what’s inside, and show prices where products appear.' },
+
+  { id: 'H-07', theme: 'Task 16', task: 'Task 16', verdict: 'validated',
+    statement: 'People can tell editorial content and products apart as they browse.',
+    question: 'As you looked through these pages, could you tell which parts were articles and which were products? How?',
+    quotes: [
+      { p: 1, text: '“Yes… it says shop now. When you see Shop Now and things that cost money, those are basically products.”' },
+      { p: 2, text: '“Yeah, the products had a Shop Now button. That’s pretty much the deal.”' },
+      { p: 3, text: '“Very easily… If you go to stories, you see that it’s just a story here. It’s nothing you’re going to purchase.”' },
+      { p: 4, text: '“It’ll say view article, or purchase the book. So you can tell from that what you’re in for… That seems pretty intuitive to me.”' },
+      { p: 5, text: '“Definitely… you can see which things are available to buy, and then things that are just resources on the actual website page.”' },
+      { p: 6, text: '“Everything I looked at was a product and not an article.”' },
+      { p: 7, text: '“You could definitely see which were these articles and where is the shopping part. It says Shop Now.”' },
+      { p: 8, text: '“It was easy to tell… The books had Shop Now next to them, and the reading… that was an article, and stories.”' },
+      { p: 9, text: '“In my opinion, all of them look like products… I could not find any articles, to be honest.”' },
+      { p: 10, text: '“These are articles, you can just tell, it was like little stories, and then the things you can actually buy is like View Puzzles, or Shop Now.”' }
+    ],
+    saw: 'Validated, eight of ten, all by the Shop Now and View buttons. Stacy and Tori said everything was a product because they had spent the session in the site’s menu, not on Cultivate.',
+    rec: 'Keep the buttons as they are; they are what made the difference clear.' },
+
+  { id: 'F-07', theme: 'Task 17', task: 'Task 17', verdict: 'partial',
+    statement: 'What it was like to see the content first and products second.',
+    question: 'These pages show articles and stories first and products further down. What was it like to see the content first and the products second?',
+    quotes: [
+      { p: 1, text: '“That’s perfect, I like that. So you can see what you’re gonna be buying… The content should always come first, then the product second.”' },
+      { p: 2, text: '“Honestly that just wastes time. You should just have the blurb and the price all together… If anything, the price should be at the top, because cost is king.”' },
+      { p: 3, text: '“The content first was nice to see… but I missed out on the products the first time, because I don’t think I scrolled down far enough.”' },
+      { p: 4, text: '“I actually like that most… If the products are first, people who don’t have the means to purchase them may not scroll down to see the stories and the free content.”' },
+      { p: 5, text: '“I like that you see articles and stories and then you can get products associated with those… It piques your interest before you get an offer to purchase.”' },
+      { p: 6, text: '“That’s interesting. I didn’t have that experience… I did not see content, and then products.”' },
+      { p: 7, text: '“I actually see the products first. The products are there first and then the stories.”' },
+      { p: 8, text: '“It was good, because the content was very engaging, and that generates more interest in the products and gives more confidence in buying.”' },
+      { p: 9, text: '“When I go here I see only products. I don’t see articles… I don’t understand where I’m supposed to look for the articles.”' },
+      { p: 10, text: '“Totally fine with that. I have no problem with that, to be honest.”' }
+    ],
+    saw: 'Partially validated. Vincent, Kristen, Nicole and Ron liked the order, and Heidi didn’t mind it. Lucas said it wastes time when the price is far from the description, and Debbie missed the products further down a subpage. Stacy, Caroline and Tori focused on the products first.',
+    rec: 'We could put the price and Shop Now right beside each blurb, so the story still comes first but the product is never far away.' },
+
+  { id: 'H-08', theme: 'Task 18', task: 'Task 18', verdict: 'partial',
+    statement: 'Seeing content first makes people more likely to buy than a product-first page.',
+    question: 'We’re trying to learn if people read content like this and then buy, or if we should just show the products first. Did seeing the content first make you more or less likely to buy something? Why?',
+    quotes: [
+      { p: 1, text: '“The content made me more likely to buy something, because it tells you what to buy… The content helps me decide.”' },
+      { p: 2, text: '“On this page, it makes me less likely to buy, because you’re not showing me the price… Some people are gonna quit before they even realize you can purchase anything.”' },
+      { p: 3, text: '“Probably about the same… I think seeing the content first might have made me a little bit more likely to buy something, because I may need it.”' },
+      { p: 4, text: '“I really like the stories and articles first… I do feel like it will draw people back in who may be less likely to interact with the website if it just had products at the start.”' },
+      { p: 5, text: '“More likely, because it gets me invested and interested in the story or in the product, and then I’m like, oh, that’s something I would like.”' },
+      { p: 6, text: '“Again, I’m so confused, because I don’t see… I’m not seeing content first. I am seeing products.”' },
+      { p: 7, text: '“As soon as I saw what it was about, I was totally turned off.”' },
+      { p: 8, text: '“Absolutely, yes… The content was what drew me in, and it generated interest, curiosity… and then I was more excited to see the books.”' },
+      { p: 9, text: '“I don’t see the real content… In my opinion it doesn’t matter.”' },
+      { p: 10, text: '“I’m not picky. There’s no preference for me… Either one, I’m good.”' }
+    ],
+    saw: 'Partially validated. Vincent, Kristen, Nicole and Ron said content first made them more likely to buy, and Debbie a little more. Lucas said less, because prices are hidden. Tori and Heidi said it made no difference, and Stacy and Caroline couldn’t answer. The page drew people in, but on its own this round doesn’t show that content first sells more.',
+    rec: 'Content first seems to help, as long as the product and its price sit right next to the story (F-07).' },
+
+  { id: 'F-08', theme: 'Task 19', task: 'Task 19', verdict: 'validated',
+    statement: 'What testers would pick if they bought something, and where they found it.',
+    question: 'If you were to buy something from these pages, what would you pick? Why that one?',
+    quotes: [
+      { p: 1, text: '“The New Testament study and the Good Stack… The very first one, Seek, is good, so I can learn about life and about walking with Jesus.”' },
+      { p: 2, text: '“Realistically I would not purchase any of these things. But if I was going to, it would probably be a book… this Silent Strike book. I’m an action guy.”' },
+      { p: 3, text: '“I would go back to the Good Stack… Wish on a Willow… I get that in church, so I like to go out on a limb here and read something else.”' },
+      { p: 4, text: '“I would pick a puzzle. Puzzling helps me de-stress. I have a couple of puzzles already that are inspirational, faith-based.”' },
+      { p: 5, text: '“Something Christmas related, since we’re in the holiday season. I probably would go to the Christmas books.”' },
+      { p: 6, text: '“I would buy that cookbook that looked very interesting, and the book about good pictures and bad pictures. I thought that was a great message.”' },
+      { p: 7, text: '“I would not buy anything from these pages at all.”' },
+      { p: 8, text: '“The history and archaeology of the New Testament books… It gives a better understanding of what you’re reading.”' },
+      { p: 9, text: '“I would buy something for Christmas. I would buy probably these socks… this Holy Family nativity lantern.”' },
+      { p: 10, text: '“The book of the women, to read more about the women and dig through more of their stories.”' }
+    ],
+    saw: 'Validated. Six of the nine picks came from Cultivate: Vincent’s, Ron’s and Heidi’s New Testament books, Debbie’s and Lucas’s novels from The Good Stack, and Kristen’s puzzle from Small Things. Nicole, Stacy and Tori picked Christmas items or a cookbook from the site’s menu. Debbie and Lucas chose fiction over the faith titles.',
+    rec: 'The Good Stack novels found readers outside the faith titles, which may be worth keeping in the mix.' },
+
+  { id: 'F-09', theme: 'Task 20', task: 'Task 20', verdict: 'validated',
+    statement: 'How testers compared the Cultivate pages with the regular homepage.',
+    question: 'This is what the Deseret Book website usually looks like. What do you think of the difference between this and the pages you just saw?',
+    quotes: [
+      { p: 1, text: '“I don’t like this one, because this one only has shop now. What about the content?… So I like it better with the other one, to be honest.”' },
+      { p: 2, text: '“There’s an ad at the top, which is really annoying… This looks more generic and full of ad stuff than the previous. So I like the previous better.”' },
+      { p: 3, text: '“It’s a little different… I think it shows it a little bit better, because across the top you see the study accessories, totes, guidebooks… It shows me more products.”' },
+      { p: 4, text: '“It’s immediately showing the products at the beginning… I don’t see anything that’s giving articles or free content… This seems just like product and marketing.”' },
+      { p: 5, text: '“I think it looks very similar… I don’t think there’s much difference, to be honest.”' },
+      { p: 6, text: '“I’m not seeing a difference… I like it either way. Seeing this little snippet is helpful as well. So I like both ways.”' },
+      { p: 7, text: '“It looks like someone who is trying to get money through, pretending to be…”' },
+      { p: 8, text: '“This is not so engaging, directly going into products… It feels like any other shopping place. It doesn’t have a connect.”' },
+      { p: 9, text: '“It’s more distributed on different themes, on more general topics… I could see what is now new on this website and what is trending.”' },
+      { p: 10, text: '“That’s a lot more scrolling than it was on the newer one… And the fact that it just straight up says unlimited reading, three-month gift cards, 50% off.”' }
+    ],
+    saw: 'Validated. Vincent, Lucas, Kristen and Ron called the homepage a store with no content, more like any other shop or ads, and Heidi found it longer. Debbie and Tori found the homepage’s categories easier to shop. Nicole and Stacy saw little difference.',
+    rec: 'Cultivate stands out from the homepage in a way people noticed. We could link to it from the homepage.' },
+
+  { id: 'F-10', theme: 'Task 21', task: 'Task 21', verdict: 'validated',
+    statement: 'Which testers would rather shop from.',
+    question: 'Which page would you rather shop from: the pages you explored or the regular site? Why?',
+    quotes: [
+      { p: 1, text: '“The pages I explored were a lot better. It had the content first and the product second. That’s what I want.”' },
+      { p: 2, text: '“I would go to the previous one… even though it’s still problematic, it has a lot more text. But this main site looks like spam.”' },
+      { p: 3, text: '“At first I was gonna say the other one, but now I’m more prone to this one… I just like the way this one is laid out more.”' },
+      { p: 4, text: '“The Cultivate, because it had that story at the beginning that was familiar to me and spoke to me as a woman… This second site is one I would just pass right by.”' },
+      { p: 5, text: '“I don’t have too much of a preference… but I do like the first page, how it showed some excerpts from the book and then down below you could purchase the book.”' },
+      { p: 6, text: '“Either.”' },
+      { p: 7, text: '“If at all, those pages that were there before and not this one.”' },
+      { p: 8, text: '“The pages I explored, because it generated a lot of interest… If I’m buying clothes, I may not look for so much engaging content, but if I’m buying books, what I explored was really good.”' },
+      { p: 9, text: '“I would prefer to use the regular site, because it’s more intuitive to understand where I can find certain items. It looks like any website where I do shopping.”' },
+      { p: 10, text: '“Probably the ones I explored, because it’s more compact. It’s more simple, more straightforward.”' }
+    ],
+    saw: 'Validated, seven of ten chose Cultivate. Vincent, Kristen, Nicole and Ron chose it for the content, and Lucas and Caroline because the homepage felt like ads. Debbie and Tori chose the homepage for its categories, and Stacy had no preference.',
+    rec: 'Nothing to change here; this supports the content-first approach.' },
+
+  { id: 'H-09', theme: 'Task 22', task: 'Task 22', verdict: 'validated',
+    statement: 'The experience works beyond the LDS audience: non-LDS testers would still come back to it through deseretbook.com.',
+    question: 'A lot of the content on these pages is written for members of The Church of Jesus Christ of Latter-day Saints. Would that keep you from coming back to these pages from the Deseret Book website? Why?',
+    quotes: [
+      { p: 1, text: '“No, that doesn’t matter to me… Even though I’m Roman Catholic, I still like to get closer to Jesus and read devotions or Bible verses that help me.”' },
+      { p: 2, text: '“Yes… I lump them in with Scientology and stuff.”' },
+      { p: 3, text: '“No… Christianity is Christianity. So I don’t look at it that I wouldn’t come back based on that.”' },
+      { p: 4, text: '“I don’t think so. I try and have an open mind… Jesus is Jesus, from Catholic to the Church of the Latter-day Saints.”' },
+      { p: 5, text: '“I would probably have to do a little research and see that we’re on the same or similar pages belief-wise. But if it comes to just stories of the Bible… that wouldn’t keep me from coming back.”' },
+      { p: 6, text: '“Interestingly, no, because here I am, someone who is Jewish, and I found things that were interesting to me.”' },
+      { p: 7, text: '“Yes, it would keep me from coming back.”' },
+      { p: 8, text: '“No, I would like to explore the content more and see how it goes… I understand what I’m reading here.”' },
+      { p: 9, text: '“No, actually not… Jesus in one church is the same Jesus in another… It would be very useful to use this website on a regular basis.”' },
+      { p: 10, text: '“No, because I am a member of the Church of Jesus Christ of Latter-day Saints. So this is normal for me… This is usually where I go.”' }
+    ],
+    saw: 'Validated, seven of nine who aren’t LDS members (counting Ron, who didn’t say). Vincent, Debbie, Kristen and Tori said Jesus is the same across churches, and Stacy, who is Jewish, still found things she liked. Nicole would look into the beliefs first. Lucas and Caroline said it would keep them away, in strong terms.',
+    rec: 'Nothing to change for this audience. The two who objected disliked the page from the start, whatever the content.' },
+
+  { id: 'F-11', theme: 'Task 23', task: 'Task 23', verdict: 'mixed',
+    statement: 'What testers would want on a page like this that they didn’t see.',
+    question: 'Is there anything you’d want on a page like this that you didn’t see?',
+    quotes: [
+      { p: 1, text: '“On the website there needs to be content shown. There’s no content shown, it’s just shop. So maybe some content in the submenu, like the previous pages had.”' },
+      { p: 2, text: '“You need bigger thumbnails for mobile. You should have the Shop Now buttons right beside the blurb, and include the price. Don’t make people go to the page to see a price.”' },
+      { p: 3, text: '“The only thing I didn’t see was the Stack books… I can’t figure out how I would find the ones like the Stack books” on the regular site.' },
+      { p: 4, text: '“Make it more like the first page, rather than just immediately throwing content at you that you need to purchase… having a story to draw you in.”' },
+      { p: 5, text: '“Nothing comes to mind. I think it was all laid out really well. Easy to find what you’re looking for and very informative.”' },
+      { p: 6, text: '“There was nothing that I didn’t see that I thought was necessary… This was really interesting.”' },
+      { p: 7, text: '“I would not wanna see this page ever again.”' },
+      { p: 8, text: '“I don’t think anything is missing at this point. There is enough content to go around and read and explore.”' },
+      { p: 9, text: '“I cannot find anything… I would keep that website in mind for my next Christmas for sure.”' },
+      { p: 10, text: '“More like statues, more like home decor… little gifts like jewelry and stuff like that.”' }
+    ],
+    saw: 'Mixed. Nicole, Stacy, Ron and Tori wanted nothing more. Vincent and Kristen asked for Cultivate-style stories on the regular site, and Debbie couldn’t find The Good Stack from it. Lucas asked for bigger thumbnails and prices beside each blurb, and Heidi for more gifts and home decor.',
+    rec: 'We could link The Good Stack and the stories from the regular site, and show prices beside each blurb.' }
+];
+
+const MG_UNPROMPTED = [
+  { n: 'U-01', title: 'It reads as made for women',
+    body: 'Four of ten said the page seemed made for women. Lucas said he wasn’t the audience, and Kristen wanted a woman on the bike in “When the Mission Gets Hard.” Nobody was asked.',
+    quotes: [
+      { p: 2, text: '“Is this site geared towards women, which is fine. It’s just, I’m not a woman.”' },
+      { p: 4, text: '“I feel like if this is geared a bit towards women, that person with the bike should be a woman.”' },
+      { p: 6, text: '“These are all kinds of religious books geared towards women.”' },
+      { p: 5, text: '“Just from first glance, it looks like maybe it’s for women.”' }
+    ] },
+  { n: 'U-02', title: 'Too much text and tiny thumbnails on a phone',
+    body: 'Lucas came back to this in several tasks: long text on the landing page, thumbnails too small to see, and no prices next to products.',
+    quotes: [
+      { p: 2, text: '“These thumbnails are so small that they’re useless.”' },
+      { p: 2, text: '“Wish these had prices on these books… It would be much better if I had a price here instead of having to click Shop Now.”' }
+    ] },
+  { n: 'U-03', title: 'The cookie notice covers the page',
+    body: 'The cookie notice covered most of the first screen, and Lucas, Debbie and Stacy closed it before they could answer Task 2.',
+    quotes: [
+      { p: 2, text: '“This cookie notice is taking up two thirds of the page here. So that’s kind of a problem to do anything before clicking on it.”' },
+      { p: 3, text: '“It’s got cookies right now, so let’s accept all the cookies… I had to exit that so I could really see the whole page.”' }
+    ] },
+  { n: 'U-04', title: 'Parts of the homepage didn’t load',
+    body: 'During Tasks 20 and 21, Lucas and Ron said much of the regular homepage hadn’t loaded, and Tori saw a blank section.',
+    quotes: [
+      { p: 2, text: '“A huge portion of the site is just not loading.”' },
+      { p: 8, text: '“Only a small bit of it loaded so far.”' }
+    ] }
+];
+
+const MG_NEXT_STEPS = [
+  { n: '01', title: 'Say what Cultivate is near the top',
+    body: 'Three testers couldn’t tell what the page was, and most called it a shop. A line under the title could say it’s stories and ideas to read, with things to get along the way.', refs: 'H-01, F-02' },
+  { n: '02', title: 'Set the Cultivate submenu apart from the site menu',
+    body: 'Half the testers went to the site’s menu when asked for the submenus, and five of ten left the page through it in the first minutes. A label or a different style could make the four subpages read as Cultivate’s own.', refs: 'H-06, F-06' },
+  { n: '03', title: 'Put the price and Shop Now beside each blurb',
+    body: 'Lucas said hidden prices made him less likely to buy, and Debbie missed products further down a subpage. Keeping the story first with the product right next to it could keep both.', refs: 'F-07, H-08' },
+  { n: '04', title: 'Run the LDS audience',
+    body: 'This round had one LDS tester out of ten. The plan calls for seven LDS and seven non-LDS testers; the LDS round is still to run.', refs: 'H-09' },
+  { n: '05', title: 'Look at the mobile basics',
+    body: 'The cookie notice covered most of the first screen, and the product thumbnails were too small for Lucas to read.', refs: 'U-02, U-03' }
+];
+
 const STUDIES = {
+  mg: {
+    findings: MG_FINDINGS, participants: MG_PARTICIPANTS, comparison: null, unprompted: MG_UNPROMPTED, nextSteps: MG_NEXT_STEPS, people: MG_P,
+    unpromptedIntro: 'Everything below was raised by participants on their own, outside the nine hypotheses.',
+    designsNote: 'The live Cultivate landing page testers started on, and the regular homepage shown in Task 20, captured on a phone-sized screen on December 23, the day after the sessions. Both are long pages; click an image to open it full size.',
+    designs: [
+      { label: 'Cultivate landing page', tasks: 'Tasks 2–19', src: 'assets/designs/cultivate-mobile.jpg', tall: true, alt: 'The Cultivate landing page on a phone: the Cultivate title and its submenu (New Testament Study, Easter Preview, The Good Stack, Stories), the excerpt The Woman Who Reaches with Read More, four New Testament products with Shop Now, a Bookshelf+ banner, When the Mission Gets Hard, Next Good Thing tabs, Stories Worth Sharing and Small Things',
+        caption: 'Its own submenu of four subpages, an opening excerpt, New Testament products, more articles, Next Good Thing tabs, a story carousel and Small Things.' },
+      { label: 'Deseret Book homepage', tasks: 'Tasks 20–21', src: 'assets/designs/db-home-mobile.jpg', tall: true, alt: 'The regular Deseret Book homepage on a phone: the Bookshelf+ gift offer, eGift card and quad cover promotions, New and Trending products with Add to Cart, an SMS sign-up, Featured Products and Categories, and Give More Than a Gift',
+        caption: 'The regular homepage: promotions, New & Trending products and featured categories, with no articles.' }
+    ],
+    id: 'mg', badge: 'MAG', name: 'Magalog Experience Page', meta: 'Dec 22, 2026 · 10 users',
+    eyebrow: 'Unmoderated usability test  /  December 22, 2026',
+    title: 'Magalog Experience Page, Mobile',
+    breadcrumb: 'Experience pages  /  Cultivate (Magalog)',
+    lede: 'Ten unmoderated smartphone sessions on the live Cultivate page, the Magalog experience page that mixes articles and products: a first look, open browsing, finding something to get, the subpages, and a comparison with the regular homepage.',
+    stats: [
+      { n: '10', label: 'Participants', accent: false },
+      { n: '2 of 10', label: 'Opened an article on their own', accent: false },
+      { n: '8 of 10', label: 'Would buy something', accent: false },
+      { n: '7 of 10', label: 'Rather shop from Cultivate', accent: true }
+    ],
+    scenarioQuote: '“You got a link to this page on the Deseret Book website and have a few free minutes to look at it. Please think out loud the whole time: say what you notice, what you expect, and anything that surprises you.”',
+    scenarioNote: 'Testers landed directly on the Cultivate landing page, as if from an email or social link. Tasks 2 to 13 never named articles, products, the submenu or Cultivate; Task 15 asked them to explore “the submenus”, and from Task 16 the questions said openly that the page puts content first. Task 20 showed the regular homepage for comparison.',
+    themeLabel: { all: 'All tasks' },
+    sessionRows: [
+      { label: 'Study', value: 'Magalog Experience Page – Mobile General · Test 6304841' },
+      { label: 'Test plan', value: 'Test Plan: Magalog Experience Page · Linear DBD-55' },
+      { label: 'Live page', value: 'www.deseretbook.com/cultivate.html' },
+      { label: 'Ordered', value: 'December 22, 2026 · Leo Sansonovicz' },
+      { label: 'Sessions completed', value: '10 of 10 · December 22, between 7:09am and 7:59am PST' },
+      { label: 'Setup', value: 'Unmoderated, smartphone · 5 iOS, 5 Android · United States' },
+      { label: 'Screener', value: 'Married · Christian affiliation' }
+    ],
+    notes: [
+      'Hypotheses come from the Test Plan: Magalog Experience Page (Linear DBD-55), numbered 1 to 9 there and H-01 to H-09 here. F-01 to F-11 cover the plan’s other questions, one card per question.',
+      'The plan calls for two audiences of seven, LDS and non-LDS. This round is the general audience: Heidi is LDS, eight said they aren’t, and Ron preferred not to say. Each tester’s audience is shown next to their name. The LDS audience has not been tested yet.',
+      'UserTesting numbers the intro questions as Task 1, so plan Tasks 1 to 6 are Tasks 2 to 7 here. Task 8 repeated Task 7 word for word, and Task 14 only sent testers back to the landing page. Plan Tasks 7 to 11 are Tasks 9 to 13, and plan Tasks 12 to 20 are Tasks 15 to 23.',
+      'Plan Task 19 is for non-LDS testers only, but everyone saw it as Task 22, Heidi included.',
+      'Caroline doesn’t meet the screener: she said she isn’t married and has no religious affiliation, and that she didn’t see a screener. Her answers are kept and counted.',
+      'Click counts exist only for the five Android sessions (Vincent, Lucas, Debbie, Kristen and Ron). Who opened an article or reached a product was judged from what testers said and did on screen. Task 9 took a median of 45 seconds.',
+      'In Tasks 15 to 18, Kristen, Nicole, Stacy, Tori and Ron explored the site’s main menu rather than the Cultivate subpages, so their answers about articles and content first are about those pages.',
+      'Ages are as stated on camera. The panel lists Caroline as 63 and Ron as 48. Household details are from the panel, with grandchildren added where testers mentioned them.',
+      'The page images were captured after the sessions. The plan says Kiana was updating the page after the December 21 review, so details may differ slightly from what testers saw.',
+      'Quotes are lightly cleaned from the automated transcript, with filler removed and brand and product names corrected. Wording and meaning are otherwise unchanged.'
+    ]
+  },
+
   gr: {
     findings: GR_FINDINGS, participants: GR_PARTICIPANTS, comparison: null, unprompted: GR_UNPROMPTED, nextSteps: GR_NEXT_STEPS, people: GR_P,
     unpromptedIntro: 'Everything below was raised by participants on their own, outside the five hypotheses.',
@@ -2679,10 +3205,10 @@ const STUDIES = {
   }
 };
 
-const ORDER = ['gr', 'gb','cd', 'cx', 'bm', 'bd', 'ht', 'ab', 'r2', 'r1'];
+const ORDER = ['mg', 'gr', 'gb','cd', 'cx', 'bm', 'bd', 'ht', 'ab', 'r2', 'r1'];
 
 // Direct links: each study has a plain #name, the only hash form the artifact host passes through.
-const SLUG = { gr: 'gifting-banner-rerun', gb: 'gifting-banner-mobile', cd: 'cart-drawer-mobile', cx: 'bookshelf-cancellation', bm: 'bookshelf-ab-mobile', bd: 'bookshelf-ab-desktop', ht: 'banner-as-button', ab: 'copy-ab-test', r2: 'ecomm-v2', r1: 'ecomm-v1' };
+const SLUG = { mg: 'magalog-experience', gr: 'gifting-banner-rerun', gb: 'gifting-banner-mobile', cd: 'cart-drawer-mobile', cx: 'bookshelf-cancellation', bm: 'bookshelf-ab-mobile', bd: 'bookshelf-ab-desktop', ht: 'banner-as-button', ab: 'copy-ab-test', r2: 'ecomm-v2', r1: 'ecomm-v1' };
 const ARTIFACT_URL = 'https://claude.ai/artifact/ALDf76uzhYcfT9SG2roaCn';
 const studyFromHash = () => {
   let h = '';
@@ -2703,7 +3229,7 @@ const SIDEBAR_W = 268;
 const SIDEBAR_W_COLLAPSED = 64;
 
 class Component extends DCLogic {
-  state = { theme: 'all', verdict: null, sidebarOpen: true, study: studyFromHash() || 'gr', openDesigns: {}, quoteVer: {}, copyState: 'idle', narrow: isNarrow(), drawerOpen: false };
+  state = { theme: 'all', verdict: null, sidebarOpen: true, study: studyFromHash() || 'mg', openDesigns: {}, quoteVer: {}, copyState: 'idle', narrow: isNarrow(), drawerOpen: false };
 
   renderVals() {
     if (this.state.verdict === null) this.state.verdict = 'all';
@@ -2712,6 +3238,7 @@ class Component extends DCLogic {
     const PEOPLE = ST.people;
     const orderOf = n => {
       const pp = ST.participants[n - 1];
+      if (pp && pp.audience) return pp.audience;
       const m = pp && /Order (AB|BA)/.exec(pp.line);
       return m ? (m[1] === 'AB' ? 'A \u2192 B' : 'B \u2192 A') : '';
     };
@@ -2748,6 +3275,14 @@ class Component extends DCLogic {
           if (has(2) || has(3)) return site('Concept A', 'Concept A');
           if (has(4) || has(5)) return site('Concept B', 'Concept B');
           return site('Concept A', 'Concept A').concat(site('Concept B', 'Concept B'));
+        case 'mg': {
+          const any = ns => ns.some(has);
+          const cult = [{ label: ST.designs[0].label, src: ST.designs[0].src, url: row('Live page'), alt: ST.designs[0].alt, mobile: true }];
+          const home = [{ label: ST.designs[1].label, src: ST.designs[1].src, alt: ST.designs[1].alt, mobile: true }];
+          if (any([20, 21])) return cult.concat(home);
+          if (any([22, 23])) return [];
+          return cult;
+        }
         case 'gr': {
           const adA = [{ label: ST.designs[0].label, src: ST.designs[0].src, url: row('Version A'), alt: ST.designs[0].alt, mobile: true }];
           const adB = [{ label: ST.designs[1].label, src: ST.designs[1].src, url: row('Version B'), alt: ST.designs[1].alt, mobile: true }];
@@ -2973,13 +3508,13 @@ class Component extends DCLogic {
       breadcrumb: ST.breadcrumb,
       lede: ST.lede,
       stats: ST.stats.map(s => ({ n: s.n, label: s.label, numStyle: {
-        fontFamily: '"JetBrains Mono", monospace', fontSize: '36px', fontWeight: 500,
+        fontFamily: '"JetBrains Mono", monospace', fontSize: s.n.length > 6 ? '30px' : '36px', fontWeight: 500,
         letterSpacing: '-0.03em', lineHeight: 1, color: s.accent ? '#FF383C' : '#1d1d1f'
       } })),
       sessionRows: ST.sessionRows,
       notes: ST.notes,
       hasDesigns: !!ST.designs,
-      designs: ST.designs || [],
+      designs: (ST.designs || []).map(d => ({ ...d, frameStyle: { display: 'block', borderRadius: '12px', overflow: 'hidden', border: '1px solid #e8e8ed', maxHeight: d.tall ? '720px' : 'none' } })),
       designsNote: ST.designsNote || '',
       showQuotes: true,
       showComparison: !!ST.comparison,

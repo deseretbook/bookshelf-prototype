@@ -18,6 +18,7 @@
     "entry": "index.html",
     "plain": true,
     "qa_routes": [
+      "#magalog-experience",
       "#gifting-banner-mobile",
       "#gifting-banner-rerun",
       "#cart-drawer-mobile",
